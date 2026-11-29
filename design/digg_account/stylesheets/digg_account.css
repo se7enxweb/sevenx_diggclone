@@ -1,0 +1,123 @@
+/* digg.one account pages (design digg_account, digg siteaccess only): the account page user/edit and the kernel's
+   account pages (devices, security activity, passkeys, e-mail preferences) inside digg's pagelayout.
+   digg's colours: headings #0a3a62, buttons #0d48a6, links #0066cc, text #333. */
+.digg-account {
+    --da-ink: #333;
+    --da-head: #0a3a62;
+    --da-accent: #0d48a6;
+    --da-link: #0066cc;
+    --da-line: #d8dee6;
+    --da-soft: #f5f7fa;
+    --da-warn-bg: #fff6e5;
+    --da-warn-line: #e3a008;
+    --da-bad-bg: #fdecec;
+    --da-bad-line: #c62828;
+    --da-ok-bg: #e8f5e9;
+    --da-ok-ink: #1b5e20;
+    --da-radius: 6px;
+    max-width: 960px;
+    color: var(--da-ink);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.digg-account h1 { margin-bottom: 12px; }
+.digg-account-hints,
+.digg-account-cards { list-style: none; margin: 0 0 16px; padding: 0; }
+.digg-account-hints li,
+.digg-account-cards li { background-image: none; list-style: none; }
+.digg-account-hint {
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--da-line);
+    border-radius: var(--da-radius);
+    background: var(--da-soft);
+}
+.digg-account-hint.is-warn { border-left-color: var(--da-warn-line); background: var(--da-warn-bg); }
+.digg-account-hint.is-bad { border-left-color: var(--da-bad-line); background: var(--da-bad-bg); }
+
+.digg-account-who { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+.digg-account-avatar {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--da-accent);
+    color: #fff;
+    font-size: 22px; font-weight: 600;
+}
+.digg-account-who-text { min-width: 0; }
+.digg-account-who-text h2 { margin: 0; color: var(--da-head); font-size: 22px; line-height: 1.25; }
+.digg-account-who-text a { color: var(--da-link); }
+
+.digg-account-facts {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) );
+    gap: 8px 24px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--da-line);
+    border-radius: var(--da-radius);
+    background: var(--da-soft);
+}
+.digg-account-facts div { min-width: 0; }
+.digg-account-facts dt { font-weight: 600; color: var(--da-head); }
+.digg-account-facts dd { margin: 0; }
+
+.digg-account-h2 { margin: 0 0 10px; color: var(--da-head); font-size: 20px; }
+.digg-account-cards {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( 260px, 1fr ) );
+    gap: 12px;
+}
+.digg-account-card {
+    display: flex; flex-direction: column; align-items: flex-start;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--da-line);
+    border-radius: var(--da-radius);
+    background: #fff;
+}
+.digg-account-card.is-attention { border-color: var(--da-warn-line); }
+.digg-account-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; width: 100%; }
+.digg-account-card h3 { margin: 0; color: var(--da-head); font-size: 17px; }
+.digg-account-card p { flex: 1 1 auto; margin: 6px 0 12px; }
+.digg-account-badge {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--da-soft);
+    border: 1px solid var(--da-line);
+    font-size: 12px;
+}
+.digg-account-badge.is-ok { background: var(--da-ok-bg); color: var(--da-ok-ink); border-color: transparent; }
+.digg-account-badge.is-warn { background: var(--da-warn-bg); border-color: var(--da-warn-line); }
+.digg-account-badge.is-info { background: #e8f0fb; border-color: transparent; }
+
+/* a link that looks like digg's buttons (input.button: #0d48a6, white, 4px, 10px 16px) */
+a.digg-account-go,
+a.digg-account-go:visited {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 16px;
+    border: 1px solid rgba( 13, 72, 166, 0.25 );
+    border-radius: 4px;
+    background: var(--da-accent);
+    color: #fff;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.25;
+    text-decoration: none;
+}
+a.digg-account-go:hover,
+a.digg-account-go:focus { background: var(--da-head); color: #fff; text-decoration: none; }
+.digg-account-card input.button { max-width: 100%; white-space: normal; }
+.digg-account .buttonblock { margin-top: 8px; }
+
+@media ( max-width: 600px ) {
+    .digg-account { font-size: 14px; }
+    .digg-account-cards { grid-template-columns: 1fr; }
+    .digg-account-facts { grid-template-columns: 1fr; }
+}
+
+/* login (user/login of this design): "Remember me" beside its box, the passkey button below the form */
+.digg-login-remember label { display: inline; margin-left: 4px; }
