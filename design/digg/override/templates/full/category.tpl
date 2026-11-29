@@ -39,7 +39,7 @@
 						                   array( 'attribute', false(), 382 ) ),
                                                  'limit', $fetch_limit ) ) *}
 
-{cache-block keys=array( $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id ) cache_ttl=3600}
+{cache-block keys=array( $node.node_id, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id ) cache_ttl=3600}
 
 {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
                                                'offset', $view_parameters.offset,
