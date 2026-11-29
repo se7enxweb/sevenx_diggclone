@@ -85,7 +85,7 @@ google_color_text = "666666";
 <li><a href="https://digg.one/c/content/contact-form">report a website bug</a></li>
 </ul>
 
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in rss<img src={"digg/rss.gif"|ezimage()} alt="RSS" width="29" height="14"></a>
+<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in Atom<img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
 </div>
 
     	 <div class="attribute-short">

@@ -45,5 +45,5 @@
 
 </ul>
 
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in ATOM <img src={"digg/feed-icon-14x14.png"|ezimage()} alt="RSS" width="14" height="14"></a>
+<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in Atom <img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
 </div>
