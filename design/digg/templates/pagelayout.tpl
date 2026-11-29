@@ -136,7 +136,7 @@
             </div>
 
             <p class="note-temp-copy">
-            Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href="https://digg.one/about">Learn more</a>.</p>
+            digg.one is a community news site. Members submit stories and digg the ones they like, so the community, not an editor, decides what rises to the top. <a href="https://digg.one/about">Learn more</a>.</p>
             </div>
             <ul class="main-menu dull"><li id="main-digg"><a href="https://digg.one/all/upcoming">digg for stories <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
             </ul></div>
