@@ -46,9 +46,9 @@
     <meta property="og:type" content="website" />
 
     <meta property="og:url" content="https://{ezsys('hostname')}/{$site.uri.original_uri}" />
-    <meta property="og:image" content="https://{ezsys('hostname')}{"images/favicon/favicon-banner.png"|ezdesign(no)}" />
+    <meta property="og:image" content="https://{ezsys('hostname')}{"images/favicon/favicon-banner5.png"|ezdesign(no)}" />
     <meta property="og:site_name" content="{ezini( 'SiteSettings', 'SiteName', 'site.ini')}" />
-    <meta property="twitter:image" content="https://{ezsys('hostname')}{"images/favicon/favicon-banner.png"|ezdesign(no)}" />
+    <meta property="twitter:image" content="https://{ezsys('hostname')}{"images/favicon/favicon-banner5.png"|ezdesign(no)}" />
     {else}
 
     <title>{$site_title}</title>

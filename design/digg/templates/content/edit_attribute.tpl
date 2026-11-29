@@ -4,15 +4,15 @@
 
 {foreach $content_attributes_grouped_data_map as $attribute_group => $content_attributes_grouped}
 
-{if $attribute_group|ne( $attribute_default_category )}
+{*if $attribute_group|ne( $attribute_default_category )}
 	<fieldset class="ezcca-collapsible">
 	<legend><a href="JavaScript:void(0);">{$attribute_categorys[$attribute_group]}</a></legend>
 	<div class="ezcca-collapsible-fieldset-content">
-{/if}
+{/if *}
 {foreach $content_attributes_grouped as $attribute_identifier => $attribute}
 {def $contentclass_attribute = $attribute.contentclass_attribute}
 <div
-{if array('diggs','enable_comments','star_rating')|contains($attribute.contentclass_attribute_identifier)} style="display:none"{/if} class="block ezcca-edit-datatype-{$attribute.data_type_string} ezcca-edit-{$attribute_identifier}">
+{if array('diggs','enable_comments','star_rating', 'moderation')|contains($attribute.contentclass_attribute_identifier)} style="display:none"{/if} class="block ezcca-edit-datatype-{$attribute.data_type_string} ezcca-edit-{$attribute_identifier}">
 {* Show view GUI if we can't edit, otherwise: show edit GUI. *}
 {if and( eq( $attribute.can_translate, 0 ), ne( $object.initial_language_code, $attribute.language_code ) )}
     <label>{first_set( $contentclass_attribute.nameList[$content_language], $contentclass_attribute.name )|wash}

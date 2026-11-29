@@ -133,7 +133,7 @@ h2 {
 	font-size: 160%;
 	font-weight: normal;
 	clear: left;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/underline.png) repeat-x 0 95%;
+	background: url(../images/digg/underline.png) repeat-x 0 95%;
 }
 
 h2 + p, h3 + p, h4 + p, h5 + p, div > p, fieldset p {
@@ -152,7 +152,7 @@ h3 {
 	font-size: 140%;
 	font-weight: normal;
 	clear: left;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/underline.png) repeat-x 0 95%;
+	background: url(../images/digg/underline.png) repeat-x 0 95%;
 }
 
 h4 {
@@ -213,7 +213,7 @@ th img {
 }
 
 th span.info_s {
-        background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/down.gif) 100% 4px no-repeat;
+        background: url(../images/digg/down.gif) 100% 4px no-repeat;
         padding: 0 12px 0 0;
         color: #333;
         text-decoration: none;
@@ -238,7 +238,7 @@ td.count {
 	margin-bottom: 1em;
 	position: relative;
 	top: -0.8em;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/error.gif) no-repeat;
+	background: url(../images/digg/error.gif) no-repeat;
 	padding: 2px 0 4px 18px;
 }
 
@@ -257,7 +257,7 @@ td.count {
 	margin: 0.5em 0 1em 0;
 	height: 99px;
 	padding-left: 10px;
-	background: #F5F7FA url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-99.png) 0 0 no-repeat;
+	background: #F5F7FA url(../images/digg/google-back-99.png) 0 0 no-repeat;
 	border: none;
 	margin-right: 7px;
 }
@@ -265,7 +265,7 @@ td.count {
 #google-broad div {
 	height: 94px;
 	padding-top: 5px;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-99.png) 100% 0 no-repeat;
+	background: url(../images/digg/google-back-99.png) 100% 0 no-repeat;
 	overflow: hidden;
 }
 
@@ -274,7 +274,7 @@ td.count {
 	margin: 1em 0;
 	height: 160px;
 	padding-left: 5px;
-	background: #F5F7FA url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-160.png) 0 0 no-repeat;
+	background: #F5F7FA url(../images/digg/google-back-160.png) 0 0 no-repeat;
 	border: none;
 }
 
@@ -282,7 +282,7 @@ td.count {
 	height: 155px;
 	padding-top: 5px;
 	padding-right: 5px;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-160.png) 100% 0 no-repeat;
+	background: url(../images/digg/google-back-160.png) 100% 0 no-repeat;
 	overflow: hidden;
 }
 #google-side-long {
@@ -290,7 +290,7 @@ td.count {
 	margin: 1em 0;
 	height: 615px;
 	padding-left: 5px;
-	background: #F5F7FA url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-615.png) 0 0 no-repeat;
+	background: #F5F7FA url(../images/digg/google-back-615.png) 0 0 no-repeat;
 	border: none;
 }
 
@@ -298,12 +298,12 @@ td.count {
 	height: 610px;
 	padding-top: 5px;
 	padding-right: 5px;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/google-back-615.png) 100% 0 no-repeat;
+	background: url(../images/digg/google-back-615.png) 100% 0 no-repeat;
 	overflow: hidden;
 }
 
 .note-temp, .boxed  {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/digg-box-3.gif) bottom right;
+	background: url(../images/digg/digg-box-3.gif) bottom right;
 	position: relative;
 }
 
@@ -314,7 +314,7 @@ td.count {
 .note-temp p, .note-temp div {
 	padding: 1em 1.2em 0.7em 1.2em;
 	margin: 0;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/digg-box-3.gif) top left;
+	background: url(../images/digg/digg-box-3.gif) top left;
 }
 
 * html #sidebar .note-temp p {
@@ -322,7 +322,7 @@ td.count {
 }
 
 .boxed div {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/digg-box-3.gif) top left;
+	background: url(../images/digg/digg-box-3.gif) top left;
 	padding: 0.5em 1em 0.7em 1em;
 }
 
@@ -346,7 +346,7 @@ td.count {
 }
 
 .confirm {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/confirm.png) no-repeat 0 50%;
+	background: url(../images/digg/confirm.png) no-repeat 0 50%;
 	padding-left: 15px;
 	color: #390;
 }
@@ -356,7 +356,7 @@ td.count {
 }
 
 .deny {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/deny.png) no-repeat 0 50%;
+	background: url(../images/digg/deny.png) no-repeat 0 50%;
 	padding-left: 15px;
 	color: #c00;
 }
@@ -366,7 +366,7 @@ td.count {
 }
 
 .add {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/add.png) no-repeat 1px 1px;
+	background: url(../images/digg/add.png) no-repeat 1px 1px;
 	padding-left: 18px;
 	color: #390;
 }
@@ -394,13 +394,13 @@ td.count {
 }
 
 .instruction {
-	background: #EAF2FA url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/feature-box.png) 0 0 no-repeat;
+	background: #EAF2FA url(../images/digg/feature-box.png) 0 0 no-repeat;
 	margin-bottom: 1em;
 	color: #2C3D4E;
 }
 
 .instruction div {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/feature-box.png) 100% 100% no-repeat;
+	background: url(../images/digg/feature-box.png) 100% 100% no-repeat;
 	padding: 1em;
 }
 
@@ -415,27 +415,27 @@ td.count {
 
 .instruction-list li {
 	list-style: none;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/important.png) no-repeat 7px 11px;
+	background: url(../images/digg/important.png) no-repeat 7px 11px;
 	margin: 0;
 	padding: 10px 0 10px 25px;
 }
 
 .instruction-list .instruction-search {
-	background-image: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/important-search.png);
+	background-image: url(../images/digg/important-search.png);
 }
 
 .instruction-list .instruction-link {
-	background-image: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/important-link.png);
+	background-image: url(../images/digg/important-link.png);
 }
 
 .instruction-list .instruction-write {
-	background-image: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/important-write.png);
+	background-image: url(../images/digg/important-write.png);
 }
 
 /***** Header *****/
 
 #header {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/header-back.png) bottom right;
+	background: url(../images/digg/header-back.png) bottom right;
 	height: 47px;
 	color: #fff;
 	position: relative;
@@ -445,7 +445,7 @@ td.count {
 
 #home #header {
 	margin-bottom: 0.5em;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/header-back-home.png) bottom right;
+	background: url(../images/digg/header-back-home.png) bottom right;
 }
 
 #header a {
@@ -473,7 +473,7 @@ td.count {
 	float: left;
 	font-weight: bold;
 	padding: 14px 1.5em 0 1.5em;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/header-menu-back.png) no-repeat 0 -100px;
+	background: url(../images/digg/header-menu-back.png) no-repeat 0 -100px;
 	height: 27px;
 	font-size: 85%;
 }
@@ -511,7 +511,7 @@ td.count {
 	display: block;
 	height: 47px;
 	width: 60px;
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/logo.png) bottom left no-repeat;
+	background: url(../images/digg/logo.png) bottom left no-repeat;
 	text-indent: -2000em;
 	position: absolute;
 	bottom: 0;
@@ -520,7 +520,7 @@ td.count {
 	z-index: 1000; /* need for FX and IE */
 }
 #home h1 a {
-        background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/logo-home.png) bottom left no-repeat;
+        background: url(../images/digg/logo-home.png) bottom left no-repeat;
 }
 
 #header form input {
@@ -551,11 +551,11 @@ td.count {
 }
 
 #header h1 span {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/logo-home.png) bottom left no-repeat;
+	background: url(../images/digg/logo-home.png) bottom left no-repeat;
 }
 
 #nav-string {
-	background: #F1E49F url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/string-first.png) left bottom no-repeat;
+	background: #F1E49F url(../images/digg/string-first.png) left bottom no-repeat;
 	margin: 0 27px 1.5em 23px;
 	font-size: 85%;
 	color: #988C39;
@@ -565,7 +565,7 @@ td.count {
 }
 
 #nav-string div {
-	background: url(https://web.archive.org/web/20051204025122im_/http://www.digg.com/img/string-second.png) right bottom no-repeat;
+	background: url(../images/digg/string-second.png) right bottom no-repeat;
 	padding: 0 10px 5px 0;
 }
 
@@ -625,7 +625,8 @@ td.count {
 }
 
 .news-full, .news-full-confirm {
-	padding: 1px 0 2em 0; /* need 1px top padding for IE */
+        padding: 1px 0 2em 0; /* need 1px top padding for IE */
+        display: inline-flex;
 }
 
 .news-body {
@@ -644,7 +645,7 @@ td.count {
 /*	position: absolute; */
 	top: 1.8em;
 	left: 0;
-	width: 4.3em;
+	width: 4.8em;
 	text-align: center;
 	font-size: 85%;
 	margin: 0;
@@ -673,20 +674,20 @@ td.count {
 	margin: 0;
 	padding: 0;
 }
-.shade-1 { background: #FFF299 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-1.png); }
-.shade-1 a { background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-1.png) bottom right; color: #A39A5D; }
+.shade-1 { background: #FFF299 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-1.png); }
+.shade-1 a { background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-1.png) bottom right; color: #A39A5D; }
 
-.shade-2 { background: #FFF299 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-2.png); }
-.shade-2 a { background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-2.png) bottom right; color: #998D43; }
+.shade-2 { background: #FFF299 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-2.png); }
+.shade-2 a { background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-2.png) bottom right; color: #998D43; }
 
-.shade-3 { background: #FFF299 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-3.png); }
-.shade-3 a { background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-3.png) bottom right; color: #897D2F; }
+.shade-3 { background: #FFF299 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-3.png); }
+.shade-3 a { background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-3.png) bottom right; color: #897D2F; }
 
-.shade-4 { background: #FFF299 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-4.png); }
-.shade-4 a { background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-4.png) bottom right; color: #73681F; }
+.shade-4 { background: #FFF299 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-4.png); }
+.shade-4 a { background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-4.png) bottom right; color: #73681F; }
 
-.shade-5 { background: #FFF299 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-5.png); }
-.shade-5 a { background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-1-shade-5.png) bottom right; color: #50470D; }
+.shade-5 { background: #FFF299 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-5.png); }
+.shade-5 a { background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-1-shade-5.png) bottom right; color: #50470D; }
 
 .shade-1, .shade-2, .shade-3, .shade-4, .shade-5 .shade6 { background-position: 1px 1px; }
 .news-digg > .shade-1, .news-digg > .shade-2, .news-digg > .shade-3, .news-digg > .shade-4, .news-digg > .shade-5 { background-position: 0 0; } /* hack for rendering issue in IE */
@@ -725,16 +726,16 @@ td.count {
 }
 
 .digg-it {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) 0 0;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) 0 0;
 }
  /* only for IE */ * html .digg-it {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) 1px 1px;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) 1px 1px;
 }
 
 .digg-it a, .digg-it span {
 	display: block;
 	padding: 5px 0 7px 0;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) bottom right;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) bottom right;
 }
 
 .digg-it span {
@@ -742,16 +743,16 @@ td.count {
 }
 
 .undigg-it {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) 0 0;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) 0 0;
 }
  /* only for IE */ * html .digg-it {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) 1px 1px;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) 1px 1px;
 }
 
 .undigg-it a, .undigg-it span {
 	display: block;
 	padding: 5px 0 7px 0;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) bottom right;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) bottom right;
 }
 
 .undigg-it span {
@@ -824,7 +825,7 @@ td.count {
 .main-menu li a, .main-menu li.menu-item span, .column-list li span  {
 	display: block;
 	padding: 0.5em 0.7em 0.7em 0.7em;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) bottom right no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) bottom right no-repeat;
 }
 
 .main-menu li.menu-item span a {
@@ -836,7 +837,7 @@ td.count {
 .main-menu li {
 	clear: left;
 	margin: 0 0 0.3em 0;
-	background: #fff url(/extension/sevenx_digg/design/digg/images/digg/digg-box-2.png) top left no-repeat;
+	background: #fff url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-2.png) top left no-repeat;
 	border-bottom: 1px solid #fff; /* need for IE */
 }
 
@@ -849,12 +850,13 @@ td.count {
 }
 
 .main-menu li#main-digg {
-	background: #9DEB60 url(/extension/sevenx_digg/design/digg/images/digg/digg-box-4.png) top left no-repeat;
-	position: relative;
+       /* background: #9DEB60 url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-4.png) top left no-repeat; */
+        background: #9DEB60 top left no-repeat;
+        position: relative;
 }
 
 .main-menu li#main-digg a {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-4.png) bottom right no-repeat;
+	/* background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-4.png) bottom right no-repeat; */
 	color: #35581a;
 	font-size: 140%;
 	font-weight: normal;
@@ -914,7 +916,7 @@ td.count {
 }
 
 .column-list li a {
-	background: #fff url(/extension/sevenx_digg/design/digg/images/digg/category.png) no-repeat 4px 0px;
+	background: #fff url(/extension/sevenx_diggclone/design/digg/images/digg/category.png) no-repeat 4px 0px;
 	padding-left: 20px;
 	width: 100%;
 }
@@ -945,7 +947,7 @@ td.count {
 	padding: 6px 0 6px 20px !important;
 	display: block;
 	border-top: 1px solid #ddd;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/category.png) no-repeat 2px 6px !important;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/category.png) no-repeat 2px 6px !important;
 }
 
 * html .category-list li a, * html .category-list li span {
@@ -964,7 +966,7 @@ td.count {
 
 .category-list li.current {
 	border-bottom: 1px solid #f66;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/category-selected.gif) 100% 50% no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/category-selected.gif) 100% 50% no-repeat;
 
 }
 .sort-diggs label {
@@ -1037,11 +1039,11 @@ ul.user-list li img {
 .vote-list ul li.vote-positive, .vote-list ul li.vote-negative {
 	margin: 1em 0;
 	padding-left: 20px;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/vote-up.gif) 0 0 no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/vote-up.gif) 0 0 no-repeat;
 }
 
 .vote-list ul li.vote-negative {
-	background-image: url(/extension/sevenx_digg/design/digg/images/digg/vote-down.gif);
+	background-image: url(/extension/sevenx_diggclone/design/digg/images/digg/vote-down.gif);
 }
 */
 .vote-list textarea {
@@ -1107,11 +1109,11 @@ ul.user-list li img {
 #comments-list li {
 	clear: left;
 	margin-bottom: 1em;
-	background: #FCF3BF url(/extension/sevenx_digg/design/digg/images/digg/comment-box.png) 0 0 no-repeat;
+	background: #FCF3BF url(/extension/sevenx_diggclone/design/digg/images/digg/comment-box.png) 0 0 no-repeat;
 }
 
 #comments-list .comment-body {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/comment-box-side.png) 100% 0 repeat-y;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/comment-box-side.png) 100% 0 repeat-y;
 	padding: 10px 50px 10px 10px;
 	color: #443B06;
 	line-height: 130%;
@@ -1122,7 +1124,7 @@ ul.user-list li img {
 	font-size: 85%;
 	line-height: 160%;
 	text-align: right;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/comment-box.png) 100% 100% no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/comment-box.png) 100% 100% no-repeat;
 	padding: 0 10px 15px 0;
 	color: #807953;
 }
@@ -1162,7 +1164,7 @@ fieldset {
 	border-top: 1px solid #8AE25E;
 	padding: 1em 1.5em;
 	margin: 1em 0;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-3.gif) bottom right no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-3.gif) bottom right no-repeat;
 }
  /* only for IE */ * html fieldset {
 	border: 1px solid #8AE25E;
@@ -1215,7 +1217,7 @@ fieldset.labels div {
 #sub-nav, .extra-nav {
 	margin-bottom: 2em;
 	width: 100%;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/tab-line.png) bottom repeat-x;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/tab-line.png) bottom repeat-x;
 	overflow: auto;
 }
 
@@ -1237,7 +1239,7 @@ fieldset.labels div {
 #sub-nav li, .extra-nav li {
 	margin: 0 1px 0 0;
 	padding: 0 5px 0 0;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/tab-back.png) 100% -200px;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/tab-back.png) 100% -200px;
 	float: left;
 	border-bottom: 1px solid #4B87C3;
 }
@@ -1256,7 +1258,7 @@ fieldset.labels div {
 
 #sub-nav li.active, .extra-nav li.active {
 	border-bottom: 1px solid #fff;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/tab-back.png) 100% 0;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/tab-back.png) 100% 0;
 }
 
 #sub-nav li a, #sub-nav li span, .extra-nav li a, .extra-nav li span {
@@ -1264,13 +1266,13 @@ fieldset.labels div {
 	padding: 5px 6px 5px 11px;
 	text-align: center;
 	white-space: nowrap;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/tab-back.png) 0 -200px;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/tab-back.png) 0 -200px;
 	text-decoration: none;
 	min-height: 14px; /* fixes FX/Mac issue */
 }
 
 #sub-nav li.active a, #sub-nav li.active span, .extra-nav li.active a, .extra-nav li.active span {
-	background: url(/extension/sevenx_digg/design/digg/images/digg/tab-back.png) 0 0;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/tab-back.png) 0 0;
 }
 
 #sub-nav li span, .extra-nav li span {
@@ -1320,8 +1322,9 @@ fieldset.labels div {
 .pages a, .pages span {
     display: block;
     float: left;
-    padding: 0.2em 1.5em;
+    padding: 0.0em 1.5em;
     margin-right: 0.1em;
+    margin-top: 0em;
     border: 1px solid #fff;
     background: #fff;
 }
@@ -1359,7 +1362,7 @@ fieldset.labels div {
         margin-top: 0;
         height: 1em;
         border: none;
-        background: url(/extension/sevenx_digg/design/digg/images/digg/underline.png) 0 20px repeat-x;
+        background: url(/extension/sevenx_diggclone/design/digg/images/digg/underline.png) 0 20px repeat-x;
 }
 
 * html #diggers .pages {
@@ -1379,7 +1382,7 @@ body.problem-page h2 {
 }
 /*
 body.problem-page .boxed, body.problem-page .boxed div {
-	background-image: url(/extension/sevenx_digg/design/digg/images/digg/digg-box-problem.gif);
+	background-image: url(/extension/sevenx_diggclone/design/digg/images/digg/digg-box-problem.gif);
 }
 */
 /* dropdown menu */
@@ -1408,10 +1411,10 @@ a.dropline {
     border-left: 1px solid #59be00;
     color: #59be00;
     height: 14px;
-    background: #fff url(/extension/sevenx_digg/design/digg/images/digg/drop-border.png) 0 100% no-repeat;
+    background: #fff url(/extension/sevenx_diggclone/design/digg/images/digg/drop-border.png) 0 100% no-repeat;
 }
 a.topline {
-    background: url(/extension/sevenx_digg/design/digg/images/digg/down-arrow.png) 100% -100px no-repeat;
+    background: url(/extension/sevenx_diggclone/design/digg/images/digg/down-arrow.png) 100% -100px no-repeat;
     white-space: nowrap;
     display: block;
     width: 20em;
@@ -1592,7 +1595,7 @@ a.spy-buried {
 
 span.spy-play, a.spy-play, span.spy-pause, a.spy-pause {
 	text-indent: -2000em;
-	background: url(/extension/sevenx_digg/design/digg/images/digg/spy-play.gif) 0 0 no-repeat;
+	background: url(/extension/sevenx_diggclone/design/digg/images/digg/spy-play.gif) 0 0 no-repeat;
 	display: block;
 	width: 18px;
 	height: 18px;
@@ -1606,9 +1609,9 @@ span.spy-pause, a.spy-pause {
 	border-right: 1px solid #ccc; padding-right: 10px; margin-right: 10px;
 }
 
-a.spy-play { background: url(/extension/sevenx_digg/design/digg/images/digg/spy-play.gif) 0 -100px no-repeat; }
-span.spy-pause { background: url(/extension/sevenx_digg/design/digg/images/digg/spy-pause.gif) 0 0 no-repeat; }
-a.spy-pause { background: url(/extension/sevenx_digg/design/digg/images/digg/spy-pause.gif) 0 -100px no-repeat; }
+a.spy-play { background: url(/extension/sevenx_diggclone/design/digg/images/digg/spy-play.gif) 0 -100px no-repeat; }
+span.spy-pause { background: url(/extension/sevenx_diggclone/design/digg/images/digg/spy-pause.gif) 0 0 no-repeat; }
+a.spy-pause { background: url(/extension/sevenx_diggclone/design/digg/images/digg/spy-pause.gif) 0 -100px no-repeat; }
 
 .class-final-1 {
 	opacity: 0.8;

@@ -19,17 +19,15 @@
     {def $extra_cache_key = ''}
 {/if}
 
-{cache-block keys=array( $view_paramters.offset, $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key )}
+{def $current_node_id = first_set( $module_result.node_id, 0 )
+     $current_node = fetch( content, node, hash( node_id, $current_node_id ) )}
+{cache-block keys=array( $view_parameters.offset|int, $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key )}
 {def $pagedata         = ezpagedata()
      $pagestyle        = $pagedata.css_classes
      $locales          = fetch( 'content', 'translation_list' )
      $pagedesign       = $pagedata.template_look
      $pagedesign_class = fetch( 'content', 'class', hash( 'class_id', 'template_look' ) )}
-    {if first_set($pagedata.node_id,0)}    {def $current_node_id = $pagedata.node_id}
-    {else}
-    {def $current_node_id=0}
-    {/if}
-    {def $current_node=fetch(content, node, hash(node_id, $current_node_id))}
+
 {if $pagedesign_class.object_count|eq( 0 )|not}{set $pagedesign = $pagedesign_class.object_list[1]}{/if}{if is_set( $module_result.content_info )}{set $content_info = $module_result.content_info}{/if}
 
     {include uri='design:page_head.tpl'}
@@ -130,6 +128,103 @@
     {include uri='design:parts/path.tpl'}
         </div>
         <!-- Path area: END -->
+        {if and( is_set( $current_node ), is_object( $current_node ), $current_node.class_identifier|eq( 'category' ) )}
+          <div id="whats-digg-sidebar"><div class="note-temp">
+            <div class="note-temp-header">
+            <strong>What's Digg?</strong>
+            <button type="button" class="note-temp-toggle" aria-expanded="true" aria-label="Minimize What's Digg section">x</button>
+            </div>
+
+            <p class="note-temp-copy">
+            Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href="https://digg.one/about">Learn more</a>.</p>
+            </div>
+            <ul class="main-menu dull"><li id="main-digg"><a href="https://digg.one/all/upcoming">digg for stories <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
+            </ul></div>
+
+<script>
+{literal}
+(function () {
+  var storageKey = 'digg.sidebar.whats_digg_collapsed';
+  var blocks = document.querySelectorAll('#whats-digg-sidebar .note-temp');
+  if (!blocks.length) {
+    return;
+  }
+
+  var collapsed = false;
+  try {
+    collapsed = window.localStorage.getItem(storageKey) === '1';
+  } catch (ignoreStorageReadError) {
+    collapsed = false;
+  }
+
+  function applyState(root, toggle, copy, isCollapsed) {
+    if (isCollapsed) {
+      root.classList.add('is-collapsed');
+      copy.hidden = true;
+      toggle.textContent = '+';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', "Expand What's Digg section");
+    } else {
+      root.classList.remove('is-collapsed');
+      copy.hidden = false;
+      toggle.textContent = 'x';
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', "Minimize What's Digg section");
+    }
+  }
+
+  blocks.forEach(function (root) {
+    if (root.getAttribute('data-note-temp-init') === '1') {
+      return;
+    }
+    var toggle = root.querySelector('.note-temp-toggle');
+    var copy = root.querySelector('.note-temp-copy');
+    if (!toggle || !copy) {
+      return;
+    }
+
+    root.setAttribute('data-note-temp-init', '1');
+    applyState(root, toggle, copy, collapsed);
+
+    function onToggle(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      collapsed = !root.classList.contains('is-collapsed');
+      applyState(root, toggle, copy, collapsed);
+      try {
+        window.localStorage.setItem(storageKey, collapsed ? '1' : '0');
+      } catch (ignoreStorageWriteError) {
+        // no-op
+      }
+    }
+
+    var skipNextClick = false;
+    if (window.PointerEvent) {
+      toggle.addEventListener('pointerdown', function (event) {
+        onToggle(event);
+        skipNextClick = true;
+      });
+    }
+    toggle.addEventListener('click', function (event) {
+      if (skipNextClick) {
+        skipNextClick = false;
+        return;
+      }
+      onToggle(event);
+    });
+    toggle.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onToggle(event);
+      }
+    });
+  });
+})();
+{/literal}
+</script>
+          {/if}
     <!-- Main area: START -->
     {*include uri='design:page_mainarea.tpl'*}
           <!-- Main area content: START -->
@@ -139,7 +234,7 @@
     <!-- Main area: END -->
   </main>
     <!-- main ends -->
-{cache-block keys=array( $module_result.uri, $user_hash, $access_type.name, $extra_cache_key )}
+
 
     {if is_unset($pagedesign)}
         {set $pagedata   = ezpagedata()
@@ -177,7 +272,7 @@
     <!-- Google tag (gtag.js) -->
     {'false'|bc_ga_urchin()}
   <!-- Footer area: END -->
-{/cache-block}
+
     {* This comment will be replaced with actual debug report (if debug is on). *}
     <!--DEBUG_REPORT-->
   </body>
