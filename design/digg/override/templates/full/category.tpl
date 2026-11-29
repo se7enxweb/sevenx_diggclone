@@ -122,7 +122,7 @@
        {if gt( $node.depth, '3')}
        {if $children_count}
        {foreach $childrenNodes as $child}
-         {cache-block keys=$child[2].node_id}
+         {cache-block keys=array( $child[2].node_id, $current_user.contentobject_id )}
          {node_view_gui view=line content_node=$child[2] current_node=$node}
          {delimiter}
              {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
@@ -135,7 +135,7 @@
        {else}
          {if $children_count}
            {foreach $children as $child}
-             {cache-block keys=$child.node_id}
+             {cache-block keys=array( $child.node_id, $current_user.contentobject_id )}
              {node_view_gui view=line content_node=$child current_node=$node}
 	     {/cache-block}
              {delimiter}

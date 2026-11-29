@@ -31,27 +31,8 @@
 
         {/if}
 
-        <form method="post" action={"content/action"|ezurl} name="diggs{$node.node_id}" id="diggs{$node.node_id}">
-        <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
-        <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-        <input type="hidden" name="ViewMode" value="full" />
-
-        <div class="content-diggs" style="display: none;">
-        {attribute_view_gui attribute=$node.data_map.diggs}
-
-        {if is_unset( $versionview_mode )}
-        <input class="button" type="submit" id="ActionCollectInformation" name="ActionCollectInformation" value="{"Digg it"|i18n("design/ezwebin/full/poll")}" />
-        <input class="button" type="submit" name="ActionCollectInformation" value="{"UnDigg"|i18n("design/ezwebin/full/poll")}" />
-        {/if}
-
-        </div>
-
-    <ul class="news-digg">
-      <li class="digg-count shade-5" id="main0"><a href={concat($node.url_alias, "/")|ezurl()} id="diggs0">{cache-block keys=$total_count}{if $total_count|gt(0)}{$total_count}{else}0{/if}{/cache-block} diggs</a></li>
-      <li class="digg-it" id="diglink0" onClick="document.getElementById('ActionCollectInformation').click(); return false;"><a href="https://digg.one/notice">digg it</a></li>
-      <li class="undigg-it" id="undiglink0" onClick="document.getElementsByName('ContentObjectAttribute_data_option_value_{$node.data_map.diggs.contentclassattribute_id}')[1].checked = true;document.getElementById('ActionCollectInformation').click(); return false;"><a href="https://digg.one/notice">undigg</a></li>
-    </ul>
-
+        {def $digg_vote_user_id=fetch( 'user', 'current_user' ).contentobject.id}
+        {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_count current_node=$node currentUserID=$digg_vote_user_id}
 <div class="news-body">
 <h3 id="title2"><a href={$node.url_alias|ezurl}><!-- google_ad_section_start -->{$node.data_map.title.content|wash}</a></h3>
      <p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a> {$node.object.published|datetime( 'custom', '%Y/\
@@ -170,9 +151,6 @@
 
         </div>
     </div>
-</form>
-
-
         </div>
     </div>
 </div>
