@@ -1,4 +1,4 @@
-{cache-block keys=array( $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $current_user.contentobject_id ) cache_ttl=1800}
+{cache-block keys=array( $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
 {* Category - Upcoming View Template - Full view *}
 
 {set-block scope=root variable=cache_ttl}3600{/set-block}
@@ -135,7 +135,7 @@
     {if $children_count}
     {def $pagedChildren=$childrenNodes|extract($view_parameters.offset|int, $page_limit_navigator)}
     {foreach $pagedChildren as $child}
-         {cache-block keys=array( $child[2].node_id, $current_user.contentobject_id )}
+         {cache-block keys=array( $child[2].node_id, $current_user.contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child[2].data_map.diggs.id ) )|implode( '-' ) )}
          {node_view_gui view=line content_node=$child[2] current_node=$node}
 	 {/cache-block}
          {delimiter}
@@ -146,7 +146,7 @@
     {else}
       {if $children_count}
     {foreach $children as $child}
-         {cache-block keys=array( $child.node_id, $current_user.contentobject_id )}
+         {cache-block keys=array( $child.node_id, $current_user.contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )|implode( '-' ) )}
          {node_view_gui view=line content_node=$child current_node=$node}
 	 {/cache-block}
          {delimiter}

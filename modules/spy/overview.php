@@ -135,7 +135,8 @@ foreach ( array_keys( $objects ) as $i )
 
 // Changes whenever a vote is added or removed: the template keys its list cache on it.
 $voteVersion = $db->arrayQuery( 'SELECT COALESCE( MAX( id ), 0 ) AS max_id, COUNT(*) AS total FROM digginfocollection' );
-$voteVersion = $voteVersion ? $voteVersion[0]['max_id'] . '-' . $voteVersion[0]['total'] : (string)time();
+$voteVersion = ( $voteVersion ? $voteVersion[0]['max_id'] . '-' . $voteVersion[0]['total'] : (string)time() )
+             . '-' . (int)eZExpiryHandler::getTimestamp( 'digg-vote-version', 0 );   // an undigg keeps id and total
 
 $viewParameters = array( 'offset' => $offset );
 

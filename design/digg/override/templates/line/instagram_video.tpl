@@ -8,7 +8,7 @@
 <div class="content-view-line">
     <div class="class-story float-break">
 
-    {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$current_node currentUserID=$currentUserID}
+    {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=first_set( $current_node, false() ) currentUserID=$currentUserID}
 	
     <div class="news-summary" id="enclosure2" style="z-index:0">
     <div class="news-body">

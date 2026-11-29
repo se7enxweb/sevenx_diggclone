@@ -39,7 +39,7 @@
 						                   array( 'attribute', false(), 382 ) ),
                                                  'limit', $fetch_limit ) ) *}
 
-{cache-block keys=array( $node.node_id, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id ) cache_ttl=3600}
+{cache-block keys=array( $node.node_id, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
 
 {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
                                                'offset', $view_parameters.offset,
@@ -122,7 +122,7 @@
        {if gt( $node.depth, '3')}
        {if $children_count}
        {foreach $childrenNodes as $child}
-         {cache-block keys=array( $child[2].node_id, $current_user.contentobject_id )}
+         {cache-block keys=array( $child[2].node_id, $current_user.contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child[2].data_map.diggs.id ) )|implode( '-' ) )}
          {node_view_gui view=line content_node=$child[2] current_node=$node}
          {delimiter}
              {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
@@ -135,7 +135,7 @@
        {else}
          {if $children_count}
            {foreach $children as $child}
-             {cache-block keys=array( $child.node_id, $current_user.contentobject_id )}
+             {cache-block keys=array( $child.node_id, $current_user.contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )|implode( '-' ) )}
              {node_view_gui view=line content_node=$child current_node=$node}
 	     {/cache-block}
              {delimiter}
