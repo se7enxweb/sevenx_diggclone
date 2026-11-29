@@ -1,4 +1,4 @@
-{cache-block keys=array( $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
+{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
 {* Category - Upcoming View Template - Full view *}
 
 {set-block scope=root variable=cache_ttl}3600{/set-block}

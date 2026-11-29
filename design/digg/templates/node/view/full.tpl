@@ -75,7 +75,7 @@
                     {set $classes = $node.data_map.show_children_exclude.content|explode(',')}
                 {/if}
 
-                {cache-block keys=array( $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
+                {cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $current_user.contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
                 {set $children_count=fetch_alias( 'children_count', hash( 'parent_node_id', $node.node_id,
                                                                           'class_filter_type', 'exclude',
                                                                           'class_filter_array', $classes ) )}
