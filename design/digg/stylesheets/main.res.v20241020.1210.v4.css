@@ -1402,6 +1402,23 @@
   grid-column: 1 / -1;
 }
 
+
+/* A story full view fills its column: the story (.news-full) was a 560px float from 640px up, so a long story
+   ran down a narrow strip with an empty gap before the sidebar, and the comments box wrapped around it. The
+   full view is its own block beside the floated sidebar (flow-root), the story takes that block's whole width
+   and the comments follow below it. */
+.border-mc > .content-view-full:has(> .class-story) {
+  display: flow-root;
+  min-width: 0;
+}
+
+.content-view-full > .class-story .news-full {
+  float: none !important;
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 @media only screen and (max-width: 767px) {
   .border-mc:has(> .content-view-full > .class-story) {
     display: flex;
