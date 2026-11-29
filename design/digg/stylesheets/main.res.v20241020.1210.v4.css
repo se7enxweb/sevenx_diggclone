@@ -1419,6 +1419,20 @@
   box-sizing: border-box;
 }
 
+
+/* Video embeds of a story full view on desktop (1024px and wider): the player fills the story column at
+   16:9 (the embeds come with a 186x315 size attribute), up to 960px wide. Instagram embeds keep their own
+   size; narrow screens keep the rules above (full width, never wider than the column). */
+@media only screen and (min-width: 1024px) {
+  .content-view-full > .class-story .news-body iframe:not(.instagram-media):not([src*="instagram"]) {
+    display: block;
+    width: 100% !important;
+    max-width: 960px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+}
+
 @media only screen and (max-width: 767px) {
   .border-mc:has(> .content-view-full > .class-story) {
     display: flex;
