@@ -31,6 +31,8 @@
   {set $parent_node_id=687}
 {/if}
 
+{def $ads_filter=false()}
+{if $parent_node_id|eq( 687 )}{set $ads_filter=array( array( 'path', 'not_like', '*/9094/*' ) )}{/if}
 {* $parent_node_id *}
 {* $classes.0|attribute(show,1) *}
 {* set $children=fetch( 'content', 'list', hash( 'parent_node_id', $node.node_id,
@@ -41,9 +43,11 @@
                                                  'limit', $fetch_limit ) )*}
 
 {set $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
+                                                           'attribute_filter', $ads_filter,
                                                            'class_filter_type', 'include',
                                                            'class_filter_array', $classes ) )}
 {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
+                                               'attribute_filter', $ads_filter,
                                                'offset', 0,
                                                'class_filter_type', 'include',
                                                'class_filter_array', $classes,
