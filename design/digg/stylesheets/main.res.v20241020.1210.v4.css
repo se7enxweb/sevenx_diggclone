@@ -1148,4 +1148,15 @@
     grid-row: 2;
   }
 }
+/* category and listing views without a sidebar: the story list takes the whole width
+   (the second grid column was reserved for a sidebar these views do not have) */
+@media only screen and (min-width: 640px) {
+  .class-category:not(:has(> #sidebar)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .class-category:not(:has(> #sidebar)) > * {
+    max-width: 100%;
+  }
+}
 /*========== digg.one layout fix 2026-11-29: END ==========*/
