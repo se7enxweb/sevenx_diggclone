@@ -76,7 +76,7 @@
 
 {if $login_passkey}
 <div class="buttonblock" data-exp-passkey-only="1" hidden="hidden">
-<button class="button" type="button" data-exp-passkey-start="1" tabindex="1">{'Sign in with a passkey'|i18n( 'design/standard/user/passkeys' )}</button>
+<input class="button" type="button" data-exp-passkey-start="1" tabindex="1" value="{'Sign in with a passkey'|i18n( 'design/standard/user/passkeys' )|wash}" />
 </div>
 <p class="feedback" data-exp-passkey-status="1" role="status" aria-live="polite" hidden="hidden"></p>
 {/if}
