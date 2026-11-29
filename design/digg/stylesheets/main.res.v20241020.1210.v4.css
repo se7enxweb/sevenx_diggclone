@@ -1160,3 +1160,146 @@
   }
 }
 /*========== digg.one layout fix 2026-11-29: END ==========*/
+/*========== digg.one member pages and digg spy 2026-11-29: START ==========*/
+/* Story rows of the member pages (.member-stories: profile, dugg and submitted stories) and of the
+   digg spy list (.context-block table.list): the vote box stays beside the story at every width and the
+   story column shrinks and wraps, instead of dropping below the vote box or running past the screen. */
+.member-stories-section {
+  display: flow-root;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.member-stories .content-view-line,
+.context-block table.list .content-view-line {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.member-stories .content-view-line .class-story,
+.context-block table.list .content-view-line .class-story {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.member-stories .content-view-line .class-story > form,
+.context-block table.list .content-view-line .class-story > form {
+  flex: 0 0 4.3em;
+  margin: 0;
+  padding: 0;
+}
+
+.member-stories .content-view-line .class-story > form .news-digg,
+.context-block table.list .content-view-line .class-story > form .news-digg {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.member-stories .content-view-line .class-story > .news-summary,
+.context-block table.list .content-view-line .class-story > .news-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.member-stories .news-body,
+.context-block table.list .news-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.member-stories .news-body img,
+.member-stories .news-body video,
+.member-stories .news-body iframe,
+.member-stories .news-body blockquote,
+.context-block table.list .news-body img,
+.context-block table.list .news-body video,
+.context-block table.list .news-body iframe,
+.context-block table.list .news-body blockquote {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+.member-stories .news-body img,
+.context-block table.list .news-body img {
+  height: auto;
+}
+
+.member-stories .news-submitted,
+.context-block table.list .news-submitted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25rem;
+}
+
+.member-stories-count,
+.member-stories-more,
+.member-stories-empty {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.attribute-profile-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* narrow screens: the spy table becomes stacked rows; the member pages put their sidebar below the lists */
+@media only screen and (max-width: 959px) {
+  .context-block table.list,
+  .context-block table.list tbody,
+  .context-block table.list tr,
+  .context-block table.list td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .context-block table.list td {
+    padding-inline: 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .class-folder:has(.member-stories-section) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .class-folder:has(.member-stories-section) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .class-folder:has(.member-stories-section) > #sidebar {
+    order: 2;
+    float: none !important;
+    width: 100% !important;
+    padding-left: 0;
+    margin-top: 1rem;
+    box-sizing: border-box;
+  }
+
+  .class-folder:has(.member-stories-section) > #sidebar .column-list {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .member-stories .content-view-line .class-story > form,
+  .context-block table.list .content-view-line .class-story > form {
+    flex-basis: 3.8em;
+  }
+}
+/*========== digg.one member pages and digg spy 2026-11-29: END ==========*/
