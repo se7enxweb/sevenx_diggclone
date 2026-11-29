@@ -121,3 +121,35 @@ a.digg-account-go:focus { background: var(--da-head); color: #fff; text-decorati
 
 /* login (user/login of this design): "Remember me" beside its box, the passkey button below the form */
 .digg-login-remember label { display: inline; margin-left: 4px; }
+
+/* code blocks of rich text (ezxmltags/literal.tpl of this design), e.g. the developer page /about/rest: they
+   scroll inside themselves, the page never gets wider than the screen */
+pre.digg-code {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 8px 0 16px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    border: 1px solid #d8dee6;
+    border-radius: 6px;
+    background: #f5f7fa;
+    color: #1f2933;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre;
+    word-wrap: normal;
+    overflow-wrap: normal;
+    -webkit-overflow-scrolling: touch;
+}
+pre.digg-code code { font: inherit; background: none; padding: 0; white-space: inherit; }
+pre.digg-code:focus { outline: 2px solid #0d48a6; outline-offset: 2px; }
+
+/* tables of rich text on a page with code blocks (this file is linked by ezxmltags/literal.tpl, so only there), e.g.
+   the error codes on /about/rest: full width, wrap their text */
+table.renderedtable { width: 100%; max-width: 100%; margin: 8px 0 16px; border-collapse: collapse; table-layout: auto; }
+table.renderedtable th,
+table.renderedtable td { padding: 6px 8px; border: 1px solid #d8dee6; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.renderedtable th { background: #f5f7fa; color: #0a3a62; }
+table.renderedtable p { margin: 0; }
