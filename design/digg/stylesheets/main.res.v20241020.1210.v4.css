@@ -1302,4 +1302,138 @@
     flex-basis: 3.8em;
   }
 }
+
+/* Story full views (story, image, youtube_video, instagram_video): the vote box stays in its own column
+   beside the story, whether the template puts the vote form beside the story (.class-story > form) or inside
+   it (.news-full > form); the story, its images and embeds and the comments below take the other column and
+   never run past it. The full view's outer .class-story also holds the comments, so it is a grid, not a row. */
+.content-view-full > .class-story {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.content-view-full > .class-story:has(> form) {
+  display: grid;
+  grid-template-columns: 4.3em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.content-view-full > .class-story:has(> form) > form {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.content-view-full > .class-story:has(> form) > :not(form) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.content-view-full > .class-story:not(:has(> form)) {
+  display: block;
+}
+
+.content-view-full > .class-story > .content-view-line,
+.content-view-full > .class-story > .content-view-line > .class-story {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.content-view-full > .class-story .news-full:has(> form) {
+  display: grid;
+  grid-template-columns: 4.3em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.content-view-full > .class-story .news-full:has(> form) > form {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.content-view-full > .class-story .news-full:has(> form) > :not(form) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.content-view-full > .class-story form .news-digg {
+  width: 100%;
+  margin: 0;
+}
+
+.content-view-full > .class-story .news-full,
+.content-view-full > .class-story .news-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.content-view-full > .class-story .news-body img,
+.content-view-full > .class-story .news-body video,
+.content-view-full > .class-story .news-body iframe,
+.content-view-full > .class-story .news-body embed,
+.content-view-full > .class-story .news-body object,
+.content-view-full > .class-story .news-body blockquote,
+.content-view-full > .class-story .border-rounded img {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+.content-view-full > .class-story .news-body img,
+.content-view-full > .class-story .border-rounded img {
+  height: auto;
+}
+
+.content-view-full > .class-story .border-rounded {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* the comments and the tip-a-friend box below a story use the whole width, under the vote box too */
+.content-view-full > .class-story:has(> form) > .border-rounded,
+.content-view-full > .class-story:has(> form) > .attribute-tipafriend {
+  grid-column: 1 / -1;
+}
+
+@media only screen and (max-width: 767px) {
+  .border-mc:has(> .content-view-full > .class-story) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > .content-view-full {
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > #sidebar {
+    order: 2;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100%;
+    padding-left: 0;
+    margin-top: 1rem;
+    box-sizing: border-box;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > #sidebar .column-list {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .content-view-full > .class-story:has(> form),
+  .content-view-full > .class-story .news-full:has(> form) {
+    grid-template-columns: 3.8em minmax(0, 1fr);
+  }
+}
 /*========== digg.one member pages and digg spy 2026-11-29: END ==========*/
