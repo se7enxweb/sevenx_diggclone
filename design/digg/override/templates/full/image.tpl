@@ -1,103 +1,110 @@
-{* Image - Full view *}
+{* Image aka Story Template For Image Class  - Full view *}
 
-{def $sort_order=$node.parent.sort_array[0][1]
-     $sort_column=$node.parent.sort_array[0][0]
-     $sort_column_value=cond( $sort_column|eq( 'published' ), $node.object.published,
-                             $sort_column|eq( 'modified' ), $node.object.modified,
-                             $sort_column|eq( 'name' ), $node.object.name,
-                             $sort_column|eq( 'priority' ), $node.priority,
-                             $sort_column|eq( 'modified_subnode' ), $node.modified_subnode,
-                             false() ) }
-{if $sort_column_value|eq( false() )}
-    {set $sort_column_value = $node.object.published
-         $sort_column = 'published'}
-{/if}
-{def $previous_image=fetch_alias( subtree, hash( parent_node_id, $node.parent_node_id,
-                                                class_filter_type, include,
-                                                class_filter_array, array( 'image' ),
-                                                limit, 1,
-                                                attribute_filter, array( and, array( $sort_column, $sort_order|choose( '>', '<' ), $sort_column_value ) ),
-                                                sort_by, array( $sort_column, $sort_order|not ) ) )
-     $next_image=fetch_alias( subtree, hash( parent_node_id, $node.parent_node_id,
-                                            class_filter_type, include,
-                                            class_filter_array, array( 'image' ),
-                                            limit, 1,
-                                            attribute_filter, array( and, array( $sort_column, $sort_order|choose( '<', '>' ), $sort_column_value ) ),
-                                            sort_by, array( $sort_column, $sort_order ) ) ) }
+{set-block scope=root variable=cache_ttl}3600{/set-block}
+
+{def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
+     $total_diggs=$total_count[0]
+     $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
+}
 
 <div class="border-box">
 <div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
 
-<div class="content-view-full">
-    <div class="class-image">
+    <div class="content-view-full">
+        <div class="class-story">
 
-        <div class="attribute-header">
-            <h1>{$node.name|wash()}</h1>
-        </div>
+          {* <div class="attribute-byline">
+          {if $node.data_map.author.content.is_empty|not()}
+          <p class="author">
+             {attribute_view_gui attribute=$node.data_map.author}
+          </p>
+          {/if}
+          <p class="date">
+             {$node.object.published|l10n(shortdatetime)}
+          </p>
+          </div> *}
 
-        {*if is_unset( $versionview_mode )}
-        <div class="content-navigator">
-            {if $previous_image}
-                <div class="content-navigator-previous">
-                    <div class="content-navigator-arrow">&laquo;&nbsp;</div><a href={$previous_image[0].url_alias|ezurl} title="{$previous_image[0].name|wash}">{'Previous image'|i18n( 'design/ezwebin/full/image' )}</a>
-                </div>
-            {else}
-                <div class="content-navigator-previous-disabled">
-                    <div class="content-navigator-arrow">&laquo;&nbsp;</div>{'Previous image'|i18n( 'design/ezwebin/full/image' )}
-                </div>
-            {/if}
+	  {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 
-            {if $previous_image}
-                <div class="content-navigator-separator">|</div>
-            {else}
-                <div class="content-navigator-separator-disabled">|</div>
-            {/if}
+<div class="content-view-line">
+    <div class="class-story float-break">
 
-            {def $parent=$node.parent}
-                <div class="content-navigator-forum-link"><a href={$parent.url_alias|ezurl}>{$parent.name|wash}</a></div>
+	  <div class="news-full" id="main0" style="">
+	      <div class="news-body">
+	        <h3 id="title2"><a href={$node.url_alias|ezurl}><!-- google_ad_section_start -->{$node.name|wash}</a></h3>
+     		<p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a>{if $node.data_map.theme_song.has_content} listening to '<a href="{$node.data_map.theme_song.content}">{$node.data_map.theme_song.data_text}</a>'{/if} {$node.object.published|datetime( 'custom', '%Y/%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} {if $node.data_map.link.has_content}{def $sx_via = $node.data_map.link.content|explode( '/' )}{set $sx_via = cond( gt( $sx_via|count, 2 ), $sx_via.2, $node.data_map.link.content )|explode( ':' ).0|downcase}{if $sx_via|begins_with( 'www.' )}{set $sx_via = $sx_via|extract( 4 )}{/if}(via <a href="{$node.data_map.link.content|wash}" class="simple tight" title="{$node.data_map.title.content|wash}" rel="nofollow noopener">{$sx_via|wash}</a>){undef $sx_via}{/if}</p>
 
-            {if $next_image}
-                <div class="content-navigator-separator">|</div>
-            {else}
-                <div class="content-navigator-separator-disabled">|</div>
-            {/if}
+                {section show=cond( is_set( $node.data_map.intro ), $node.data_map.intro.content.content.is_empty|not)}<p>{attribute_view_gui attribute=$node.data_map.intro}</p>{/section}
 
-            {if $next_image}
-                <div class="content-navigator-next">
-                    <a href={$next_image[0].url_alias|ezurl} title="{$next_image[0].name|wash}">{'Next image'|i18n( 'design/ezwebin/full/image' )}</a><div class="content-navigator-arrow">&nbsp;&raquo;</div>
-                </div>
-            {else}
-                <div class="content-navigator-next-disabled">
-                    {'Next image'|i18n( 'design/ezwebin/full/image' )}<div class="content-navigator-arrow">&nbsp;&raquo;</div>
-                </div>
-            {/if}
-        </div>
-        {/if*}
+                {if cond( $node.data_map['body']|is_set, $node.data_map.body.content.is_empty|not )}
+                  <div class="attribute-long">
+                   {attribute_view_gui attribute=$node.data_map.body}
+            	  </div>
+	        {/if}
 
-        <div class="attribute-image">
-            <p>{attribute_view_gui attribute=$node.data_map.image image_class=imagelarge}</p>
-        </div>
+               {if eq( ezini( 'article', 'ImageInFullView', 'content.ini' ), 'enabled' )}
+                   {if $node.data_map.image.has_content}
+                     <div class="attribute-image">
+                        {def $image_node=fetch(content,node,hash( node_id, $node.object.data_map.image.content[relation_list].0.node_id ) )}
+			{if $image_node}
+                        {attribute_view_gui attribute=$node.data_map.image image_class=large href=$image_node.object.data_map.image.content[original].full_path|ezurl lightbox_class="large"}
+			{/if}
+                        {if $node.data_map.caption.has_content}
+                           <div class="caption">
+		               {attribute_view_gui attribute=$node.data_map.caption}
+                    	   </div>
+			{/if}
+               	      </div>
+                   {/if}
+               {/if}
 
-        <div class="attribute-caption" style="font-weight:bolder;">
+               <div class="news-details">
+	           <a href={$node.url_alias|ezurl} class="tool comments">{$node.children|count} comments</a>
 
-	{* $node.data_map.image.content.original.url|attribute(show,1) *}
-	{* <a href={concat("content/download/",$node.data_map.image.contentobject_id,"/",$node.data_map.image.id,"/file/",$node.data_map.image.content.original_filename)|ezurl}>{'Download Larger Image'|i18n( 'design/ezwebin/full/image' )}</a> *}
+		   {*<a href="/web/20051201015817/http://digg.com/bnotice" class="tool">blog this</a>*}{* <span class="tool">category: <a href="/web/20051201015817/http://digg.com/science">science</a></span> *}
 
-	<a href={concat("content/download/",$node.data_map.image.contentobject_id,"/",$node.data_map.image.id)|ezurl}>{'Download Larger Image'|i18n( 'design/ezwebin/full/image' )}</a>
-	
-	{* <br />
-	<a href={$node.data_map.image.content.original.url|ezurl}>{'Download Larger Image'|i18n( 'design/ezwebin/full/image' )}</a> *}
-	
-        </div>
+		   <span class="tool">category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a></span>
+               </div>
 
-        <div class="attribute-caption">
-	   {attribute_view_gui attribute=$node.data_map.caption}
-        </div>
-            {attribute_view_gui attribute=$node.data_map.rating}
-
+    	       <!-- google_ad_section_end -->
+	</div>
     </div>
-</div>
+	
+        {if is_unset( $versionview_mode )}
+        {if $node.data_map.enable_comments.data_int}
+        <div class="border-rounded">
+            <h2>{"Comments"|i18n("design/ezwebin/full/article")}</h2>
+                <div class="content-view-children">
+                    {foreach fetch_alias( comments, hash( parent_node_id, $node.node_id ) ) as $comment}
+                        {node_view_gui view='line' content_node=$comment}
+                    {/foreach}
+                </div>
+
+                {if fetch( 'content', 'access', hash( 'access', 'create',
+                                                      'contentobject', $node,
+                                                      'contentclass_id', 'comment' ) )}
+                    <form method="post" action={"content/action"|ezurl}>
+                    <input type="hidden" name="ClassIdentifier" value="comment" />
+                    <input type="hidden" name="NodeID" value="{$node.object.main_node.node_id}" />
+                    <input type="hidden" name="ContentLanguageCode" value="{ezini( 'RegionalSettings', 'Locale', 'site.ini')}" />
+                    <input class="button new_comment" type="submit" name="NewButton" value="{'New comment'|i18n( 'design/ezwebin/full/article' )}" />
+                    </form>
+                {else}
+                    <p>{'%login_link_startLog in%login_link_end or %create_link_startcreate a user account%create_link_end to comment.'|i18n( 'design/ezwebin/full/article', , hash( '%login_link_start', concat( '<a href="', '/user/login'|ezurl(no), '">' ), '%login_link_end', '</a>', '%create_link_start', concat( '<a href="', "/user/register"|ezurl(no), '">' ), '%create_link_end', '</a>' ) )}</p>
+                {/if}
+        </div>
+        {/if}
+        {/if}
+
+        {* if eq( ezini( 'TipAFriend', 'Enabled' ), 'true' )}
+        <div class="attribute-tipafriend">
+            <p><a href={concat( "/content/tipafriend/", $node.node_id )|ezurl} title="{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}">{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}</a></p>
+        </div>
+        {/if *}
+
+        </div>
+    </div>
 
 </div></div></div>
 <div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
