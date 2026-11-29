@@ -15,7 +15,7 @@ if( !is_numeric( $offset ) )
     $offset = 0;
 }
 
-
+/*
 if( $module->isCurrentAction( 'RemoveObjectCollection' ) && $http->hasPostVariable( 'ObjectIDArray' ) )
 {
     $objectIDArray = $http->postVariable( 'ObjectIDArray' );
@@ -25,7 +25,7 @@ if( $module->isCurrentAction( 'RemoveObjectCollection' ) && $http->hasPostVariab
 
     foreach( $objectIDArray as $objectID )
     {
-        $collections += eZInformationCollection::fetchCollectionCountForObject( $objectID );
+        $collections += DiggInfoCollection::fetchCollectionCountForObject( $objectID );
     }
 
     $tpl = eZTemplate::factory();
@@ -50,11 +50,11 @@ if( $module->isCurrentAction( 'ConfirmRemoval' ) )
     {
         foreach( $objectIDArray as $objectID )
         {
-            eZInformationCollection::removeContentObject( $objectID );
+            DiggInfoCollection::removeContentObject( $objectID );
         }
     }
 }
-
+*/
 
 if( eZPreferences::value( 'admin_infocollector_list_limit' ) )
 {
@@ -84,18 +84,18 @@ $objects = $db->arrayQuery( 'SELECT DISTINCT ezcontentobject.id AS contentobject
                                    AND ezcontentobject.contentclass_id = ezcontentclass.id
                                    AND ezcontentclass.version = ' . eZContentClass::VERSION_STATUS_DEFINED . '
                                    AND ezcontentobject.id IN
-                                   ( SELECT DISTINCT ezinfocollection.contentobject_id FROM ezinfocollection )
+                                   ( SELECT DISTINCT digginfocollection.contentobject_id FROM digginfocollection )
                              ORDER BY ezcontentobject.name ASC',
                              array( 'limit'  => (int)$limit,
                                     'offset' => (int)$offset ) );
 
-$infoCollectorObjectsQuery = $db->arrayQuery( 'SELECT COUNT( DISTINCT ezinfocollection.contentobject_id ) as count
-                                               FROM ezinfocollection,
+$infoCollectorObjectsQuery = $db->arrayQuery( 'SELECT COUNT( DISTINCT digginfocollection.contentobject_id ) as count
+                                               FROM digginfocollection,
                                                     ezcontentobject,
                                                     ezcontentobject_tree
                                                WHERE
-                                                    ezinfocollection.contentobject_id=ezcontentobject.id
-                                                    AND ezinfocollection.contentobject_id=ezcontentobject_tree.contentobject_id' );
+                                                    digginfocollection.contentobject_id=ezcontentobject.id
+                                                    AND digginfocollection.contentobject_id=ezcontentobject_tree.contentobject_id' );
 $numberOfInfoCollectorObjects = 0;
 
 if ( $infoCollectorObjectsQuery )
@@ -103,29 +103,39 @@ if ( $infoCollectorObjectsQuery )
     $numberOfInfoCollectorObjects = $infoCollectorObjectsQuery[0]['count'];
 }
 
+// First and last vote and the vote count of every listed object in one grouped query
+// (was three queries per object).
+$collectionStats = array();
+$objectIDs = array();
+foreach ( $objects as $object )
+{
+    $objectIDs[] = (int)$object['contentobject_id'];
+}
+if ( $objectIDs )
+{
+    $rows = $db->arrayQuery( 'SELECT contentobject_id, MIN( created ) AS first_collection, MAX( created ) AS last_collection,
+                                     COUNT(*) AS collections
+                              FROM digginfocollection
+                              WHERE contentobject_id IN ( ' . implode( ', ', $objectIDs ) . ' )
+                              GROUP BY contentobject_id' );
+    foreach ( $rows as $row )
+    {
+        $collectionStats[(int)$row['contentobject_id']] = $row;
+    }
+}
+
 foreach ( array_keys( $objects ) as $i )
 {
-    $firstCollections = eZInformationCollection::fetchCollectionsList( (int)$objects[$i]['contentobject_id'], /* object id */
-                                                                       false, /* creator id */
-                                                                       false, /* user identifier */
-                                                                       array( 'limit' => 1, 'offset' => 0 ), /* limitArray */
-                                                                       array( 'created', true ), /* sortArray */
-                                                                       false  /* asObject */
-                                                                     );
-    $objects[$i]['first_collection'] = $firstCollections[0]['created'];
-
-    $lastCollections = eZInformationCollection::fetchCollectionsList( (int)$objects[$i]['contentobject_id'], /* object id */
-                                                                      false, /* creator id */
-                                                                      false, /* user identifier */
-                                                                      array( 'limit' => 1, 'offset' => 0 ), /* limitArray */
-                                                                      array( 'created', false ), /* sortArray */
-                                                                      false  /* asObject */
-                                                                    );
-    $objects[$i]['last_collection'] = $lastCollections[0]['created'];
-
+    $stats = $collectionStats[(int)$objects[$i]['contentobject_id']] ?? array( 'first_collection' => false, 'last_collection' => false, 'collections' => 0 );
+    $objects[$i]['first_collection'] = $stats['first_collection'];
+    $objects[$i]['last_collection'] = $stats['last_collection'];
     $objects[$i]['class_name'] = eZContentClassNameList::nameFromSerializedString( $objects[$i]['serialized_name_list'] );
-    $objects[$i]['collections']= eZInformationCollection::fetchCollectionCountForObject( $objects[$i]['contentobject_id'] );
+    $objects[$i]['collections'] = (int)$stats['collections'];
 }
+
+// Changes whenever a vote is added or removed: the template keys its list cache on it.
+$voteVersion = $db->arrayQuery( 'SELECT COALESCE( MAX( id ), 0 ) AS max_id, COUNT(*) AS total FROM digginfocollection' );
+$voteVersion = $voteVersion ? $voteVersion[0]['max_id'] . '-' . $voteVersion[0]['total'] : (string)time();
 
 $viewParameters = array( 'offset' => $offset );
 
@@ -135,9 +145,10 @@ $tpl->setVariable( 'limit', $limit );
 $tpl->setVariable( 'view_parameters', $viewParameters );
 $tpl->setVariable( 'object_array', $objects );
 $tpl->setVariable( 'object_count', $numberOfInfoCollectorObjects );
+$tpl->setVariable( 'vote_version', $voteVersion );
 
 $Result = array();
-$Result['content'] = $tpl->fetch( 'design:infocollector/overview.tpl' );
+$Result['content'] = $tpl->fetch( 'design:digg/overview.tpl' );
 $Result['path'] = array( array( 'url' => false,
                                 'text' => ezpI18n::tr( 'kernel/infocollector', 'Collected information' ) ) );
 
