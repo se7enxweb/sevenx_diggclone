@@ -139,3 +139,4 @@ Some problems are more common than others. The most common ones are listed in th
 
 If you have find any problems not handled by this document or the FAQ you can contact 7x through the support system: [https://se7enx.com/contact](https://se7enx.com/contact)
 
+**Official status:** Official Community Project for Exponential 6. Usable with Exponential 6 after review; not yet in the App Store.
