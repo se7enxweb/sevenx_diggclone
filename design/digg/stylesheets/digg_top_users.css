@@ -1,6 +1,7 @@
 /* digg.one top users (/tools/top-users, design digg, full/topusers.tpl): two rankings (top submitters, top
-   commenters) as tabs over a grid of member cards. digg's colours: headings #0a3a62, buttons #0d48a6, links #0066cc,
-   text #333, accent orange #f78200. Tabs: javascript/digg_top_users.js; without it both lists show.
+   commenters) as tabs; the first three of each stand on a podium, the rest follow as a grid of member cards with a bar
+   against the leader's count. digg's colours: headings #0a3a62, buttons #0d48a6, links #0066cc, text #333, accent
+   orange #f78200. Tabs: javascript/digg_top_users.js; without it both lists show.
    Loaded through design.ini [StylesheetSettings] FrontendCSSFileList. */
 .digg-top-users {
     --dtu-ink: #333;
@@ -9,82 +10,125 @@
     --dtu-accent: #0d48a6;
     --dtu-link: #0066cc;
     --dtu-orange: #f78200;
+    --dtu-gold: #f78200;
+    --dtu-silver: #8a97a8;
+    --dtu-bronze: #b0682c;
+    --dtu-green: #1f9d55;
     --dtu-line: #d8dee6;
     --dtu-soft: #f5f7fa;
     --dtu-card: #fff;
-    --dtu-radius: 10px;
+    --dtu-radius: 12px;
     color: var(--dtu-ink);
     font-size: 15px;
     line-height: 1.5;
     min-width: 0;
     overflow-wrap: anywhere;
 }
+.digg-top-users-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect( 0 0 0 0 );
+    white-space: nowrap;
+    border: 0;
+}
 .digg-top-users-head h1 { margin: 0 0 4px; color: var(--dtu-head); }
 .digg-top-users-lead { margin: 0 0 16px; color: var(--dtu-muted); }
 
+/* tabs */
 .digg-top-users-tabs ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 16px;
-    padding: 0;
+    display: inline-grid;
+    grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 4px;
+    margin: 0 0 20px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--dtu-soft);
     list-style: none;
 }
 .digg-top-users-tabs li { margin: 0; padding: 0; background-image: none; list-style: none; }
 .digg-top-users-tab {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--dtu-line);
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
     border-radius: 999px;
-    background: var(--dtu-card);
     color: var(--dtu-accent);
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, color 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
 }
-.digg-top-users-tab:hover { border-color: var(--dtu-accent); text-decoration: none; }
-.digg-top-users-tab[aria-selected="true"] { border-color: var(--dtu-accent); background: var(--dtu-accent); color: #fff; }
+.digg-top-users-tab:hover { background: #e8eef7; text-decoration: none; }
+.digg-top-users-tab[aria-selected="true"] { background: var(--dtu-accent); color: #fff; box-shadow: 0 1px 3px rgba( 10, 58, 98, 0.25 ); }
+.digg-top-users-tab-count {
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #dfe7f3;
+    color: var(--dtu-head);
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+}
+.digg-top-users-tab[aria-selected="true"] .digg-top-users-tab-count { background: rgba( 255, 255, 255, 0.22 ); color: #fff; }
 .digg-top-users-tab:focus-visible,
-.digg-top-users-name:focus-visible { outline: 3px solid var(--dtu-orange); outline-offset: 2px; }
+.digg-top-users-name:focus-visible,
+.digg-top-users-panel:focus-visible { outline: 3px solid var(--dtu-orange); outline-offset: 2px; }
 
-.digg-top-users-panel { margin: 0 0 28px; scroll-margin-top: 80px; }
+/* panels */
+.digg-top-users-panel { margin: 0 0 28px; scroll-margin-top: 80px; border-radius: var(--dtu-radius); }
 .digg-top-users-panel[hidden] { display: none; }
-.digg-top-users-panel h2 { margin: 0 0 2px; color: var(--dtu-head); font-size: 20px; }
+.digg-top-users-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; }
+.digg-top-users-panel-head h2 { margin: 0; padding: 0; border: 0; color: var(--dtu-head); font-size: 20px; }
 .digg-top-users-summary,
-.digg-top-users-empty { margin: 0 0 12px; color: var(--dtu-muted); font-size: 14px; }
+.digg-top-users-empty { margin: 0; color: var(--dtu-muted); font-size: 14px; }
+.digg-top-users-summary strong { color: var(--dtu-head); }
 
+/* lists */
+.digg-top-users-podium,
 .digg-top-users-list {
     display: grid;
-    grid-template-columns: repeat( auto-fill, minmax( min( 100%, 260px ), 1fr ) );
     gap: 12px;
-    margin: 0;
+    margin: 0 0 12px;
     padding: 0;
     list-style: none;
 }
+.digg-top-users-podium { grid-template-columns: repeat( 3, minmax( 0, 1fr ) ); }
+.digg-top-users-list { grid-template-columns: repeat( auto-fill, minmax( min( 100%, 260px ), 1fr ) ); }
+
+/* card: rank, face, who, count; the bar runs along the bottom */
 .digg-top-users-card {
+    position: relative;
     display: grid;
     grid-template-columns: auto auto minmax( 0, 1fr ) auto;
+    grid-template-areas: "rank face who count" "bar bar bar bar";
     align-items: center;
-    gap: 12px;
+    gap: 10px 12px;
     margin: 0;
-    padding: 12px 14px;
+    padding: 12px 14px 10px;
     border: 1px solid var(--dtu-line);
     border-radius: var(--dtu-radius);
     background: var(--dtu-card);
     background-image: none;
     list-style: none;
     box-shadow: 0 1px 2px rgba( 10, 58, 98, 0.06 );
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
-.digg-top-users-card.is-top { border-color: var(--dtu-orange); }
-.digg-top-users-rank {
-    min-width: 28px;
-    color: var(--dtu-muted);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-}
-.digg-top-users-card.is-top .digg-top-users-rank { color: var(--dtu-orange); font-size: 18px; }
+.digg-top-users-card:hover { box-shadow: 0 4px 14px rgba( 10, 58, 98, 0.12 ); transform: translateY( -1px ); }
+.digg-top-users-rank { grid-area: rank; min-width: 26px; color: var(--dtu-muted); font-size: 14px; font-weight: 700; text-align: center; }
+.digg-top-users-face { grid-area: face; position: relative; display: inline-flex; }
+.digg-top-users-who { grid-area: who; display: flex; flex-direction: column; min-width: 0; }
+.digg-top-users-count { grid-area: count; color: var(--dtu-muted); font-size: 12px; text-align: right; white-space: nowrap; }
+.digg-top-users-count strong { display: block; color: var(--dtu-head); font-size: 20px; line-height: 1.1; }
 .digg-top-users-avatar {
     display: inline-flex;
     align-items: center;
@@ -94,9 +138,19 @@
     border-radius: 50%;
     object-fit: cover;
     background: var(--dtu-soft);
+    box-shadow: 0 0 0 1px var(--dtu-line);
 }
-.digg-top-users-avatar.is-initials { background: var(--dtu-accent); color: #fff; font-size: 20px; font-weight: 700; }
-.digg-top-users-who { display: flex; flex-direction: column; min-width: 0; }
+.digg-top-users-avatar.is-initials { background: var(--dtu-accent); color: #fff; font-size: 20px; font-weight: 700; box-shadow: none; }
+.digg-top-users-active {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--dtu-card);
+    border-radius: 50%;
+    background: var(--dtu-green);
+}
 .digg-top-users-name {
     overflow: hidden;
     color: var(--dtu-link);
@@ -105,5 +159,88 @@
     white-space: nowrap;
 }
 .digg-top-users-last { color: var(--dtu-muted); font-size: 12px; }
-.digg-top-users-count { color: var(--dtu-muted); font-size: 12px; text-align: right; white-space: nowrap; }
-.digg-top-users-count strong { display: block; color: var(--dtu-head); font-size: 20px; line-height: 1.1; }
+
+.digg-top-users-share {
+    grid-area: bar;
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--dtu-soft);
+    -webkit-appearance: none;
+    appearance: none;
+}
+.digg-top-users-share::-webkit-meter-bar { height: 6px; border: 0; border-radius: 999px; background: var(--dtu-soft); }
+.digg-top-users-share::-webkit-meter-optimum-value { border-radius: 999px; background: var(--dtu-accent); }
+.digg-top-users-share::-moz-meter-bar { border-radius: 999px; background: var(--dtu-accent); }
+
+/* podium: three columns at every width, stacked and centred, a medal colour per place */
+.digg-top-users-card.is-podium {
+    grid-template-columns: 1fr;
+    grid-template-areas: "face" "who" "count" "bar";
+    justify-items: center;
+    padding: 22px 16px 14px;
+    border-top: 4px solid var(--dtu-gold);
+    text-align: center;
+}
+.digg-top-users-card.is-rank-2 { border-top-color: var(--dtu-silver); }
+.digg-top-users-card.is-rank-3 { border-top-color: var(--dtu-bronze); }
+.digg-top-users-card.is-podium .digg-top-users-rank {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--dtu-gold);
+    color: #fff;
+    font-size: 14px;
+}
+.digg-top-users-card.is-rank-2 .digg-top-users-rank { background: var(--dtu-silver); }
+.digg-top-users-card.is-rank-3 .digg-top-users-rank { background: var(--dtu-bronze); }
+.digg-top-users-card.is-podium .digg-top-users-avatar { width: 72px; height: 72px; font-size: 28px; }
+.digg-top-users-card.is-podium .digg-top-users-active { right: 2px; bottom: 3px; width: 16px; height: 16px; }
+.digg-top-users-card.is-podium .digg-top-users-who { align-items: center; max-width: 100%; }
+.digg-top-users-card.is-podium .digg-top-users-name { max-width: 100%; font-size: 17px; }
+.digg-top-users-card.is-podium .digg-top-users-count { text-align: center; }
+.digg-top-users-card.is-podium .digg-top-users-count strong { font-size: 28px; }
+
+@media ( prefers-reduced-motion: reduce ) {
+    .digg-top-users-card { transition: none; }
+    .digg-top-users-card:hover { transform: none; }
+}
+
+/* the whole card is the link to the member's profile (a bigger target on touch screens) */
+.digg-top-users-name::after { content: ""; position: absolute; inset: 0; border-radius: var(--dtu-radius); }
+.digg-top-users-name:focus-visible { outline: none; }
+.digg-top-users-card:focus-within { outline: 3px solid var(--dtu-orange); outline-offset: 2px; }
+.digg-top-users-card:has( .digg-top-users-name:focus:not( :focus-visible ) ) { outline: none; }
+
+/* phones: full-width tabs with short labels, a compact podium, smaller list cards */
+@media ( max-width: 560px ) {
+    .digg-top-users-tabs ul { display: grid; width: 100%; }
+    .digg-top-users-tab { padding: 0 10px; font-size: 14px; }
+    .digg-top-users-tab-label { text-transform: capitalize; }
+    .digg-top-users-tab-top {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect( 0 0 0 0 );
+        white-space: nowrap;
+    }
+    .digg-top-users-podium { gap: 8px; }
+    .digg-top-users-card.is-podium { padding: 18px 6px 10px; gap: 6px; }
+    .digg-top-users-card.is-podium .digg-top-users-rank { top: 6px; left: 6px; width: 22px; height: 22px; font-size: 12px; }
+    .digg-top-users-card.is-podium .digg-top-users-avatar { width: 52px; height: 52px; font-size: 22px; }
+    .digg-top-users-card.is-podium .digg-top-users-active { width: 14px; height: 14px; }
+    .digg-top-users-card.is-podium .digg-top-users-name { font-size: 14px; }
+    .digg-top-users-card.is-podium .digg-top-users-last { display: none; }
+    .digg-top-users-card.is-podium .digg-top-users-count strong { font-size: 22px; }
+    .digg-top-users-card { gap: 8px 10px; padding: 10px 12px 8px; }
+    .digg-top-users-avatar { width: 40px; height: 40px; font-size: 17px; }
+}
