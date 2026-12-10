@@ -140,3 +140,12 @@ Some problems are more common than others. The most common ones are listed in th
 If you have find any problems not handled by this document or the FAQ you can contact 7x through the support system: [https://se7enx.com/contact](https://se7enx.com/contact)
 
 **Official status:** Official Community Project for Exponential 6. Usable with Exponential 6 after review; not yet in the App Store.
+
+Credits
+-------
+
+* The OPML icon of the footer's "this page in other formats" row (design/digg/images/icons/opml-icon-mono.svg) is
+  adapted from "OPML icon" by Ken Rossi, The OPML Icon Project, via Wikimedia Commons, licensed
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); see design/digg/images/icons/README-opml-icon.txt.
+* The printer and outline icons next to it are [Bootstrap Icons](https://icons.getbootstrap.com/) "printer" and
+  "list-nested" (MIT License).

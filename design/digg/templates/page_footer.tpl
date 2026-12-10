@@ -15,6 +15,7 @@
         <li><span class="copyright">© {$startyear} - {currentdate()|datetime( 'custom', '%Y' )} digg.one - all rights reserved</span></li>
         </ul>
       </div>
+      {include uri='design:parts/page_formats.tpl'}
     
       <div class="poweredby-text">
         Digg [Sigma] Powered by <a href="https://exponential.earth" title="Exponential CMS Open Source Web Content Management">Exponential</a>

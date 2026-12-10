@@ -352,6 +352,45 @@ input[hidden],
    inline <style> (page_head_displaystyles.tpl), and no digg template uses these classes (2026-12-10) */
 .limitdisplay-user { display: none; }
 
+/* the footer's row of this page in other forms (parts/page_formats.tpl; owner request 2026-12-10): print, OPML and
+   outline, centered under the footer links; every link a 44px square, the icons in the footer's link color */
+.footer-formats ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+.footer-formats li { margin: 0; padding: 0; background: none; list-style: none; }
+.footer-formats li::before,
+.footer-formats li::after { content: none; }
+.footer-formats a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var( --dw-radius-small, 8px );
+    color: var( --dg-link );
+}
+.footer-formats a:hover { background: var( --dg-surface-2 ); }
+.footer-formats a:focus-visible {
+    outline: 2px solid var( --dg-focus );
+    outline-offset: 2px;
+}
+.footer-formats-icon {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+}
+@media print {
+    .footer-formats { display: none; }
+}
+
 /* footer and the fortune quote */
 html[data-digg-theme="dark"] .footer-main,
 html[data-digg-theme="dark"] .footer-main .container,
