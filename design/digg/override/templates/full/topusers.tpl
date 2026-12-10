@@ -1,188 +1,73 @@
-{* Category - Full view *}
-{*
-<div id="google-broad"><div>
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7402149281256266"
-     crossorigin="anonymous"></script>
-
-<script type="text/javascript"><!--
-google_ad_client = "pub-7489042062340760";
-google_ad_width = 728;
-google_ad_height = 90;
-google_ad_format = "728x90_as";
-google_ad_type = "text";
-google_ad_channel ="4567327683";
-google_color_border = "F7F8FB";
-google_color_bg = "F7F8FB";
-google_color_link = "0033CC";
-google_color_url = "0066CC";
-google_color_text = "666666";
-//--></script>
-<script type="text/javascript" src="http://web.archive.org/web/20051102024325js_/http://pagead2.googlesyndication.com/pagead/show_ads.js">
-</script><iframe name="google_ads_frame" src="http://web.archive.org/web/20051031234719/http://pagead2.googlesyndication.com/pagead/ads?client=ca-pub-7489042062340760&amp;dt=1130899405024&amp;lmt=1726943802&amp;format=728x90_as&amp;output=html&amp;channel=4567327683&amp;url=http%3A%2F%2Fdigg.one%2F&amp;color_bg=F7F8FB&amp;color_text=666666&amp;color_link=0033CC&amp;color_url=0066CC&amp;color_border=F7F8FB&amp;ad_type=text&amp;cc=100&amp;u_h=1440&amp;u_w=2560&amp;u_ah=1415&amp;u_aw=2521&amp;u_cd=30&amp;u_his=12&amp;u_nplug=6&amp;u_nmime=6" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" data-ruffle-polyfilled="" width="728" height="90" frameborder="0"><img height="1" width="1" border="0" src="http://web.archive.org/web/20051031234719/http://pagead2.googlesyndication.com/pagead/imp.gif?event=noiframe&client=ca-pub-7489042062340760&dt=1130899405024&lmt=1726943802&format=728x90_as&output=html&channel=4567327683&url=http%3A%2F%2Fdigg.one%2F&color_bg=F7F8FB&color_text=666666&color_link=0033CC&color_url=0066CC&color_border=F7F8FB&ad_type=text&cc=100&u_h=1440&u_w=2560&u_ah=1415&u_aw=2521&u_cd=30&u_his=12&u_nplug=6&u_nmime=6" /></iframe>
-
-</div></div>
-*}
-
-{set-block scope=root variable=cache_ttl}0{/set-block}
-{def $childNodes = array()}
-
+{* Top users (/tools/top-users, object 757) - full view.
+   Two rankings of members, counted by fetch( 'diggstats', ... ) in one grouped query each (sevenx_diggclone,
+   classes/sevenxdiggclonetopownersfunctioncollection.php): published stories and published comments per owner,
+   anonymous excluded, hidden content excluded. Look: stylesheets/digg_top_users.css; tabs: javascript/digg_top_users.js
+   (without the script both lists show one below the other, reachable through the anchor links). *}
+{set-block scope=root variable=cache_ttl}3600{/set-block}
 <div class="border-box">
 <div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
-
 <div class="content-view-full">
     <div class="class-category">
-{*
-        <div class="attribute-header">
-            <h1>{attribute_view_gui attribute=$node.data_map.name}</h1>
-        </div>
-*}
-    <div id="sidebar"><div class="note-temp" id="note-temp">
-<p><strong>What's Digg?</strong>
-Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href="https://digg.one/about">Learn more</a>.</p>
-</div>
-<ul class="main-menu"><li id="main-digg"><a href="https://digg.one/diggall">digg for stories <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
-
-<li id="main-submit"><a onclick="document.getElementById('btn-submit').click(); return false;" href="https://digg.one/submit">navigate to a category and submit a new story</a></li>
-<li class="side-boxed"><div class="boxed">
-
-<div>
-{*<span>recently promoted stories:</span>*}
-<span>categories for stories:</span>
-
-<ul class="column-list">
-          <li><a href="https://digg.one/c">all</a></li>
-
-	  <li><a href="https://digg.one/c/apple">apple</a></li>
-	  <li><a href="https://digg.one/deals">deals</a></li>
-	  <li><a href="https://digg.one/c/design">design</a></li>
-	  <li><a href="https://digg.one/c/gaming">gaming</a></li>
-	  <li><a href="https://digg.one/c/hardware">hardware</a></li>
-	  <li><a href="https://digg.one/c/links">links</a></li>
-	  <li><a href="https://digg.one/c/linux-unix">linux/unix</a></li>
-	  <li><a href="https://digg.one/c/mods">mods</a></li>
-	  <li><a href="https://digg.one/c/movies">movies</a></li>
-	  <li><a href="https://digg.one/c/music">music</a></li>
-	  <li><a href="https://digg.one/c/programming">programming</a></li>
-	  <li><a href="https://digg.one/c/robots">robots</a></li>
-	  <li><a href="https://digg.one/c/science">science</a></li>
-	  <li><a href="https://digg.one/c/security">security</a></li>
-	  <li><a href="https://digg.one/c/software">software</a></li>
-	  <li><a href="https://digg.one/c/technology">technology</a></li>
-         </ul><br style="clear: both;"></div></div></li>
-{*	 <li class="menu-item">
-	 <span id="bubble">digg&nbsp;podcast:<a href="http://web.archive.org/web/20051102024325/http://phobos.apple.com/WebObjects/MZStore.woa/wa/viewPodcast?id=76140881&amp;s=143441" id="p1">itunes</a> <a href="http://web.archive.org/web/20051102024325/http://odeo.com/channel/4565/view" id="p2">odeo</a> <a href="http://web.archive.org/web/20051102024325/http://feeds.feedburner.com/diggnation" id="p3">feed</a></span></li> *}
-
-{*
-<li><a href="https://digg.one/c/jshomepageedit">add digg news to your site</a></li>
-<li><a href="https://digg.one/spy">digg spy</a></li>
-*}
-<li><a href="https://digg.one/topstories">top stories</a></li>
-<li><a href="https://digg.one/topusers">top users</a></li>
-<li><a href="https://digg.one/content/search">search</a></li>
-<li><a href="https://digg.one/c/news">digg news</a></li>
-<li><a href="https://digg.one/c/content/contact-form">report a website bug</a></li>
-</ul>
-
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in rss<img src={"digg/rss.gif"|ezimage()} alt="RSS" width="29" height="14"></a>
-</div>
-
-	{if eq( ezini( 'folder', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
-            {if $node.object.data_map.short_description.has_content}
-                <div class="attribute-short">
-                    {attribute_view_gui attribute=$node.data_map.short_description}
-                </div>
-            {/if}
-        {/if}
-
-        {if $node.object.data_map.description.has_content}
-            <div class="attribute-long">
-                {attribute_view_gui attribute=$node.data_map.description}
-            </div>
-        {/if}
-
-        {if $node.object.data_map.show_children.data_int}
-            {def $fetch_limit = 260
-	         $page_limit = 10
-                 $classes = array( 'story' )
-                 $children = array()
-                 $children_count = ''}
-                 
-            {if le( $node.depth, '3')}
-                {set $classes=array( 'story' )}
-            {/if}
-
-{def $parent_node_id=$node.node_id}
-{if $node.node_id|eq( 687 )}
-{set $parent_node_id=687}
-{elseif $node.node_id|eq( 277 )}
-{set $parent_node_id=687}
-{elseif $node.node_id|eq( 709 )}
-{set $parent_node_id=687}
-{/if}
-
-            {* set $children=fetch( 'content', 'list', hash( 'parent_node_id', $node.node_id,
-                                                          'offset', $view_parameters.offset,
-                                                          'class_filter_type', 'exclude',
-                                                          'class_filter_array', $classes,
-						          'sort_by', array( 'attribute', false(), 382 ),
-                                                          'limit', $fetch_limit ) )*}
-
-            {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
-                                                          'offset', $view_parameters.offset,
-                                                          'class_filter_type', 'include',
-                                                          'class_filter_array', $classes,
-						          'sort_by', array( 'published', true() ),
-                                                          'limit', $page_limit ) )
-                 $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
-                                                                      'class_filter_type', 'include',
-                                                                      'class_filter_array', $classes ) )}
-
-{def $total_count=0
-     $total_diggs=0}
-
-    {foreach $children as $index => $child}
-{*    <b>{$index}</b> *}
-     {set $total_count=fetch( 'content', 'collected_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.attribute_original_id ) )
-          $total_diggs=$total_count[0]}
-     {set $childNodes=$childNodes|append( array( $total_diggs, $child ) )}
-     {if $index|eq($fetch_limit)}{break}{/if}
-    {/foreach}
-
-    {set $childNodes=$childNodes|arsort(SORT_NUMERIC)}
-    <div class="content-view-children float-break">
-
-    {if $children_count}
-    {foreach $childNodes as $child}
-         {cache-block keys=$child[0]}
-         {node_view_gui view=line content_node=$child[1] diggs=$child[0]}
-         {delimiter}
-             {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
-         {/delimiter}
-	 {/cache-block}
-    {/foreach}
-    </div>    
-
-
-{*
-            <div class="content-view-children gallery-items-main">
-                {foreach $children as $child }
-                    {node_view_gui view='line' content_node=$child}
+       {include uri='design:parts/page_nav_sidebar.tpl' current_node=$node}
+{cache-block keys=array( 'digg-top-users', 3 ) expiry=1800 subtree_expiry=687}
+{def $lists = array( hash( 'id', 'top-submitters', 'class', 'story', 'title', 'Top submitters', 'unit', 'story', 'units', 'stories', 'empty', 'No stories yet.' ),
+                     hash( 'id', 'top-commenters', 'class', 'comment', 'title', 'Top commenters', 'unit', 'comment', 'units', 'comments', 'empty', 'No comments yet.' ) )
+     $limit = 50
+     $summary = false()
+     $items = array()
+     $initial = ''}
+        <section class="digg-top-users" data-digg-top-users>
+            <header class="digg-top-users-head">
+                <h1>{$node.name|wash()}</h1>
+                <p class="digg-top-users-lead">The members who submit and discuss the most on digg.one. Counts include published, visible stories and comments.</p>
+            </header>
+            <nav class="digg-top-users-tabs" aria-label="Rankings">
+                <ul role="list">
+                {foreach $lists as $list}
+                    <li><a class="digg-top-users-tab" href="#{$list.id}" data-digg-tab="{$list.id}">{$list.title}</a></li>
                 {/foreach}
-            </div>
-*}
-            {include name=navigator
-                     uri='design:navigator/google.tpl'
-                     page_uri=$node.url_alias
-                     item_count=$children_count
-                     view_parameters=$view_parameters
-                     item_limit=$page_limit}
-
-        {/if}
+                </ul>
+            </nav>
+            {foreach $lists as $list}
+            {set $summary = fetch( 'diggstats', 'top_owners_summary', hash( 'class_identifier', $list.class ) )
+                 $items = fetch( 'diggstats', 'top_owners', hash( 'class_identifier', $list.class, 'limit', $limit ) )}
+            <section class="digg-top-users-panel" id="{$list.id}" data-digg-panel="{$list.id}" aria-labelledby="{$list.id}-title">
+                <h2 id="{$list.id}-title">{$list.title}</h2>
+                <p class="digg-top-users-summary">{$summary.objects} {cond( $summary.objects|eq( 1 ), $list.unit, $list.units )} by {$summary.owners} {cond( $summary.owners|eq( 1 ), 'member', 'members' )}{if $summary.owners|gt( $limit )}, top {$limit} shown{/if}</p>
+                {if $items|count}
+                <ol class="digg-top-users-list" role="list">
+                {foreach $items as $item}
+                    {set $initial = $item.name|trim|extract_left( 1 )|upcase}
+                    <li class="digg-top-users-card{if $item.rank|le( 3 )} is-top is-top-{$item.rank}{/if}" data-owner="{$item.owner_id}" data-count="{$item.count}">
+                        <span class="digg-top-users-rank" aria-label="Rank {$item.rank}">{$item.rank}</span>
+                        {if and( $item.node, $item.node.data_map.image.has_content )}
+                        <img class="digg-top-users-avatar" src={$item.node.data_map.image.content['small'].url|ezroot} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                        {else}
+                        <span class="digg-top-users-avatar is-initials" aria-hidden="true">{if $initial}{$initial|wash()}{else}?{/if}</span>
+                        {/if}
+                        <span class="digg-top-users-who">
+                            {if $item.node}
+                            <a class="digg-top-users-name" href={$item.node.url_alias|ezurl}>{$item.name|wash()}</a>
+                            {else}
+                            <span class="digg-top-users-name">{$item.name|wash()}</span>
+                            {/if}
+                            <span class="digg-top-users-last">last {$list.unit} <time datetime="{$item.last_published|datetime( 'custom', '%Y-%m-%d' )}">{$item.last_published|l10n( 'shortdate' )}</time></span>
+                        </span>
+                        <span class="digg-top-users-count"><strong>{$item.count}</strong> {cond( $item.count|eq( 1 ), $list.unit, $list.units )}</span>
+                    </li>
+                {/foreach}
+                </ol>
+                {else}
+                <p class="digg-top-users-empty">{$list.empty}</p>
+                {/if}
+            </section>
+            {/foreach}
+        </section>
+{undef $lists $limit $summary $items $initial}
+{/cache-block}
     </div>
 </div>
-
 </div></div></div>
 <div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
 </div>

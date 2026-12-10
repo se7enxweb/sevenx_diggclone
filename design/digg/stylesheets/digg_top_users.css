@@ -1,0 +1,109 @@
+/* digg.one top users (/tools/top-users, design digg, full/topusers.tpl): two rankings (top submitters, top
+   commenters) as tabs over a grid of member cards. digg's colours: headings #0a3a62, buttons #0d48a6, links #0066cc,
+   text #333, accent orange #f78200. Tabs: javascript/digg_top_users.js; without it both lists show.
+   Loaded through design.ini [StylesheetSettings] FrontendCSSFileList. */
+.digg-top-users {
+    --dtu-ink: #333;
+    --dtu-muted: #5b6573;
+    --dtu-head: #0a3a62;
+    --dtu-accent: #0d48a6;
+    --dtu-link: #0066cc;
+    --dtu-orange: #f78200;
+    --dtu-line: #d8dee6;
+    --dtu-soft: #f5f7fa;
+    --dtu-card: #fff;
+    --dtu-radius: 10px;
+    color: var(--dtu-ink);
+    font-size: 15px;
+    line-height: 1.5;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.digg-top-users-head h1 { margin: 0 0 4px; color: var(--dtu-head); }
+.digg-top-users-lead { margin: 0 0 16px; color: var(--dtu-muted); }
+
+.digg-top-users-tabs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+.digg-top-users-tabs li { margin: 0; padding: 0; background-image: none; list-style: none; }
+.digg-top-users-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--dtu-line);
+    border-radius: 999px;
+    background: var(--dtu-card);
+    color: var(--dtu-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.digg-top-users-tab:hover { border-color: var(--dtu-accent); text-decoration: none; }
+.digg-top-users-tab[aria-selected="true"] { border-color: var(--dtu-accent); background: var(--dtu-accent); color: #fff; }
+.digg-top-users-tab:focus-visible,
+.digg-top-users-name:focus-visible { outline: 3px solid var(--dtu-orange); outline-offset: 2px; }
+
+.digg-top-users-panel { margin: 0 0 28px; scroll-margin-top: 80px; }
+.digg-top-users-panel[hidden] { display: none; }
+.digg-top-users-panel h2 { margin: 0 0 2px; color: var(--dtu-head); font-size: 20px; }
+.digg-top-users-summary,
+.digg-top-users-empty { margin: 0 0 12px; color: var(--dtu-muted); font-size: 14px; }
+
+.digg-top-users-list {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( min( 100%, 260px ), 1fr ) );
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.digg-top-users-card {
+    display: grid;
+    grid-template-columns: auto auto minmax( 0, 1fr ) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--dtu-line);
+    border-radius: var(--dtu-radius);
+    background: var(--dtu-card);
+    background-image: none;
+    list-style: none;
+    box-shadow: 0 1px 2px rgba( 10, 58, 98, 0.06 );
+}
+.digg-top-users-card.is-top { border-color: var(--dtu-orange); }
+.digg-top-users-rank {
+    min-width: 28px;
+    color: var(--dtu-muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+.digg-top-users-card.is-top .digg-top-users-rank { color: var(--dtu-orange); font-size: 18px; }
+.digg-top-users-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--dtu-soft);
+}
+.digg-top-users-avatar.is-initials { background: var(--dtu-accent); color: #fff; font-size: 20px; font-weight: 700; }
+.digg-top-users-who { display: flex; flex-direction: column; min-width: 0; }
+.digg-top-users-name {
+    overflow: hidden;
+    color: var(--dtu-link);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.digg-top-users-last { color: var(--dtu-muted); font-size: 12px; }
+.digg-top-users-count { color: var(--dtu-muted); font-size: 12px; text-align: right; white-space: nowrap; }
+.digg-top-users-count strong { display: block; color: var(--dtu-head); font-size: 20px; line-height: 1.1; }
