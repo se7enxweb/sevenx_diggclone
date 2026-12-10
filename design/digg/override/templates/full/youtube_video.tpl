@@ -76,23 +76,10 @@
        category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a> | <a href={concat("/spy/collectionlist/", $node.object.id)|ezurl} class="">{"story digg history"}</a>
        </span>
      </div>
-     <div class="news-details" style="margin-top: 0.31rem;">
-         <a href="/about/moderation" style="font-weight: bolder; text-color: #000000">Moderation</a>
-<form method="post" action={"contextual/action"|ezurl} name="diggs{$node.node_id}" id="diggs{$node.node_id}">
-         <form method="post" action={"contextual/action"|ezurl} name="diggs{$node.node_id}" id="moderation{$node.node_id}">
-         <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
-         <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-         <input type="hidden" name="ContentObjectAttributeID" value="{$node.data_map.moderation.id}" />
-         <input type="hidden" name="ViewMode" value="full" />
-         {attribute_view_gui attribute=$node.data_map.moderation slim=true()}
-
-         <input class="button" type="submit" style="display:none;" id="ActionCollectInformationModeration" name="ActionCollectInformation" value="{"Moderate Post"|i18n("design/ezwebin/full/poll")}" />
-	 <a onClick="document.getElementById('ActionCollectInformationModeration').click(); return false;" href="#">Moderate this story</a> 
-     </div>
-    		<!-- google_ad_section_end -->
+     {include uri='design:diggmoderation/form.tpl' node=$node}
+     <!-- google_ad_section_end -->
 	</div>
     </div>
-</form>
 	
         {if is_unset( $versionview_mode )}
         {if $node.data_map.enable_comments.data_int}
