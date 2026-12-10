@@ -143,10 +143,14 @@
                             <li>
                                 <a href="/user/login" role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>login</a>
                             </li>
+                            {* a new password by e-mail, for visitors only like signup and login (owner request 2026-12-10) *}
+                            <li>
+                                <a href={'/user/forgotpassword'|ezurl} class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>{'forgot password'|i18n( 'design/digg/menu' )}</a>
+                            </li>
                         {/if}
                         {if and( $current_user.contentobject_id|ne(10), $item.data_map.location.content|eq('/user/login' ) )}
                             <li>
-                                <a href={$cu_main_node_uri|ezurl} class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>Your Profile</a>
+                                <a href={$cu_main_node_uri|ezurl} class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>{'your profile'|i18n( 'design/digg/menu' )}</a>
                             </li>
                             <li>
                                 <form name="edit-user-profile" method="post" action={'content/action'|ezurl}>
