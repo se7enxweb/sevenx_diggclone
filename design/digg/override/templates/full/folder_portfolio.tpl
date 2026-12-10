@@ -1,7 +1,7 @@
 {* Folder - Full view *}
 
-{set-block scope=global variable=cache_ttl}0{/set-block}
-{set-block scope=root variable=cache_ttl}0{/set-block}
+{set-block scope=global variable=cache_ttl}3600{/set-block}
+{set-block scope=root variable=cache_ttl}3600{/set-block}
 
 <div class="border-box portfolio-box">
 <div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>

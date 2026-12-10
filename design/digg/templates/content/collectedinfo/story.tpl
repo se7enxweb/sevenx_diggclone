@@ -1,6 +1,6 @@
 {set-block scope=global variable=title}{'Story Diggs %pollname'|i18n( 'design/ezwebin/collectedinfo/poll', , hash( '%pollname', $node.name|wash() ) )}{/set-block}
 
-{def $total_count=fetch( 'content', 'collected_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )[0]}
+{def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )[0]}
 
 <div class="border-box">
 <div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
@@ -31,31 +31,12 @@
 
         {/if}
 
-        <form method="post" action={"content/action"|ezurl} name="diggs{$node.node_id}" id="diggs{$node.node_id}">
-        <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
-        <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-        <input type="hidden" name="ViewMode" value="full" />
-
-        <div class="content-diggs" style="display: none;">
-        {attribute_view_gui attribute=$node.data_map.diggs}
-
-        {if is_unset( $versionview_mode )}
-        <input class="button" type="submit" id="ActionCollectInformation" name="ActionCollectInformation" value="{"Digg it"|i18n("design/ezwebin/full/poll")}" />
-        <input class="button" type="submit" name="ActionCollectInformation" value="{"UnDigg"|i18n("design/ezwebin/full/poll")}" />
-        {/if}
-
-        </div>
-
-    <ul class="news-digg">
-      <li class="digg-count shade-5" id="main0"><a href={concat($node.url_alias, "/")|ezurl()} id="diggs0">{cache-block keys=$total_count}{if $total_count|gt(0)}{$total_count}{else}0{/if}{/cache-block} diggs</a></li>
-      <li class="digg-it" id="diglink0" onClick="document.getElementById('ActionCollectInformation').click(); return false;"><a href="https://digg.one/notice">digg it</a></li>
-      <li class="undigg-it" id="undiglink0" onClick="document.getElementsByName('ContentObjectAttribute_data_option_value_{$node.data_map.diggs.contentclassattribute_id}')[1].checked = true;document.getElementById('ActionCollectInformation').click(); return false;"><a href="https://digg.one/notice">undigg</a></li>
-    </ul>
-
+        {def $digg_vote_user_id=fetch( 'user', 'current_user' ).contentobject.id}
+        {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_count current_node=$node currentUserID=$digg_vote_user_id}
 <div class="news-body">
 <h3 id="title2"><a href={$node.url_alias|ezurl}><!-- google_ad_section_start -->{$node.data_map.title.content|wash}</a></h3>
      <p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a> {$node.object.published|datetime( 'custom', '%Y/\
-%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} (<a href={$node.data_map.link.content|ezurl()} class="simple tight" title="{$node.data_map.title.content|wash}">via <a href={$node.data_map.link.content}>{$node.data_map.link.content}...</a>)</p>
+%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} {if $node.data_map.link.has_content}{def $sx_via = $node.data_map.link.content|explode( '/' )}{set $sx_via = cond( gt( $sx_via|count, 2 ), $sx_via.2, $node.data_map.link.content )|explode( ':' ).0|downcase}{if $sx_via|begins_with( 'www.' )}{set $sx_via = $sx_via|extract( 4 )}{/if}(via <a href="{$node.data_map.link.content|wash}" class="simple tight" title="{$node.data_map.title.content|wash}" rel="nofollow noopener">{$sx_via|wash}</a>){undef $sx_via}{/if}</p>
      {section show=$node.data_map.intro.content.is_empty|not}<p>{attribute_view_gui attribute=$node.data_map.intro}</p>{/section}
 
      {if $node.data_map.body.content.is_empty|not}
@@ -82,19 +63,19 @@
      <div class="news-details">
        <a href={$node.url_alias|ezurl} class="tool comments">{$node.children|count} comments</a>
        {*<a href="/web/20051201015817/http://digg.com/bnotice" class="tool">blog this</a>*}{* <span class="tool">category: <a href="/web/20051201015817/http://digg.com/science">science</a></span> *}
-       <span class="tool">category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a></span>
+       <span class="tool">category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a></span> | <a href={concat("/spy/collectionlist/", $node.object.id)|ezurl} class="">{"story digg history"}</a>
      </div>
                 <!-- google_ad_section_end -->
 <br />
         {foreach $object.contentobject_attributes as $contentobject_attribute_item}
             {if $contentobject_attribute_item.contentclass_attribute.is_information_collector}
             {def  $attribute=$contentobject_attribute_item
-                  $contentobject_attribute_id=cond( $attribute|get_class|eq( 'ezinformationcollectionattribute' ),$attribute.contentobject_attribute_id,
+                  $contentobject_attribute_id=cond( $attribute|get_class|eq( 'digginfocollectionattribute' ),$attribute.contentobject_attribute_id,
                                                    $attribute|get_class|eq( 'ezcontentobjectattribute' ),$attribute.id )
-                  $contentobject_attribute=cond( $attribute|get_class|eq( 'ezinformationcollectionattribute' ),$attribute.contentobject_attribute,
+                  $contentobject_attribute=cond( $attribute|get_class|eq( 'digginfocollectionattribute' ),$attribute.contentobject_attribute,
                                                 $attribute|get_class|eq( 'ezcontentobjectattribute' ),$attribute )
-                  $total_items_count=fetch( 'content', 'collected_info_count', hash( 'object_attribute_id', $contentobject_attribute_id ) )
-                  $item_counts=fetch( 'content', 'collected_info_count_list', hash( 'object_attribute_id', $contentobject_attribute_id  ) )}
+                  $total_items_count=fetch( 'contextual', 'collected_digg_info_count', hash( 'object_attribute_id', $contentobject_attribute_id ) )
+                  $item_counts=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $contentobject_attribute_id  ) )}
 <!--
                 <h3>{$contentobject_attribute.content.name}</h3>
 -->
@@ -170,9 +151,6 @@
 
         </div>
     </div>
-</form>
-
-
         </div>
     </div>
 </div>

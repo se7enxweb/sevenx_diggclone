@@ -24,7 +24,8 @@ google_color_text = "666666";
 </div></div>
 *}
 
-{set-block scope=root variable=cache_ttl}86400{/set-block}
+{* an hour (was a day): the activity figures below change with every story, digg and comment (owner request 2026-12-09) *}
+{set-block scope=root variable=cache_ttl}3600{/set-block}
 {def $childNodes = array()}
 
 <div class="border-box">
@@ -32,7 +33,8 @@ google_color_text = "666666";
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
 
 <div class="content-view-full">
-    <div class="class-folder">
+    {* digg-dark-ok: this page has a dark mode (stylesheets/digg_theme.css; owner request 2026-12-09) *}
+    <div class="class-folder digg-dark-ok">
          <p>
     	 <div id="sidebar"><div class="note-temp" id="note-temp">
 	 <p><strong>What's Digg?</strong>
@@ -69,7 +71,7 @@ google_color_text = "666666";
 	  <li><a href="https://digg.one/c/security">security</a></li>
 	  <li><a href="https://digg.one/c/software">software</a></li>
 	  <li><a href="https://digg.one/c/technology">technology</a></li>
-         </ul><br style="clear: both;"></div></div></li>
+         </ul><br class="dc-clear"></div></div></li>
 {*	 <li class="menu-item">
 	 <span id="bubble">digg&nbsp;podcast:<a href="http://web.archive.org/web/20051102024325/http://phobos.apple.com/WebObjects/MZStore.woa/wa/viewPodcast?id=76140881&amp;s=143441" id="p1">itunes</a> <a href="http://web.archive.org/web/20051102024325/http://odeo.com/channel/4565/view" id="p2">odeo</a> <a href="http://web.archive.org/web/20051102024325/http://feeds.feedburner.com/diggnation" id="p3">feed</a></span></li> *}
 
@@ -77,7 +79,7 @@ google_color_text = "666666";
 <li><a href="https://digg.one/c/jshomepageedit">add digg news to your site</a></li>
 <li><a href="https://digg.one/spy">digg spy</a></li>
 *}
-<li><a href="https://digg.one/spy/overview">digg spy</a></li>
+<li><a href="https://digg.one/spy">digg spy</a></li>
 <li><a href="https://digg.one/topstories">top stories</a></li>
 <li><a href="https://digg.one/topusers">top users</a></li>
 <li><a href="https://digg.one/content/search">search</a></li>
@@ -85,7 +87,7 @@ google_color_text = "666666";
 <li><a href="https://digg.one/c/content/contact-form">report a website bug</a></li>
 </ul>
 
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in rss<img src={"digg/rss.gif"|ezimage()} alt="RSS" width="29" height="14"></a>
+<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in Atom<img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
 </div>
 
     	 <div class="attribute-short">
@@ -101,6 +103,15 @@ google_color_text = "666666";
         <p class="date">
              Joined: {$node.object.published|l10n(shortdatetime)}
         </p>
+        {* activity figures (owner request 2026-12-09) *}
+        {include uri='design:parts/digg_member_stats.tpl' user_id=$node.contentobject_id since=$node.object.published}
+        {* followers and the Follow button (owner request 2026-12-10); the state is set by javascript/digg_category_cards.js,
+           the page is view-cached for everybody with the same roles *}
+        {def $dm_profile=fetch( 'diggstats', 'member', hash( 'user_id', $node.contentobject_id ) )}
+        <div class="dc-scope dm-profile-follow"><span class="dm-followers" data-dm-followers="{$node.contentobject_id}">{$dm_profile.followers} follower{if $dm_profile.followers|ne( 1 )}s{/if}</span>
+        {include uri='design:parts/digg_member_follow_button.tpl' member_id=$node.contentobject_id name=$node.name signed_in=fetch( 'user', 'current_user' ).is_logged_in followed=false() back=concat( '/', $node.url_alias )}
+        </div>
+        {undef $dm_profile}
 
 	<div class="">
 	{def $rssfeedlist = fetch( 'rssfeeds', 'subtree_list', hash( 'node_id', $node.node_id, 'max_depth', 1 ) )
@@ -144,101 +155,52 @@ google_color_text = "666666";
         {/if}
 
 
-        {*if $node.object.data_map.show_children.data_int *}
-            {def $fetch_limit = 260
-	         $page_limit = 10
-                 $classes = array( 'story', 'youtube_video', 'instagram_video' )
-                 $children = array()
-                 $children_count = ''}
-                 
-            {* if le( $node.depth, '3')}
-                {set $classes=array( 'link','category','article', 'folder', 'image', 'user' )}
+        {* The member's dugg and submitted stories. Both lists are fetched by the member (votes, owner),
+           not by the nodes below the profile: older members' stories have no location there. *}
+        {def $member_diggs_uri = concat( $node.url_alias, '/diggs' )
+             $member_submitted_uri = concat( $node.url_alias, '/submitted' )}
+        {foreach $node.children as $member_child}
+            {if eq( $member_child.class_identifier, 'folder' )}
+                {set $member_diggs_uri = $member_child.url_alias}
+            {elseif eq( $member_child.class_identifier, 'category' )}
+                {set $member_submitted_uri = $member_child.url_alias}
             {/if}
-	    
-            {if and( $node.parent.node_id|eq( 12 ), le( $node.depth, '4' ) )}
-                {set $classes=array( 'story', 'youtube_video', 'instagram_video' )}
-            {/if *}
+        {/foreach}
 
-            {* if and( $node.node_id|eq( 12 ), le( $node.depth, '3') )}
-                {set $classes=array( 'link', 'article', 'folder', 'image', 'user' )}
-            {/if *}
+        <div class="member-stories-section">
+            <h2><a href={$member_diggs_uri|ezurl()}>Dugg Stories</a></h2>
+            {include uri='design:parts/member_stories.tpl'
+                     mode='dugg'
+                     member_id=$node.contentobject_id
+                     limit=10
+                     offset=0
+                     page_uri=false()
+                     more_uri=$member_diggs_uri
+                     current_node=$node}
+        </div>
 
-{def $parent_node_id=$node.node_id}
-{*if $node.node_id|eq('687')}
-{set $parent_node_id=687}
-{elseif $node.node_id|eq('277')}
-{set $parent_node_id=687}
-{elseif $node.parent.node_id|eq( 12 )}
-{set $parent_node_id=$node.node_id}
-{/if *}
-
-
-            {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
-                                                          'offset', $view_parameters.offset,
-                                                          'class_filter_type', 'include',
-                                                          'class_filter_array', $classes,
-							  'depth', 4,
-						          'sort_by', array( 'published', false() ),
-                                                          'limit', $page_limit ) )
-                 $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
-                                                                      'class_filter_type', 'include',
-                                                                      'class_filter_array', $classes ) )}
-
-
-{*
-{def $total_count=0
-     $total_diggs=0}
-
-    {foreach $children as $index => $child}
-<b>{$index}</b>
-     {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.attribute_original_id ) )
-          $total_diggs=$total_count[0]}
-     {set $childNodes=$childNodes|append( array( $total_diggs, $child ) )}
-     {if $index|eq($fetch_limit)}{break}{/if}
-    {/foreach}
-*}
-    {* set $childNodes=$childNodes|arsort(SORT_NUMERIC) *}
-		<h2><a href={concat( $node.url_alias, '/diggs' )|ezurl()}>Dugg Stories</a></h2>
-		<br>
-    {if $children|count}
-    <div class="" style="padding-top: 2rem;">
-		<h2><a href={concat( $node.url_alias, '/submitted' )|ezurl()}>Submitted Stories</a></h2>
-    </div>
-    <div class="content-view-children float-break">
-
-    {foreach $children as $index => $child}
-         {if and($node.node_id|eq( 828 ), $index|eq( 0 ) )}
-	 <form name="children" method="post" action={'content/action'|ezurl}>
-	 <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
-	 <input type="hidden" name="ContentObjectID" value="{$node.contentobject_id}" />
-	 <input type="hidden" name="NodeID" value="{$node.node_id}" />
-	 <input type="hidden" name="ClassID" value="31" />
-	 <input type="submit" name="NewButton" value="Upload New Story Image" id="btn-submit" style="width:70%"/>
-         </form>{/if}
-         {node_view_gui view=line content_node=$child current_node=$node}
-         {delimiter}
-             {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
-         {/delimiter}
-    {/foreach}
-    </div>    
-
-
-{*
-            <div class="content-view-children gallery-items-main">
-                {foreach $children as $child }
-                    {node_view_gui view='line' content_node=$child}
-                {/foreach}
-            </div>
-*}
-            {include name=navigator
-                     uri='design:navigator/google.tpl'
+        <div class="member-stories-section">
+            <h2><a href={$member_submitted_uri|ezurl()}>Submitted Stories</a></h2>
+            {if $node.node_id|eq( 828 )}
+            <form name="children" method="post" action={'content/action'|ezurl}>
+            <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
+            <input type="hidden" name="ContentObjectID" value="{$node.contentobject_id}" />
+            <input type="hidden" name="NodeID" value="{$node.node_id}" />
+            <input type="hidden" name="ClassID" value="31" />
+            <input type="submit" name="NewButton" value="Upload New Story Image" id="btn-submit" />
+            </form>
+            {/if}
+            {include uri='design:parts/member_stories.tpl'
+                     mode='submitted'
+                     member_id=$node.contentobject_id
+                     limit=10
+                     offset=first_set( $view_parameters.offset, 0 )
                      page_uri=$node.url_alias
-                     item_count=$children_count
-                     view_parameters=$view_parameters
-                     item_limit=$page_limit}
-
-        {*/if*}
+                     more_uri=false()
+                     current_node=$node}
+        </div>
     </div>
+</div>
 </div>
 
 </div></div></div>

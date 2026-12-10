@@ -1160,3 +1160,311 @@
   }
 }
 /*========== digg.one layout fix 2026-11-29: END ==========*/
+/*========== digg.one member pages and digg spy 2026-11-29: START ==========*/
+/* Story rows of the member pages (.member-stories: profile, dugg and submitted stories) and of the
+   digg spy list (.context-block table.list): the vote box stays beside the story at every width and the
+   story column shrinks and wraps, instead of dropping below the vote box or running past the screen. */
+.member-stories-section {
+  display: flow-root;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.member-stories .content-view-line,
+.context-block table.list .content-view-line {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.member-stories .content-view-line .class-story,
+.context-block table.list .content-view-line .class-story {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.member-stories .content-view-line .class-story > form,
+.context-block table.list .content-view-line .class-story > form {
+  flex: 0 0 4.3em;
+  margin: 0;
+  padding: 0;
+}
+
+.member-stories .content-view-line .class-story > form .news-digg,
+.context-block table.list .content-view-line .class-story > form .news-digg {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.member-stories .content-view-line .class-story > .news-summary,
+.context-block table.list .content-view-line .class-story > .news-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.member-stories .news-body,
+.context-block table.list .news-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.member-stories .news-body img,
+.member-stories .news-body video,
+.member-stories .news-body iframe,
+.member-stories .news-body blockquote,
+.context-block table.list .news-body img,
+.context-block table.list .news-body video,
+.context-block table.list .news-body iframe,
+.context-block table.list .news-body blockquote {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+.member-stories .news-body img,
+.context-block table.list .news-body img {
+  height: auto;
+}
+
+.member-stories .news-submitted,
+.context-block table.list .news-submitted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25rem;
+}
+
+.member-stories-count,
+.member-stories-more,
+.member-stories-empty {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.attribute-profile-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* narrow screens: the spy table becomes stacked rows; the member pages put their sidebar below the lists */
+@media only screen and (max-width: 959px) {
+  .context-block table.list,
+  .context-block table.list tbody,
+  .context-block table.list tr,
+  .context-block table.list td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .context-block table.list td {
+    padding-inline: 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .class-folder:has(.member-stories-section) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .class-folder:has(.member-stories-section) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .class-folder:has(.member-stories-section) > #sidebar {
+    order: 2;
+    float: none !important;
+    width: 100% !important;
+    padding-left: 0;
+    margin-top: 1rem;
+    box-sizing: border-box;
+  }
+
+  .class-folder:has(.member-stories-section) > #sidebar .column-list {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .member-stories .content-view-line .class-story > form,
+  .context-block table.list .content-view-line .class-story > form {
+    flex-basis: 3.8em;
+  }
+}
+
+/* Story full views (story, image, youtube_video, instagram_video): the vote box stays in its own column
+   beside the story, whether the template puts the vote form beside the story (.class-story > form) or inside
+   it (.news-full > form); the story, its images and embeds and the comments below take the other column and
+   never run past it. The full view's outer .class-story also holds the comments, so it is a grid, not a row. */
+.content-view-full > .class-story {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.content-view-full > .class-story:has(> form) {
+  display: grid;
+  grid-template-columns: 4.3em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.content-view-full > .class-story:has(> form) > form {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.content-view-full > .class-story:has(> form) > :not(form) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.content-view-full > .class-story:not(:has(> form)) {
+  display: block;
+}
+
+.content-view-full > .class-story > .content-view-line,
+.content-view-full > .class-story > .content-view-line > .class-story {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.content-view-full > .class-story .news-full:has(> form) {
+  display: grid;
+  grid-template-columns: 4.3em minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.content-view-full > .class-story .news-full:has(> form) > form {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.content-view-full > .class-story .news-full:has(> form) > :not(form) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.content-view-full > .class-story form .news-digg {
+  width: 100%;
+  margin: 0;
+}
+
+.content-view-full > .class-story .news-full,
+.content-view-full > .class-story .news-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.content-view-full > .class-story .news-body img,
+.content-view-full > .class-story .news-body video,
+.content-view-full > .class-story .news-body iframe,
+.content-view-full > .class-story .news-body embed,
+.content-view-full > .class-story .news-body object,
+.content-view-full > .class-story .news-body blockquote,
+.content-view-full > .class-story .border-rounded img {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+.content-view-full > .class-story .news-body img,
+.content-view-full > .class-story .border-rounded img {
+  height: auto;
+}
+
+.content-view-full > .class-story .border-rounded {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* the comments and the tip-a-friend box below a story use the whole width, under the vote box too */
+.content-view-full > .class-story:has(> form) > .border-rounded,
+.content-view-full > .class-story:has(> form) > .attribute-tipafriend {
+  grid-column: 1 / -1;
+}
+
+
+/* A story full view fills its column: the story (.news-full) was a 560px float from 640px up, so a long story
+   ran down a narrow strip with an empty gap before the sidebar, and the comments box wrapped around it. The
+   full view is its own block beside the floated sidebar (flow-root), the story takes that block's whole width
+   and the comments follow below it. */
+.border-mc > .content-view-full:has(> .class-story) {
+  display: flow-root;
+  min-width: 0;
+}
+
+.content-view-full > .class-story .news-full {
+  float: none !important;
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Video embeds of a story full view on desktop (1024px and wider): the player fills the story column at
+   16:9 (the embeds come with a 186x315 size attribute), up to 960px wide. Instagram embeds keep their own
+   size; narrow screens keep the rules above (full width, never wider than the column). */
+@media only screen and (min-width: 1024px) {
+  .content-view-full > .class-story .news-body iframe:not(.instagram-media):not([src*="instagram"]) {
+    display: block;
+    width: 100% !important;
+    max-width: 960px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .border-mc:has(> .content-view-full > .class-story) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > .content-view-full {
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > #sidebar {
+    order: 2;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100%;
+    padding-left: 0;
+    margin-top: 1rem;
+    box-sizing: border-box;
+  }
+
+  .border-mc:has(> .content-view-full > .class-story) > #sidebar .column-list {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .content-view-full > .class-story:has(> form),
+  .content-view-full > .class-story .news-full:has(> form) {
+    grid-template-columns: 3.8em minmax(0, 1fr);
+  }
+}
+/*========== digg.one member pages and digg spy 2026-11-29: END ==========*/

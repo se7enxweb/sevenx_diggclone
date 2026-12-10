@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/sevenx_diggclone",
-    "description": "7x DiggClone is a simple eZ Publish Platform (Legacy) datatype extension which replaces the ezoption datatype. Great for advanced developers!",
-    "type": "ezpublish-legacy-extension",
+    "description": "7x DiggClone is a simple eZ Publish Platform (Legacy) datatype extension which replaces the ezoption datatype. Great for advanced developers! Official Community Project: usable with Exponential 6 after review; not yet in the App Store.",
+    "type": "exponential-extension",
     "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "design", "module", "solution", "extension", "vote", "digg" ],
     "homepage": "https://github.com/se7enxweb/sevenx_diggclone",
     "license": "GPL-2.0-or-later",
@@ -16,9 +16,11 @@
     "minimum-stability": "dev",
     "require": {
         "php": ">=5.0.0",
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
+        "exponential": { "status": "community" },
+        "exponential-extension-name": "sevenx_diggclone",
         "ezpublish-legacy-extension-name": "sevenx_diggclone"
     }
 }

@@ -1,4 +1,4 @@
-{set-block scope=root variable=cache_ttl}0{/set-block}
+{set-block scope=root variable=cache_ttl}3600{/set-block}
 
 <div class="content-view-embed">
 	{def $children = array()

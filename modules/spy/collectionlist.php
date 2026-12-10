@@ -16,7 +16,7 @@ if( !is_numeric( $offset ) )
     $offset = 0;
 }
 
-
+/*
 if( $module->isCurrentAction( 'RemoveCollections' ) && $http->hasPostVariable( 'CollectionIDArray' ) )
 {
     $collectionIDArray = $http->postVariable( 'CollectionIDArray' );
@@ -37,8 +37,9 @@ if( $module->isCurrentAction( 'RemoveCollections' ) && $http->hasPostVariable( '
                                     'text' => ezpI18n::tr( 'kernel/infocollector', 'Collected information' ) ) );
     return;
 }
+*/
 
-
+/*
 if( $module->isCurrentAction( 'ConfirmRemoval' ) )
 {
     $collectionIDArray = $http->sessionVariable( 'CollectionIDArray' );
@@ -47,14 +48,14 @@ if( $module->isCurrentAction( 'ConfirmRemoval' ) )
     {
         foreach( $collectionIDArray as $collectionID )
         {
-            eZInformationCollection::removeCollection( $collectionID );
+            DiggInfoCollection::removeCollection( $collectionID );
         }
     }
 
     $objectID = $http->sessionVariable( 'ObjectID' );
     $module->redirectTo( '/infocollector/collectionlist/' . $objectID );
 }
-
+*/
 
 if( eZPreferences::value( 'admin_infocollector_list_limit' ) )
 {
@@ -82,11 +83,11 @@ if( !$object )
     return $module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
 }
 
-$collections = eZInformationCollection::fetchCollectionsList( $objectID, /* object id */
+$collections = DiggInfoCollection::fetchCollectionsList( $objectID, /* object id */
                                                               false, /* creator id */
                                                               false, /* user identifier */
                                                               array( 'limit' => $limit,'offset' => $offset ) /* limit array */ );
-$numberOfCollections = eZInformationCollection::fetchCollectionsCount( $objectID );
+$numberOfCollections = DiggInfoCollection::fetchCollectionsCount( $objectID );
 
 $viewParameters = array( 'offset' => $offset );
 $objectName = $object->attribute( 'name' );

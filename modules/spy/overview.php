@@ -71,6 +71,28 @@ else
 }
 
 
+// digg spy (owner request 2026-12-09): siteaccess digg shows one list of votes, the most recently cast first, each
+// card with its voter and its story (sevenxDiggCloneSpyFeed, modules/spy/spyfeed.php, shared with spy/feed for the
+// live updates). Other siteaccesses (clone.digg.one, kept on the old tree and its own templates) keep the list of
+// dugg objects below unchanged.
+require_once __DIR__ . '/spyfeed.php';
+$spyAccess = eZSiteAccess::current();
+$spyActivityList = is_array( $spyAccess ) && isset( $spyAccess['name'] ) && $spyAccess['name'] === 'digg';
+$objects = array();
+$numberOfInfoCollectorObjects = 0;
+$voteVersion = '';
+$activity = array();
+$activityTotal = 0;
+$activityVersion = 0;
+if ( $spyActivityList )
+{
+    $activityNewest = sevenxDiggCloneSpyFeed::newest();
+    $activity = sevenxDiggCloneSpyFeed::page( $limit, $offset );
+    $activityTotal = (int)$activityNewest['total'];
+    $activityVersion = (int)$activityNewest['version'];
+}
+else
+{
 $db = eZDB::instance();
 $objects = $db->arrayQuery( 'SELECT DISTINCT ezcontentobject.id AS contentobject_id,
                                              ezcontentobject.name,
@@ -135,7 +157,9 @@ foreach ( array_keys( $objects ) as $i )
 
 // Changes whenever a vote is added or removed: the template keys its list cache on it.
 $voteVersion = $db->arrayQuery( 'SELECT COALESCE( MAX( id ), 0 ) AS max_id, COUNT(*) AS total FROM digginfocollection' );
-$voteVersion = $voteVersion ? $voteVersion[0]['max_id'] . '-' . $voteVersion[0]['total'] : (string)time();
+$voteVersion = ( $voteVersion ? $voteVersion[0]['max_id'] . '-' . $voteVersion[0]['total'] : (string)time() )
+             . '-' . (int)eZExpiryHandler::getTimestamp( 'digg-vote-version', 0 );   // an undigg keeps id and total
+}
 
 $viewParameters = array( 'offset' => $offset );
 
@@ -147,9 +171,14 @@ $tpl->setVariable( 'object_array', $objects );
 $tpl->setVariable( 'object_count', $numberOfInfoCollectorObjects );
 $tpl->setVariable( 'vote_version', $voteVersion );
 
+$tpl->setVariable( 'activity', $activity );
+$tpl->setVariable( 'activity_total', $activityTotal );
+$tpl->setVariable( 'activity_version', $activityVersion );
 $Result = array();
 $Result['content'] = $tpl->fetch( 'design:digg/overview.tpl' );
+// siteaccess digg (owner request 2026-12-09): the page and browser title; the pagelayout appends the site name.
+$spyTitle = $spyActivityList ? "Digg Spy : See what's happening on Digg Today!" : ezpI18n::tr( 'kernel/infocollector', 'Collected information' );
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezpI18n::tr( 'kernel/infocollector', 'Collected information' ) ) );
+                                'text' => $spyTitle ) );
 
 ?>

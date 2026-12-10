@@ -20,7 +20,7 @@
 </div>
 
 <div class="feedback">
-    <p>Your account was created and you are logged in so <a href="/all/(dir)/1">you can now upcomming stories</a> and <a href="/c#select-a-category-first">submit your first story on digg</a>!</p>
+    <p>Your account was created and you are logged in so <a href="/all/upcoming">you can now upcoming stories</a> and <a href="/c#select-a-category-first">submit your first story on digg</a>!</p>
 </div>
 {/if}
 

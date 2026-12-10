@@ -24,7 +24,7 @@
     *}
 
     {def $name_pattern = $node.object.content_class.contentobject_name|explode('>')|implode(',')
-         $name_pattern_array = array('enable_comments', 'enable_tipafriend', 'show_children', 'show_children_exclude', 'show_children_pr_page')}
+         $name_pattern_array = array( 'captcha', 'enable_comments', 'enable_tipafriend', 'show_children', 'show_children_exclude', 'show_children_pr_page')}
     {set $name_pattern  = $name_pattern|explode('|')|implode(',')}
     {set $name_pattern  = $name_pattern|explode('<')|implode(',')}
     {set $name_pattern  = $name_pattern|explode(',')}
@@ -44,9 +44,11 @@
         {if and( is_unset( $versionview_mode ), is_set( $node.data_map.enable_comments ), $node.data_map.enable_comments.data_int )}
             <h1>{"Comments"|i18n("design/ezwebin/full/article")}</h1>
                 <div class="content-view-children">
+                    {cache-block keys=array( $node.node_id ) cache_ttl=3600}
                     {foreach fetch_alias( comments, hash( parent_node_id, $node.node_id ) ) as $comment}
                         {node_view_gui view='line' content_node=$comment}
                     {/foreach}
+                    {/cache-block}
                 </div>
 
                 {if fetch( 'content', 'access', hash( 'access', 'create',
@@ -73,6 +75,7 @@
                     {set $classes = $node.data_map.show_children_exclude.content|explode(',')}
                 {/if}
 
+                {cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
                 {set $children_count=fetch_alias( 'children_count', hash( 'parent_node_id', $node.node_id,
                                                                           'class_filter_type', 'exclude',
                                                                           'class_filter_array', $classes ) )}
@@ -96,6 +99,7 @@
                          item_count=$children_count
                          view_parameters=$view_parameters
                          item_limit=$page_limit}
+                {/cache-block}
 
         {/if}
     {/if}

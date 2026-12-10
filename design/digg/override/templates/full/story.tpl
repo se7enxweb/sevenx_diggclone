@@ -1,12 +1,18 @@
 {* Story - Full view *}
 
 {*def    $image_variation=ezini( 'LightboxSettings' , 'FullImageSize' , 'lightbox.ini' )*}
-{set-block scope=root variable=cache_ttl}0{/set-block}
-{def $total_count=fetch( 'content', 'collected_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id) )[0]}
+{set-block scope=root variable=cache_ttl}3600{/set-block}
+{def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
+     $total_diggs=$total_count[0]
+     $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
+     $current_node=false()
+}
 
 <div class="border-box">
 <div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
+
+    {include uri='design:parts/page_nav_sidebar.tpl' current_node=$node}
 
     <div class="content-view-full">
         <div class="class-story">
@@ -22,39 +28,17 @@
         </p>
         </div> *}
 
-<div class="news-full" id="main0" style="">
+<div class="content-view-line">
+    <div class="class-story float-break">
 
+ <div class="news-full" id="main0" style="">
 
+    {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 
+     <div class="news-body">
+     <h3 id="title2"><a href={$node.data_map.link.content|ezurl}{*$node.url_alias|ezurl*}><!-- google_ad_section_start -->{$node.data_map.title.content|wash}</a></h3>
+     <p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a>{if $node.data_map.theme_song.has_content} listening to '<a href="{$node.data_map.theme_song.content}">{$node.data_map.theme_song.data_text}</a>'{/if} {$node.object.published|datetime( 'custom', '%Y/%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} {if $node.data_map.link.has_content}{def $sx_via = $node.data_map.link.content|explode( '/' )}{set $sx_via = cond( gt( $sx_via|count, 2 ), $sx_via.2, $node.data_map.link.content )|explode( ':' ).0|downcase}{if $sx_via|begins_with( 'www.' )}{set $sx_via = $sx_via|extract( 4 )}{/if}(via <a href="{$node.data_map.link.content|wash}" class="simple tight" title="{$node.data_map.title.content|wash}" rel="nofollow noopener">{$sx_via|wash}</a>){undef $sx_via}{/if}</p>
 
-        <form method="post" action={"content/action"|ezurl} name="diggs{$node.node_id}" id="diggs{$node.node_id}">
-        <input type="hidden" name="ContentNodeID" value="{$node.node_id}" />
-        <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-        <input type="hidden" name="ViewMode" value="full" />
-
-        <div class="content-diggs" style="display: none;">
-        {if true()}
-        {attribute_view_gui attribute=$node.data_map.diggs}
-	{else}
-        {attribute_view_gui attribute=$node.data_map.diggs2}
-        {/if}
-       
-        {if is_unset( $versionview_mode )}
-        <input class="button" type="submit" id="ActionCollectInformation" name="ActionCollectInformation" value="{"Digg it"|i18n("design/ezwebin/full/poll")}" />
-        <input class="button" type="submit" name="ActionCollectInformation" value="{"UnDigg"|i18n("design/ezwebin/full/poll")}" />
-        {/if}
-
-        </div>
-
-    <ul class="news-digg">
-      <li class="digg-count shade-5" id="main0"><a href={concat("/content/collectedinfo/", $node.node_id, "/")|ezurl()} id="diggs0">{cache-block keys=$total_count}{if $total_count|gt(0)}{$total_count}{else}0{/if}{/cache-block} diggs</a></li>
-      <li class="digg-it" id="diglink0"><a onClick="document.getElementById('ActionCollectInformation').click(); return false;" href="#">digg it</a></li>
-      <li class="undigg-it" id="undiglink0"><a onClick="document.getElementsByName('ContentObjectAttribute_data_option_value_{$node.data_map.diggs.id}')[1].checked = true;document.getElementById('ActionCollectInformation').click(); return false;" href="#">undigg</a></li>
-    </ul>
-    
-<div class="news-body">
-<h3 id="title2"><a href={$node.data_map.link.content|ezurl}{*$node.url_alias|ezurl*}><!-- google_ad_section_start -->{$node.data_map.title.content|wash}</a></h3>
-     <p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a>{if $node.data_map.theme_song.has_content} listening to '<a href="{$node.data_map.theme_song.content}">{$node.data_map.theme_song.data_text}</a>'{/if} {$node.object.published|datetime( 'custom', '%Y/%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} (<a href={$node.data_map.link.content|ezurl()} class="simple tight" title="{$node.data_map.title.content|wash}">via <a href={$node.data_map.link.content}>{$node.data_map.link.content}...</a>)</p>
      {section show=$node.data_map.intro.content.is_empty|not}<p>{attribute_view_gui attribute=$node.data_map.intro}</p>{/section}
 
         {if $node.data_map.body.content.is_empty|not}
@@ -89,12 +73,14 @@
      <div class="news-details">
        <a href={$node.url_alias|ezurl} class="tool comments">{$node.children|count} comments</a>
        {*<a href="/web/20051201015817/http://digg.com/bnotice" class="tool">blog this</a>*}{* <span class="tool">category: <a href="/web/20051201015817/http://digg.com/science">science</a></span> *}
-       <span class="tool">category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a></span>
+       <span class="tool">
+       category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a> | <a href={concat("/spy/collectionlist/", $node.object.id)|ezurl} class="">{"story digg history"}</a>
+       </span>
      </div>
-    		<!-- google_ad_section_end -->
+     {include uri='design:diggmoderation/form.tpl' node=$node}
+     <!-- google_ad_section_end -->
 	</div>
     </div>
-</form>
 	
         {if is_unset( $versionview_mode )}
         {if $node.data_map.enable_comments.data_int}

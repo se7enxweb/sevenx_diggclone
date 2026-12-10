@@ -42,7 +42,7 @@
     const scorllPosition = window.scrollY;
 
     // set navbar height
-    navbar.style.height = `calc(100vh - ${header.clientHeight}px)`;
+    // navbar.style.height = `calc(100vh - ${header.clientHeight}px)`;
 
     if (scorllPosition >= header.clientHeight) {
       header.classList.add("sticky");
@@ -122,6 +122,9 @@
 // scroll to top
   GB.scrollToTop = () => {
     const trigger = document.getElementById("scroll-to-top");
+    if (!trigger) {
+      return;
+    }
 
     const goTop = () => {
       const scrollPosition = window.scrollY;
@@ -139,6 +142,9 @@
 
   GB.revealTrigger = () => {
     const trigger = document.getElementById("scroll-to-top");
+    if (!trigger) {
+      return;
+    }
     const scrollPosition = window.scrollY;
 
     if (scrollPosition >= 400) {

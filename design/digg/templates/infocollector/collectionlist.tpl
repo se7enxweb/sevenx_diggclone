@@ -6,7 +6,7 @@
 
 {* DESIGN: Header START *}<div class="box-header"><div class="box-ml">
 
-<h1 class="context-title">{'Information collected by <%object_name> (%collection_count)'|i18n( 'design/admin/infocollector/collectionlist',, hash( '%object_name', $object.name, '%collection_count', $collection_count ) )|wash}</h1>
+<h1 class="context-title">{'Diggs for story, "<%object_name>" (%collection_count)'|i18n( 'design/admin/infocollector/collectionlist',, hash( '%object_name', $object.name, '%collection_count', $collection_count ) )|wash}</h1>
 
 {* DESIGN: Mainline *}<div class="header-mainline"></div>
 
@@ -47,18 +47,23 @@
 {* Collection table. *}
 <table class="list" cellspacing="0">
 <tr>
-    <th class="tight"><img src={'toggle-button-16x16.gif'|ezimage} width="16" height="16" alt="{'Invert selection.'|i18n( 'design/admin/infocollector/collectionlist' )}" title="{'Invert selection.'|i18n( 'design/admin/infocollector/collectionlist' )}" onclick="ezjs_toggleCheckboxes( document.collections, 'CollectionIDArray[]' ); return false;" /></th>
-    <th class="tight">{'Collection ID'|i18n( 'design/admin/infocollector/collectionlist' )}</th>
+{*    <th class="tight"><img src={'toggle-button-16x16.gif'|ezimage} width="16" height="16" alt="{'Invert selection.'|i18n( 'design/admin/infocollector/collectionlist' )}" title="{'Invert selection.'|i18n( 'design/admin/infocollector/collectionlist' )}" onclick="ezjs_toggleCheckboxes( document.collections, 'CollectionIDArray[]' ); return false;" /></th>
+    <th class="tight">{'Collection ID'|i18n( 'design/admin/infocollector/collectionlist' )}</th> *}
     <th>{'Created'|i18n( 'design/admin/infocollector/collectionlist' )}</th>
-    <th>{'Modified'|i18n( 'design/admin/infocollector/collectionlist' )}</th>
+    <th>{'Vote'|i18n( 'design/admin/infocollector/collectionlist' )}</th>
     <th>{'Creator'|i18n( 'design/admin/infocollector/collectionlist' )}</th>
 </tr>
 {section var=Collections loop=$collection_array sequence=array( bglight, bgdark )}
 <tr class="{$Collections.sequence}">
-    <td><input type="checkbox" name="CollectionIDArray[]" value="{$Collections.item.id}" title="{'Select collected information for removal.'|i18n( 'design/admin/infocollector/collectionlist' )}" /></td>
-    <td class="number" align="right"><a href={concat( '/infocollector/view/', $Collections.item.id )|ezurl}>{$Collections.item.id}</a></td>
+{*    <td><input type="checkbox" name="CollectionIDArray[]" value="{$Collections.item.id}" title="{'Select collected information for removal.'|i18n( 'design/admin/infocollector/collectionlist' )}" /></td>
+    <td class="number" align="right">{*<a href={concat( '/infocollector/view/', $Collections.item.id )|ezurl}>{$Collections.item.id}</a></td> *}
     <td>{$Collections.item.created|l10n( shortdatetime )}</td>
-    <td>{$Collections.item.modified|l10n( shortdatetime )}</td>
+    <td>
+        {if $Collections.attributes.0.data_int|eq(0)}
+	{$Collections.item.attributes[ 0 ].contentobject_attribute.content.option_list[ 0 ].value}
+        {else}
+        {$Collections.item.attributes[ 0 ].contentobject_attribute.content.option_list[ 1 ].value}
+	{/if}</td>
     <td>{if $Collections.item.creator} {$Collections.item.creator.contentobject.name|wash} {else} {'Unknown user'|i18n( 'design/admin/infocollector/collectionlist' )} {/if}</td>
 </tr>
 {/section}
@@ -74,7 +79,7 @@
 <div class="context-toolbar">
 {include name=navigator
          uri='design:navigator/google.tpl'
-         page_uri=concat( '/infocollector/collectionlist/', $object.id )
+         page_uri=concat( '/spy/collectionlist/', $object.id )
          item_count=$collection_count
          view_parameters=$view_parameters
          item_limit=$limit}
@@ -85,11 +90,11 @@
 <div class="controlbar">
 {* DESIGN: Control bar START *}<div class="box-bc"><div class="box-ml">
 <div class="block">
-{if $collection_array}
+{*if $collection_array}
 <input class="button" type="submit" name="RemoveCollectionsButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/collectionlist' )}" title="{'Remove selected collection.'|i18n( 'design/admin/infocollector/collectionlist' )}" />
 {else}
 <input class="button-disabled" type="submit" name="RemoveCollectionsButton" value="{'Remove selected'|i18n( 'design/admin/infocollector/collectionlist' )}" disabled="disabled" />
-{/if}
+{/if*}
 </div>
 {* DESIGN: Control bar END *}</div></div>
 </div>

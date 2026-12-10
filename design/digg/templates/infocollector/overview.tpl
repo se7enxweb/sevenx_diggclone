@@ -4,8 +4,8 @@
 <div class="context-block">
 
 {* DESIGN: Header START *}<div class="box-header"><div class="box-ml">
-
-<h1 class="context-title">{'Digg spy (%object_count)'|i18n( 'design/admin/infocollector/overview',, hash( '%object_count', $object_count ) )}</h1>
+{* 'Digg spy (%object_count)'|i18n *}
+<h1 class="context-title">{'Digg spy'|i18n( 'design/admin/infocollector/overview',, hash( '%object_count', $object_count ) )}</h1>
 
 {* DESIGN: Mainline *}<div class="header-mainline"></div>
 
@@ -85,15 +85,16 @@
 
 {/section}
 
-{* Navigator. *}
+{* Navigator. 
 <div class="context-toolbar">
 {include name=navigator
          uri='design:navigator/google.tpl'
-         page_uri='/infocollector/overview'
+         page_uri='/spy/overview'
          item_count=$object_count
          view_parameters=$view_parameters
          item_limit=$limit}
 </div>
+*}
 
 {* DESIGN: Content END *}</div></div></div>
 

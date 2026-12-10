@@ -9,7 +9,7 @@
         <li><a href="/">home</a></li>
         <li><a href="/about">about digg</a></li>
         <li><a href="/all/upcoming">digg for stories</a></li>
-        <li><a onclick="{if $current_node.depth|lt(2)}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if $current_node.depth|lt(2)}https://{$current_node.depth}digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}">submit a link</a>
+        {def $sx_can_submit = and( is_set( $current_node ), $current_node.node_id|ne( 687 ), $current_node.node_id|ne( 707 ), $current_node.class_identifier|eq( 'category' ), $current_node.depth|gt( 2 ) )}<li><a{if $sx_can_submit} onclick="var b=document.getElementById('btn-submit'); if (b) {ldelim} b.click(); return false; {rdelim}"{/if} href="https://digg.one/c#select-a-category-first">submit a link</a>{undef $sx_can_submit}
         </li>
         <li><a href="/contact">contact us</a></li>
         <li><span class="copyright">© {$startyear} - {currentdate()|datetime( 'custom', '%Y' )} digg.one - all rights reserved</span></li>

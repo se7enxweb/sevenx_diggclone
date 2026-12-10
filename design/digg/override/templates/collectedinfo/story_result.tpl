@@ -1,4 +1,5 @@
 {set-block scope=global variable=title}{'Story Diggs %pollname'|i18n('design/base',,hash('%pollname',$node.name|wash))}{/set-block}
+{def $attribute_hide_list=array( 'metadata' )}
 <div class="content-view-full">
     <div class="class-poll">
         <div class="poll-result">
@@ -24,12 +25,12 @@
         {section loop=$object.contentobject_attributes}
             {section show=$:item.contentclass_attribute.is_information_collector}
         	{let  attribute=$:item
-        	      contentobject_attribute_id=cond( $attribute|get_class|eq( 'ezinformationcollectionattribute' ),$attribute.contentobject_attribute_id,
+        	      contentobject_attribute_id=cond( $attribute|get_class|eq( 'digginfocollectionattribute' ),$attribute.contentobject_attribute_id,
                                                    $attribute|get_class|eq( 'ezcontentobjectattribute' ),$attribute.id )
-                  contentobject_attribute=cond( $attribute|get_class|eq( 'ezinformationcollectionattribute' ),$attribute.contentobject_attribute,
+                  contentobject_attribute=cond( $attribute|get_class|eq( 'digginfocollectionattribute' ),$attribute.contentobject_attribute,
                                                 $attribute|get_class|eq( 'ezcontentobjectattribute' ),$attribute )
-                  total_count=fetch( 'content', 'collected_info_count', hash( 'object_attribute_id', $contentobject_attribute_id ) )
-                  item_counts=fetch( 'content', 'collected_info_count_list', hash( 'object_attribute_id', $contentobject_attribute_id  ) ) }
+                  total_count=fetch( 'contextual', 'collected_digg_info_count', hash( 'object_attribute_id', $contentobject_attribute_id ) )
+                  item_counts=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $contentobject_attribute_id  ) ) }
 
                 <h3>{$contentobject_attribute.content.name}</h3>
 
@@ -98,7 +99,7 @@
 
             <div class="content-results">
                 <div class="attribute-link">
-                    <p><a href={$node.url_alias|ezurl}>{"Back to poll"|i18n("design/base")}</a></p>
+                    <p><a href={$node.url_alias|ezurl}>{"Back to digg"|i18n("design/base")}</a></p>
                 </div>
             </div>
 

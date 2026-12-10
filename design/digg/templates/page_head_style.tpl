@@ -23,7 +23,8 @@
                       'debug.css',
                       'pagelayout.css',
                       'content.css',
-                      'websitetoolbar.css' ))}
+//                      'websitetoolbar.css'
+))}
 {/if*}
 
 {*<link rel="stylesheet" type="text/css" href={ezini('StylesheetSettings','ClassesCSS','design.ini')|ezroot()} />
