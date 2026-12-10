@@ -1,5 +1,8 @@
 
 <div id="sidebar">
+{* site figures on the front page (owner request 2026-12-09; topstories.tpl passes site_stats=true()) *}
+{if is_set( $site_stats )}{if $site_stats}{include uri='design:parts/digg_site_stats.tpl'}{/if}{/if}
+
 
 <ul class="main-menu">
 {*
@@ -15,7 +18,7 @@
 <span>categories for stories:</span>
 
 {cache-block keys=array( 687 ) cache_ttl=3600}
-{def $categories=fetch( 'content', 'list', hash( 'parent_node_id', 687 ) )}
+{def $categories=fetch( 'content', 'list', hash( 'parent_node_id', 687, 'sort_by', array( 'priority', false() ) ) )}
 {* $categories|attribute(show,1) *}
 
 <ul class="column-list">
@@ -36,7 +39,7 @@
 <li><a href="https://digg.one/spy">digg spy</a></li>
 *}
 
-	<li><a href="https://digg.one/spy/overview">digg spy</a></li>
+	<li><a href="https://digg.one/spy">digg spy</a></li>
 	<li><a href="https://digg.one/tools/top-stories">top stories</a></li>
 	<li><a href="https://digg.one/tools/top-users">top users</a></li>
 	<li><a href="https://digg.one/content/search">search</a></li>

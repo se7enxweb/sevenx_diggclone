@@ -7,11 +7,11 @@
      $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
 }
 
-<div class="border-box">
-<div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
-<div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
-
-    <div class="content-view-full">
+{* Frame (owner request 2026-12-09): the layout of /tools/top-stories with the story, moderation and comments as
+   widgets (parts/digg_layout_open.tpl, parts/digg_layout_close.tpl, stylesheets/digg_widgets.css). *}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node}
+<section class="digg-widget digg-widget-story" aria-label="Story">
+    <div class="digg-widget-body content-view-full">
         <div class="class-story">
 
           {* <div class="attribute-byline">
@@ -25,12 +25,13 @@
           </p>
           </div> *}
 
-	  {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 
 <div class="content-view-line">
     <div class="class-story float-break">
 
-	  <div class="news-full" id="main0" style="">
+	  <div class="news-full" id="main0">
+
+    {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 	      <div class="news-body">
 	        <h3 id="title2"><a href={$node.url_alias|ezurl}><!-- google_ad_section_start -->{$node.name|wash}</a></h3>
      		<p class="news-submitted">{def $user_submited=$node.object.author_array.0 $user_submited_username=$user_submited.login $user_submited_node=$user_submited.contentobject.main_node.url_alias}<a href={$user_submited_node|ezurl()}><img src={"favicon/favicon.png"|ezimage()} alt="{$user_submited_username}" width="16" height="16"/></a> submitted by <a href={$user_submited_node|ezurl}>{$user_submited_username}</a>{if $node.data_map.theme_song.has_content} listening to '<a href="{$node.data_map.theme_song.content}">{$node.data_map.theme_song.data_text}</a>'{/if} {$node.object.published|datetime( 'custom', '%Y/%m/%d %h:%i %a' )} {*5 hours 33 minutes ago*} {if $node.data_map.link.has_content}{def $sx_via = $node.data_map.link.content|explode( '/' )}{set $sx_via = cond( gt( $sx_via|count, 2 ), $sx_via.2, $node.data_map.link.content )|explode( ':' ).0|downcase}{if $sx_via|begins_with( 'www.' )}{set $sx_via = $sx_via|extract( 4 )}{/if}(via <a href="{$node.data_map.link.content|wash}" class="simple tight" title="{$node.data_map.title.content|wash}" rel="nofollow noopener">{$sx_via|wash}</a>){undef $sx_via}{/if}</p>
@@ -71,6 +72,10 @@
 	</div>
     </div>
 	
+        </div>
+    </div>
+</section>
+{def $digg_comments_html=''}{set-block variable=digg_comments_html}
         {if is_unset( $versionview_mode )}
         {if $node.data_map.enable_comments.data_int}
         <div class="border-rounded">
@@ -97,15 +102,19 @@
         {/if}
         {/if}
 
+{/set-block}
+{if $digg_comments_html|trim}
+<section class="digg-widget digg-widget-comments" aria-label="Comments">
+    <div class="digg-widget-body">
+{$digg_comments_html}
+    </div>
+</section>
+{/if}
+{undef $digg_comments_html}
         {* if eq( ezini( 'TipAFriend', 'Enabled' ), 'true' )}
         <div class="attribute-tipafriend">
             <p><a href={concat( "/content/tipafriend/", $node.node_id )|ezurl} title="{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}">{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}</a></p>
         </div>
         {/if *}
 
-        </div>
-    </div>
-
-</div></div></div>
-<div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
-</div>
+{include uri='design:parts/digg_layout_close.tpl'}

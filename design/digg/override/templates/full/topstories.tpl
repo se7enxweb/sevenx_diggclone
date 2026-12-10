@@ -1,4 +1,4 @@
-{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
+{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'vote_version' ), fetch( 'diggstats', 'version' ) ) cache_ttl=1800}
 {* Category - Upcoming View Template - Full view *}
 
 {set-block scope=root variable=cache_ttl}3600{/set-block}
@@ -90,7 +90,7 @@
 
 $children_count|attribute(show,1) *}
 
-<div style="display:none">debug-sixMonthsAgo: {$sixMonthsAgo}</div>
+<div hidden>debug-sixMonthsAgo: {$sixMonthsAgo}</div>
 {foreach $children as $index => $child}
     {* <b>{$index}</b> *}
     {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
@@ -152,14 +152,15 @@ $children_count|attribute(show,1) *}
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
 
 <div class="content-view-full">
-    <div class="class-category">
+    {* digg-dark-ok: this page has a dark mode (stylesheets/digg_theme.css; owner request 2026-12-09) *}
+    <div class="class-category digg-dark-ok">
 
 {* <b> {if $node.depth|gt(2)}submit{else}nosubmit-{$node.depth}{/if} </b><hr /> *}
 {* <div class="attribute-header">
             <h1>{attribute_view_gui attribute=$node.data_map.name}</h1>
         </div> *}
 
-        {include uri='design:parts/page_nav_sidebar.tpl' current_node=$node}
+        {include uri='design:parts/page_nav_sidebar.tpl' current_node=$node site_stats=true()}
 
 	{if eq( ezini( 'folder', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
             {if $node.object.data_map.short_description.has_content}

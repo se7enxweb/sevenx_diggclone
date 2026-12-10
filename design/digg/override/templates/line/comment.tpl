@@ -1,6 +1,6 @@
 {* Comment - Line view *}
 
-<div class="content-view-line">
+<div class="content-view-line" id="comment-{$node.node_id}">
     <div class="class-comment">
 
     <h3>{$node.name|wash}</h3>

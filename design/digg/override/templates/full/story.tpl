@@ -8,13 +8,11 @@
      $current_node=false()
 }
 
-<div class="border-box">
-<div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
-<div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
-
-    {include uri='design:parts/page_nav_sidebar.tpl' current_node=$node}
-
-    <div class="content-view-full">
+{* Frame (owner request 2026-12-09): the layout of /tools/top-stories with the story, moderation and comments as
+   widgets (parts/digg_layout_open.tpl, parts/digg_layout_close.tpl, stylesheets/digg_widgets.css). *}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node}
+<section class="digg-widget digg-widget-story" aria-label="Story">
+    <div class="digg-widget-body content-view-full">
         <div class="class-story">
 
  {* <div class="attribute-byline">
@@ -31,7 +29,7 @@
 <div class="content-view-line">
     <div class="class-story float-break">
 
- <div class="news-full" id="main0" style="">
+ <div class="news-full" id="main0">
 
     {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 
@@ -71,31 +69,44 @@
         {/if}
 
      <div class="news-details">
-       <a href={$node.url_alias|ezurl} class="tool comments">{$node.children|count} comments</a>
+       <a href="{$node.url_alias|ezurl(no)}#comments" class="tool comments">{$node.children|count} comments</a>
        {*<a href="/web/20051201015817/http://digg.com/bnotice" class="tool">blog this</a>*}{* <span class="tool">category: <a href="/web/20051201015817/http://digg.com/science">science</a></span> *}
        <span class="tool">
        category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a> | <a href={concat("/spy/collectionlist/", $node.object.id)|ezurl} class="">{"story digg history"}</a>
        </span>
      </div>
-     {include uri='design:diggmoderation/form.tpl' node=$node}
      <!-- google_ad_section_end -->
 	</div>
     </div>
 	
+        </div>
+    </div>
+</section>
+<section class="digg-widget digg-widget-moderation" aria-label="Moderation">
+    <div class="digg-widget-body">
+     {include uri='design:diggmoderation/form.tpl' node=$node}
+    </div>
+</section>
+{def $digg_comments_html=''}{set-block variable=digg_comments_html}
         {if is_unset( $versionview_mode )}
         {if $node.data_map.enable_comments.data_int}
-        <div class="border-rounded">
+        {* Comments: the list of comments is collapsed by default and opened by the visitor (a native details/summary
+           disclosure: click, tap, Enter and Space work without any script, and without JavaScript or CSS the list is
+           still one click away). The "New comment" button stays outside the collapsed list, always visible (first in the
+           markup, so it comes first without CSS too; the stylesheet puts it beside the toggle on wide screens).
+           design digg_account: stylesheets/digg_comments.css (look), javascript/digg_comments.js (opens the list for
+           a #comments / #comment-<node id> link, and after the visitor comes back from writing a comment). *}
+        {def $digg_comments=fetch_alias( comments, hash( parent_node_id, $node.node_id ) )
+             $digg_comment_count=$digg_comments|count()
+             $digg_can_comment=fetch( 'content', 'access', hash( 'access', 'create',
+                                                                 'contentobject', $node,
+                                                                 'contentclass_id', 'comment' ) )}
+        <div class="border-rounded digg-comments" id="comments" data-digg-comments="{$node.node_id}">
             <h2>{"Comments"|i18n("design/ezwebin/full/article")}</h2>
-                <div class="content-view-children">
-                    {foreach fetch_alias( comments, hash( parent_node_id, $node.node_id ) ) as $comment}
-                        {node_view_gui view='line' content_node=$comment}
-                    {/foreach}
-                </div>
-
-                {if fetch( 'content', 'access', hash( 'access', 'create',
-                                                      'contentobject', $node,
-                                                      'contentclass_id', 'comment' ) )}
-                    <form method="post" action={"content/action"|ezurl}>
+            <div class="digg-comments-bar{if $digg_can_comment|not} digg-comments-bar--login{/if}">
+                <div class="digg-comments-new">
+                {if $digg_can_comment}
+                    <form method="post" action={"content/action"|ezurl} class="digg-comments-new-form">
                     <input type="hidden" name="ClassIdentifier" value="comment" />
                     <input type="hidden" name="NodeID" value="{$node.object.main_node.node_id}" />
                     <input type="hidden" name="ContentLanguageCode" value="{ezini( 'RegionalSettings', 'Locale', 'site.ini')}" />
@@ -104,19 +115,40 @@
                 {else}
                     <p>{'%login_link_startLog in%login_link_end or %create_link_startcreate a user account%create_link_end to comment.'|i18n( 'design/ezwebin/full/article', , hash( '%login_link_start', concat( '<a href="', '/user/login'|ezurl(no), '">' ), '%login_link_end', '</a>', '%create_link_start', concat( '<a href="', "/user/register"|ezurl(no), '">' ), '%create_link_end', '</a>' ) )}</p>
                 {/if}
+                </div>
+
+                {if $digg_comment_count|gt( 0 )}
+                <details class="digg-comments-disclosure" id="digg-comments-{$node.node_id}">
+                    <summary class="digg-comments-toggle"><span class="digg-comments-label-show">Show comments ({$digg_comment_count})</span><span class="digg-comments-label-hide" hidden>Hide comments ({$digg_comment_count})</span></summary>
+                    <div class="content-view-children digg-comments-list">
+                        {foreach $digg_comments as $comment}
+                            {node_view_gui view='line' content_node=$comment}
+                        {/foreach}
+                    </div>
+                </details>
+                {else}
+                <p class="digg-comments-none">No comments yet.</p>
+                {/if}
+
+            </div>
         </div>
+        {undef $digg_comments $digg_comment_count $digg_can_comment}
         {/if}
         {/if}
 
+{/set-block}
+{if $digg_comments_html|trim}
+<section class="digg-widget digg-widget-comments" aria-label="Comments">
+    <div class="digg-widget-body">
+{$digg_comments_html}
+    </div>
+</section>
+{/if}
+{undef $digg_comments_html}
         {* if eq( ezini( 'TipAFriend', 'Enabled' ), 'true' )}
         <div class="attribute-tipafriend">
             <p><a href={concat( "/content/tipafriend/", $node.node_id )|ezurl} title="{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}">{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}</a></p>
         </div>
         {/if *}
 
-        </div>
-    </div>
-
-</div></div></div>
-<div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
-</div>
+{include uri='design:parts/digg_layout_close.tpl'}

@@ -1,0 +1,149 @@
+/* digg.one story comments (design digg_account): the list of comments on a story's full view (full/story.tpl) is a
+   details/summary disclosure, collapsed by default; the "New comment" button sits beside the toggle and is always
+   visible. javascript/digg_comments.js opens the list for #comments / #comment-<id> links and after commenting.
+   Loaded through design.ini [StylesheetSettings] FrontendCSSFileList. */
+
+.digg-comments-bar {
+    display: grid;
+    grid-template-columns: minmax( 0, 1fr ) auto;
+    align-items: start;
+    column-gap: 12px;
+}
+/* the disclosure spans the whole row (its list needs the width); the new-comment button shares its first line */
+.digg-comments-disclosure,
+.digg-comments-none {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+}
+.digg-comments-new {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+}
+.digg-comments-new form,
+.digg-comments-new p {
+    margin: 0;
+}
+.digg-comments-new input.button.new_comment {
+    margin-top: 0;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+.digg-comments-none {
+    margin: 0;
+    padding: 8px 0;
+    color: #5b6573;
+    line-height: 20px;
+}
+/* leave room on the first line for the button, so the label never runs under it */
+.digg-comments-none,
+.digg-comments-toggle {
+    margin-right: 140px;
+}
+
+.digg-comments-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #d8dee6;
+    border-radius: 6px;
+    background: #f5f7fa;
+    color: #145693;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.digg-comments-toggle::-webkit-details-marker {
+    display: none;
+}
+.digg-comments-toggle::marker {
+    content: '';
+}
+/* a chevron that turns when the list is open */
+.digg-comments-toggle::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate( -45deg );
+    transition: transform 0.15s ease;
+}
+.digg-comments-disclosure[open] > .digg-comments-toggle::before {
+    transform: rotate( 45deg );
+}
+.digg-comments-toggle:hover {
+    background: #e8ecf4;
+    border-color: #b9c3d0;
+}
+.digg-comments-toggle:focus {
+    outline: none;
+}
+.digg-comments-toggle:focus-visible {
+    outline: 3px solid #145693;
+    outline-offset: 2px;
+}
+.digg-comments-disclosure[open] .digg-comments-label-show {
+    display: none;
+}
+.digg-comments-disclosure[open] .digg-comments-label-hide {
+    display: inline;
+}
+.digg-comments-list {
+    margin-top: 12px;
+}
+/* a comment a #comment-<id> link points to */
+.digg-comments-list .content-view-line:target {
+    outline: 2px solid #85be35;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* a phone: the button gets its own first row, the toggle the next, so neither label has to wrap */
+@media ( max-width: 600px ) {
+    .digg-comments-new {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: start;
+        margin-bottom: 10px;
+    }
+    .digg-comments-disclosure,
+    .digg-comments-none {
+        grid-row: 2;
+    }
+    .digg-comments-none,
+    .digg-comments-toggle {
+        margin-right: 0;
+    }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+    .digg-comments-toggle::before {
+        transition: none;
+    }
+}
+
+/* a visitor who may not comment: the "Log in or create a user account" line gets its own first row, the toggle the next */
+.digg-comments-bar--login .digg-comments-new {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 8px;
+}
+.digg-comments-bar--login .digg-comments-disclosure,
+.digg-comments-bar--login .digg-comments-none {
+    grid-row: 2;
+}
+.digg-comments-bar--login .digg-comments-toggle,
+.digg-comments-bar--login .digg-comments-none {
+    margin-right: 0;
+}

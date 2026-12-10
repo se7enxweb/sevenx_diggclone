@@ -7,11 +7,11 @@
      $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
 }
 
-<div class="border-box">
-<div class="border-tl"><div class="border-tr"><div class="border-tc"></div></div></div>
-<div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
-
-    <div class="content-view-full">
+{* Frame (owner request 2026-12-09): the layout of /tools/top-stories with the story, moderation and comments as
+   widgets (parts/digg_layout_open.tpl, parts/digg_layout_close.tpl, stylesheets/digg_widgets.css). *}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node}
+<section class="digg-widget digg-widget-story" aria-label="Story">
+    <div class="digg-widget-body content-view-full">
         <div class="class-story">
 
  {* <div class="attribute-byline">
@@ -28,7 +28,7 @@
 <div class="content-view-line">
     <div class="class-story float-break">
 
-<div class="news-full" id="main0" style="">
+<div class="news-full" id="main0">
 
         {attribute_view_gui attribute=$node.data_map.diggs node=$node total_count=$total_count total_diggs=$total_diggs current_node=$node currentUserID=$currentUserID}
 
@@ -77,11 +77,19 @@
        category: <a href={$node.parent.url_alias|ezurl}>{$node.parent.name|wash}</a> | <a href={concat("/spy/collectionlist/", $node.object.id)|ezurl} class="">{"story digg history"}</a>
        </span>
      </div>
-     {include uri='design:diggmoderation/form.tpl' node=$node}
      <!-- google_ad_section_end -->
 	</div>
     </div>
 	
+        </div>
+    </div>
+</section>
+<section class="digg-widget digg-widget-moderation" aria-label="Moderation">
+    <div class="digg-widget-body">
+     {include uri='design:diggmoderation/form.tpl' node=$node}
+    </div>
+</section>
+{def $digg_comments_html=''}{set-block variable=digg_comments_html}
         {if is_unset( $versionview_mode )}
         {if $node.data_map.enable_comments.data_int}
         <div class="border-rounded">
@@ -108,15 +116,19 @@
         {/if}
         {/if}
 
+{/set-block}
+{if $digg_comments_html|trim}
+<section class="digg-widget digg-widget-comments" aria-label="Comments">
+    <div class="digg-widget-body">
+{$digg_comments_html}
+    </div>
+</section>
+{/if}
+{undef $digg_comments_html}
         {* if eq( ezini( 'TipAFriend', 'Enabled' ), 'true' )}
         <div class="attribute-tipafriend">
             <p><a href={concat( "/content/tipafriend/", $node.node_id )|ezurl} title="{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}">{'Tip a friend'|i18n( 'design/ezwebin/full/article' )}</a></p>
         </div>
         {/if *}
 
-        </div>
-    </div>
-
-</div></div></div>
-<div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
-</div>
+{include uri='design:parts/digg_layout_close.tpl'}
