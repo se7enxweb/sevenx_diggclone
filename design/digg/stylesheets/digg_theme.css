@@ -448,3 +448,38 @@ html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it a {
     max-width: 100%;
     white-space: normal;
 }
+
+/* rich text of the content pages (/about/rest and the like; owner request 2026-12-10): the categories sidebar floats
+   at the right of the text on phones, and a screenshot as wide as the column did not fit beside it, so it dropped to
+   the sidebar's bottom and left a gap in the text. A screenshot, a code block and a table now make their own block
+   formatting context, which takes the width left beside the sidebar; images scale to it, code scrolls inside its
+   box. The sidebar itself is not changed. */
+.attribute-long { min-width: 0; }
+.attribute-long img { max-width: 100%; height: auto; }
+.attribute-long figure,
+.attribute-long .digg-shot {
+    display: flow-root;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+}
+.attribute-long .digg-shot a { max-width: 100%; }
+.attribute-long pre {
+    display: flow-root;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.attribute-long .digg-shot figcaption { overflow-wrap: anywhere; }
+/* the code blocks, tables and screenshots of digg_account.css and digg_lightbox.css in dark mode */
+html[data-digg-theme="dark"] pre.digg-code {
+    background: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"] pre.digg-code:focus { outline-color: var( --dg-focus ); }
+html[data-digg-theme="dark"] table.renderedtable th,
+html[data-digg-theme="dark"] table.renderedtable td { border-color: var( --dg-line ); }
+html[data-digg-theme="dark"] table.renderedtable th { background: var( --dg-surface-2 ); color: var( --dg-ink ); }
+html[data-digg-theme="dark"] .digg-shot img { border-color: var( --dg-line ); }
+html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
