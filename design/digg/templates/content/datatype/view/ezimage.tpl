@@ -8,7 +8,8 @@ Input:
                  used as link.
  href          - Optional string, if set it will create a <a> tag
                  around the image with href as the link.
- border_size   - Size of border around image, default is 0
+ border_size   - Ignored: the image has no border (class digg-image, stylesheets/digg_theme.css); it was an
+                 inline style="border: 0px" until 2026-12-10, and no template passes another size
 *}
 {default image_class=large
          css_class=false()
@@ -49,7 +50,7 @@ Input:
 
     {section show=$href}<a href={$href}{section show=and( is_set( $link_class ), $link_class )} class="{$link_class}"{/section}{section show=and( is_set( $link_id ), $link_id )} id="{$link_id}"{/section}{section show=$target} target="{$target}"{/section}{section show=$lightbox_class} rel="lightbox"{/section}>{/section}
     {section show=and( is_set( $image ), $image )}
-        <img src={$image.url|ezroot} width="{$image.width}" height="{$image.height}" {section show=$hspace}hspace="{$hspace}"{/section} style="border: {$border_size}px;" alt="{$image.text|wash(xhtml)}" title="{$image.text|wash(xhtml)}" />{section show=$href}</a>{/section}
+        <img src={$image.url|ezroot} width="{$image.width}" height="{$image.height}" {section show=$hspace}hspace="{$hspace}"{/section} class="digg-image" alt="{$image.text|wash(xhtml)}" title="{$image.text|wash(xhtml)}" />{section show=$href}</a>{/section}
     {/section}
 
     {section show=$css_class}

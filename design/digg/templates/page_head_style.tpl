@@ -11,6 +11,8 @@
 
 *}
 
+{* Light or dark mode before anything is drawn (javascript/digg_theme_head.js; owner request 2026-12-09) *}
+{ezscript( array( 'digg_theme_head.js' ) )}
 {ezcss_load( array( ezini( 'StylesheetSettings', 'CSSFileList', 'design.ini' ),
                       ezini( 'StylesheetSettings', 'FrontendCSSFileList', 'design.ini' ) ))}
 

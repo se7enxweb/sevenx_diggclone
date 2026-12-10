@@ -5,7 +5,9 @@
     <nav class="navbar-main">
         <div class="container">
             <a href={"/"|ezurl} title="{ezini('SiteSettings','SiteName')}" class="navbar-brand">
-                <img src={'digg.webp'|ezimage()} alt="{$pagedesign.data_map.image.content[logo].text}" width="{$pagedesign.data_map.image.content[original].width}" height="{$pagedesign.data_map.image.content[original].height}" />
+                {* digg-transparent.webp: the logo with a transparent background (2026-12-10), the same on white and
+                   readable on the dark header; digg.webp (white background) is kept for other uses *}
+                <img src={'digg-transparent.webp'|ezimage()} alt="{$pagedesign.data_map.image.content[logo].text}" width="{$pagedesign.data_map.image.content[original].width}" height="{$pagedesign.data_map.image.content[original].height}" />
                 {*
                 {if $pagedesign.data_map.image.content.is_valid|not()}
                     {ezini('SiteSettings','SiteName')}
@@ -19,6 +21,14 @@
                 <span></span>
                 <span></span>
             </button>
+            {* Light or dark mode (owner request 2026-12-09): javascript/digg_theme_head.js applies the choice before the page
+               is drawn and wires this button; stylesheets/digg_theme.css shows it on the pages that have a dark mode. *}
+            <button type="button" id="digg-theme-toggle" class="digg-theme-toggle" aria-label="Dark mode" aria-pressed="false"
+                    title="Switch to dark mode" data-title-light="Switch to dark mode" data-title-dark="Switch to light mode">
+                <svg class="digg-theme-icon digg-theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+                <svg class="digg-theme-icon digg-theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
+            </button>
+            <span id="digg-theme-status" class="digg-theme-sr" role="status" aria-live="polite"></span>
             <div id="navbarCollapse" class="navbar-collapse">
                 {* include uri='design:menu/multi-dropdown.tpl' *}
                 {include uri='design:menu/dropdown.tpl'}

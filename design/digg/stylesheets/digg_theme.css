@@ -1,0 +1,450 @@
+/* digg.one light and dark mode (owner request 2026-12-09), design digg.
+
+   The mode: html[data-digg-theme] = light | dark, set before the first paint by javascript/digg_theme_head.js
+   (loaded by page_head_style.tpl ahead of the stylesheets): the member's choice from the header switch
+   (#digg-theme-toggle, kept in this browser's localStorage "digg-theme"), else the system setting
+   (prefers-color-scheme), followed live while no choice is stored. Without JavaScript the page stays light.
+
+   Dark applies to the pages made ready for it: their layout wrapper carries .digg-dark-ok (parts/digg_layout_open.tpl
+   dark=true(): /c so far), so a page whose content still has fixed light colours is never half dark. The switch is
+   shown on those pages only. Everything below reads tokens: the --dw-* (digg_widgets.css), --dc-*
+   (digg_category_cards.css), --dg-* (this file) and the legacy --7x-* RGB tokens of the main stylesheet.
+   Loaded through design.ini [StylesheetSettings] FrontendCSSFileList (siteaccess digg), after digg_category_cards.css. */
+
+:root {
+    --dg-page: #fff;
+    --dg-surface: #fff;
+    --dg-surface-2: #f5f7fa;
+    --dg-ink: #0a3a62;
+    --dg-muted: #5b6573;
+    --dg-line: #d8dee6;
+    --dg-link: #0d48a6;
+    --dg-focus: #0d48a6;
+    --dg-bar: #9deb60;
+    --dg-bar-ink: #24410f;
+    --dg-toggle-bg: #fff;
+    --dg-toggle-ink: #0a3a62;
+    --dg-toggle-line: #b8c2cf;
+    /* the footer fortune quote (parts/quotes.tpl), as it looked with its old inline <style> */
+    --dg-quote-bg: #fff;
+    --dg-quote-line: #bbb;
+    --dg-quote-ink: #111;
+    --dg-quote-shadow: rgba( 0, 0, 0, 0.15 );
+    --dg-quote-intro: #888;
+    --dg-quote-meta: #999;
+    --dg-quote-link: #aaa;
+    --dg-quote-link-hover: #555;
+    /* the Instagram embed placeholder (content/datatype/view/ezurl.tpl), until Instagram's frame replaces it */
+    --dg-ig-bg: #fff;
+    --dg-ig-shadow: rgba( 0, 0, 0, 0.15 );
+    --dg-ig-line: rgba( 0, 0, 0, 0.5 );
+    --dg-ig-cta: #3897f0;
+    --dg-ig-icon: #000;
+    --dg-ig-caption: #8e8e8e;
+}
+
+html[data-digg-theme="dark"]:has(.digg-dark-ok),
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .digg-widgets,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dc-scope {
+    --dw-ink: #e6e9ee;
+    --dw-muted: #a9b3c1;
+    --dw-head: #cfe0f5;
+    --dw-accent: #4c8ef0;
+    --dw-accent-hover: #6ea4f4;
+    --dw-link: #8cbcff;
+    --dw-line: #344150;
+    --dw-field: #4a5868;
+    --dw-soft: #1b2430;
+    --dw-card: #121922;
+    --dw-orange: #f59e4b;
+    --dw-member: #7fd4a0;
+    --dw-member-soft: #173a26;
+    --dw-anon: #c4a5f5;
+    --dw-anon-ink: #d9c6fa;
+    --dw-anon-soft: #2c2140;
+    --dw-digg-soft: #3a3110;
+    --dw-digg-ink: #f1d77a;
+    --dc-ink: #e6e9ee;
+    --dc-muted: #a9b3c1;
+    --dc-line: #344150;
+    --dc-card: #121922;
+    --dc-soft: #1b2430;
+    --dc-link: #8cbcff;
+    --dc-head: #cfe0f5;
+    --dc-button: #2f6fd6;
+    --dc-button-hover: #4c8ef0;
+    --dc-button-ink: #fff;
+    --dc-focus: #8cbcff;
+    --dc-hot: #ff8a80;
+    --dc-hot-soft: #3d1a18;
+    --dc-rising: #7fd4a0;
+    --dc-rising-soft: #173a26;
+    --dc-quiet: #a9b3c1;
+    --dc-quiet-soft: #232d39;
+    --dc-spark-bars: #5d7fa8;
+    --dc-a1: #fb923c;  --dc-a2: #60a5fa;  --dc-a3: #4ade80;  --dc-a4: #a78bfa;
+    --dc-a5: #22d3ee;  --dc-a6: #f472b6;  --dc-a7: #facc15;  --dc-a8: #818cf8;
+    --dc-a9: #f87171;  --dc-a10: #34d399; --dc-a11: #c084fc; --dc-a12: #93c5fd;
+    --dc-avatar-ink: #0b1118;
+    --dc-panel: #0b1118;
+    --dc-icon-bg: #dfe5ec;
+    --dc-t1: #93c5fd; --dc-t2: #86efac; --dc-t3: #c4b5fd; --dc-t4: #fcd34d; --dc-t5: #f9a8d4; --dc-t6: #67e8f9;
+    color-scheme: dark;
+    --dc-shadow: rgba( 0, 0, 0, 0.5 );
+    --dg-page: #0b1118;
+    --dg-surface: #121922;
+    --dg-surface-2: #1b2430;
+    --dg-ink: #e6e9ee;
+    --dg-muted: #a9b3c1;
+    --dg-line: #344150;
+    --dg-link: #8cbcff;
+    --dg-focus: #8cbcff;
+    --dg-bar: #1f3a12;
+    --dg-bar-ink: #b9f08f;
+    --dg-toggle-bg: #1b2430;
+    --dg-toggle-ink: #f5d76e;
+    --dg-toggle-line: #4a5868;
+    --dg-quote-bg: #1b2430;
+    --dg-quote-line: #4a5868;
+    --dg-quote-ink: #e6e9ee;
+    --dg-quote-shadow: rgba( 0, 0, 0, 0.5 );
+    --dg-quote-intro: #a9b3c1;
+    --dg-quote-meta: #a9b3c1;
+    --dg-quote-link: #a9b3c1;
+    --dg-quote-link-hover: #8cbcff;
+    --dg-ig-bg: #1b2430;
+    --dg-ig-shadow: rgba( 0, 0, 0, 0.5 );
+    --dg-ig-line: #4a5868;
+    --dg-ig-cta: #8cbcff;
+    --dg-ig-icon: #e6e9ee;
+    --dg-ig-caption: #a9b3c1;
+}
+/* the main stylesheet's own RGB tokens (header, menus, body text, links) */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) {
+    --7x-white: 18 25 34;
+    --7x-very-dark-blue: 230 233 238;
+    --7x-very-dark-gray: 169 179 193;
+    --7x-link-color: 140 188 255;
+    --7x-border-color: 52 65 80;
+    --7x-black: 230 233 238;
+    color-scheme: dark;
+}
+
+/* page, header, menus */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) body,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) body > main,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-sections,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-sections > .container {
+    background: var( --dg-page );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .header-main,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .header-main .container,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-main {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+}
+/* the logo (images/digg-transparent.webp) has a transparent background and white letters in their own outline, so
+   it needs no filter in dark mode; the inverted white-background logo showed as a dark block (2026-12-10) */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-brand img { filter: none; }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-toggle span { background-color: var( --dg-ink ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-link,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-toggle { color: var( --dg-ink ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-link:hover,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button a:hover { color: var( --dg-link ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-menu,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-menu > div,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-nav,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-collapse {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+}
+
+/* What's Digg box and the green "digg for stories" bar */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp p,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp div,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp p,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp div {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp a { color: var( --dg-link ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp-toggle {
+    background: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+/* the main stylesheet pins the bar's green with !important (its phone rules); only !important replaces it */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .main-menu li#main-digg,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .main-menu li#main-digg a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .main-menu li#main-digg,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .main-menu li#main-digg a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg { background: var( --dg-bar ) !important; }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg a { color: var( --dg-bar-ink ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg a:hover { color: var( --dg-ink ); }
+
+/* the bordered page box and the categories sidebar */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-box,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-box div[class^="border-"],
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-mc { background: transparent; }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li span,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed div,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li a {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+/* the "navigate to a category" link has a light gradient pinned with !important in the main stylesheet */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-submit a {
+    background: var( --dg-surface-2 ) !important;
+    border-color: var( --dg-link );
+    color: var( --dg-link );
+}
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li.side-boxed { border: 0; }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li a { color: var( --dg-link ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .boxed span,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .rss { color: var( --dg-ink ); }
+
+/* the footer fortune quote (parts/quotes.tpl): moved here from the template's inline <style> (2026-12-10) */
+.fortune-wrap {
+    display: block;
+    margin: 0.15em auto 1.25rem;
+    max-width: 680px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/* label row above the bubble */
+.fortune-intro {
+    margin: 0 0 0.3em;
+    font-size: 0.75em;
+    color: var( --dg-quote-intro );
+    text-transform: none;
+}
+/* speech bubble with an upward caret, as on Slashdot */
+.fortune-box {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65em 1.1em;
+    background: var( --dg-quote-bg );
+    border: 1px solid var( --dg-quote-line );
+    border-radius: 6px;
+    box-shadow: 0 2px 6px var( --dg-quote-shadow );
+    font-size: 0.95em;
+    color: var( --dg-quote-ink );
+    line-height: 1.5;
+    text-align: center;
+}
+.fortune-box::before,
+.fortune-box::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 2.5em;
+    border: solid transparent;
+    pointer-events: none;
+}
+.fortune-box::after {
+    border-bottom-color: var( --dg-quote-bg );
+    border-width: 8px;
+    margin-left: -8px;
+}
+.fortune-box::before {
+    border-bottom-color: var( --dg-quote-line );
+    border-width: 9px;
+    margin-left: -9px;
+}
+/* meta line (date, source, archive) */
+.fortune-meta {
+    margin: 0.45em 0 0 !important;
+    padding: 0 !important;
+    font-size: 0.76em;
+    color: var( --dg-quote-meta );
+    letter-spacing: 0.01em;
+}
+.fortune-meta time { margin-right: 0.2em; }
+.fortune-source,
+.fortune-archive {
+    color: var( --dg-quote-link );
+    text-decoration: none;
+}
+.fortune-source:hover,
+.fortune-archive:hover { color: var( --dg-quote-link-hover ); text-decoration: underline; }
+.fortune-archive { margin-left: 0.35em; }
+
+/* images drawn by content/datatype/view/ezimage.tpl (profile pictures and the like): no border, as the inline
+   style="border: 0px" it replaces (2026-12-10) */
+.digg-image { border: 0; }
+
+/* the Instagram embed placeholder (content/datatype/view/ezurl.tpl): a card until embed.js puts Instagram's frame in
+   its place; it replaces Instagram's inline-styled boilerplate (2026-12-10) */
+.digg-ig {
+    box-sizing: border-box;
+    width: calc( 100% - 2px );
+    max-width: 540px;
+    min-width: 0;
+    margin: 1px;
+    padding: 16px;
+    background: var( --dg-ig-bg );
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 0 0 1px 0 var( --dg-ig-line ), 0 1px 10px 0 var( --dg-ig-shadow );
+}
+.digg-ig__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 19% 0 12.5%;
+    color: var( --dg-ig-cta );
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    text-decoration: none;
+}
+.digg-ig__icon { display: block; width: 50px; height: 50px; fill: var( --dg-ig-icon ); }
+.digg-ig__icon * { fill: inherit; }
+.digg-ig__caption {
+    margin: 8px 0 0;
+    overflow: hidden;
+    color: var( --dg-ig-caption );
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.digg-ig__caption a { color: inherit; text-decoration: none; }
+
+/* the hidden submit buttons of the header menu (menu/dropdown.tpl) and the vote box options (sevenx_digg's
+   ezdiggboxoption.tpl) carry the hidden attribute in place of style="display: none"; a stylesheet rule that gives
+   inputs a display must not show them again (2026-12-10) */
+input[hidden],
+.content-diggs[hidden] { display: none !important; }
+
+/* .limitdisplay-user: hidden, as ezwebin's core.css does; pagelayout.tpl no longer prints the kernel's per-user
+   inline <style> (page_head_displaystyles.tpl), and no digg template uses these classes (2026-12-10) */
+.limitdisplay-user { display: none; }
+
+/* footer and the fortune quote */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main .container,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .fortune-wrap {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main::before { background: var( --dg-line ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main a { color: var( --dg-link ); }
+
+/* the quiet grey of the fortune line, readable in both modes */
+html:has(.digg-dark-ok) .fortune-intro u,
+html:has(.digg-dark-ok) .fortune-intro time,
+html:has(.digg-dark-ok) a.fortune-archive { color: var( --dg-muted ); }
+
+/* the switch in the header: a round icon button (as admin4's); shown on the pages that have a dark mode */
+.digg-theme-toggle { display: none; }
+html:has(.digg-dark-ok) .digg-theme-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    margin: 0 0.5rem;
+    padding: 0;
+    border: 1px solid var( --dg-toggle-line );
+    border-radius: 50%;
+    background: var( --dg-toggle-bg );
+    color: var( --dg-toggle-ink );
+    cursor: pointer;
+    line-height: 1;
+}
+/* phones: next to the menu button; from 900px (no menu button) after the menu, at the right end */
+html:has(.digg-dark-ok) .digg-theme-toggle { order: 1; margin-left: auto; }
+html:has(.digg-dark-ok) .navbar-toggle { order: 2; }
+@media only screen and ( min-width: 900px ) {
+    html:has(.digg-dark-ok) .digg-theme-toggle { order: 10; margin-left: 0.5rem; }
+}
+html:has(.digg-dark-ok) .digg-theme-toggle:hover { border-color: var( --dg-link ); }
+html:has(.digg-dark-ok) .digg-theme-toggle:focus-visible {
+    outline: 2px solid var( --dg-focus );
+    outline-offset: 2px;
+}
+.digg-theme-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.digg-theme-icon--moon { display: none; }
+html[data-digg-theme="dark"] .digg-theme-icon--sun { display: none; }
+html[data-digg-theme="dark"] .digg-theme-icon--moon { display: block; }
+.digg-theme-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect( 0 0 0 0 );
+    white-space: nowrap;
+    border: 0;
+}
+
+/* story cards and page text of the legacy templates (line/story.tpl and the like, profiles, the front page): their
+   fixed link blue and greys, read in dark mode from the tokens. :where() keeps these as weak as the legacy rules, so
+   the components' own rules (cards, buttons) still win. */
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok a { color: var( --dg-link ); }
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-submitted,
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-submitted a,
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-details,
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .date { color: var( --dg-muted ); }
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-body,
+:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-summary { color: var( --dg-ink ); }
+/* the digg count box: a yellow image in light mode */
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-count {
+    background: var( --dw-digg-soft );
+    color: var( --dw-digg-ink );
+}
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-count a { color: var( --dw-digg-ink ); }
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-it,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-it a,
+html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it a {
+    background: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-link );
+}
+
+/* the footer links wrap to a second line on the narrowest phones instead of widening the page (320px; 2026-12-10) */
+#footer ul { flex-wrap: wrap; }
+#footer li,
+#footer li span.copyright {
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+}
