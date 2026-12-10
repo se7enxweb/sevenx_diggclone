@@ -1,6 +1,6 @@
 {* diggcat/people (owner request 2026-12-10): "People I follow", the members the signed-in member follows, as the
    member cards of /users/members. Variables from modules/diggcat/people.php: $members (cards, newest follow first). *}
-{include uri='design:parts/digg_layout_open.tpl' dark=true()}
+{include uri='design:parts/digg_layout_open.tpl'}
 
 <section class="digg-widget dm-page-head" aria-labelledby="dm-people-title">
     <header class="digg-widget-header">

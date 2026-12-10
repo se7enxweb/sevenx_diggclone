@@ -1,7 +1,7 @@
 {* diggcat/my (owner request 2026-12-09): the categories the member follows, as the cards of /c, and their newest
    stories. Variables from modules/diggcat/my.php: $categories (figures of sevenxDiggCloneStats), $stories (newest
    first, up to three per category), $followed (node ids). *}
-{include uri='design:parts/digg_layout_open.tpl' dark=true()}
+{include uri='design:parts/digg_layout_open.tpl'}
 
 <section class="digg-widget digg-widget-category dc-page-head" aria-labelledby="dc-my-title">
     <header class="digg-widget-header">

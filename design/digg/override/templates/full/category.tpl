@@ -74,7 +74,7 @@
 {* $childrenNodes[0]|attribute(show,1) *}
 
 {* include uri='design:parts/page_header_google_ads.tpl' *}
-{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node whats=$node.class_identifier|ne( 'category' ) dark=true()}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node whats=$node.class_identifier|ne( 'category' )}
 
 <section class="digg-widget digg-widget-category" aria-labelledby="digg-category-title">
     <header class="digg-widget-header">

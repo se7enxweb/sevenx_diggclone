@@ -152,8 +152,7 @@ $children_count|attribute(show,1) *}
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
 
 <div class="content-view-full">
-    {* digg-dark-ok: this page has a dark mode (stylesheets/digg_theme.css; owner request 2026-12-09) *}
-    <div class="class-category digg-dark-ok">
+    <div class="class-category">
 
 {* <b> {if $node.depth|gt(2)}submit{else}nosubmit-{$node.depth}{/if} </b><hr /> *}
 {* <div class="attribute-header">

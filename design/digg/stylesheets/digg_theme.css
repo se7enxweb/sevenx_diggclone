@@ -5,9 +5,8 @@
    (#digg-theme-toggle, kept in this browser's localStorage "digg-theme"), else the system setting
    (prefers-color-scheme), followed live while no choice is stored. Without JavaScript the page stays light.
 
-   Dark applies to the pages made ready for it: their layout wrapper carries .digg-dark-ok (parts/digg_layout_open.tpl
-   dark=true(): /c so far), so a page whose content still has fixed light colours is never half dark. The switch is
-   shown on those pages only. Everything below reads tokens: the --dw-* (digg_widgets.css), --dc-*
+   Dark applies to every page (owner request 2026-12-10; until then only the pages whose wrapper carried
+   .digg-dark-ok), and the switch is shown on every page. Everything below reads tokens: the --dw-* (digg_widgets.css), --dc-*
    (digg_category_cards.css), --dg-* (this file) and the legacy --7x-* RGB tokens of the main stylesheet.
    Loaded through design.ini [StylesheetSettings] FrontendCSSFileList (siteaccess digg), after digg_category_cards.css. */
 
@@ -43,9 +42,9 @@
     --dg-ig-caption: #8e8e8e;
 }
 
-html[data-digg-theme="dark"]:has(.digg-dark-ok),
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .digg-widgets,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dc-scope {
+html[data-digg-theme="dark"],
+html[data-digg-theme="dark"] .digg-widgets,
+html[data-digg-theme="dark"] .dc-scope {
     --dw-ink: #e6e9ee;
     --dw-muted: #a9b3c1;
     --dw-head: #cfe0f5;
@@ -120,7 +119,7 @@ html[data-digg-theme="dark"]:has(.digg-dark-ok) .dc-scope {
     --dg-ig-caption: #a9b3c1;
 }
 /* the main stylesheet's own RGB tokens (header, menus, body text, links) */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) {
+html[data-digg-theme="dark"] {
     --7x-white: 18 25 34;
     --7x-very-dark-blue: 230 233 238;
     --7x-very-dark-gray: 169 179 193;
@@ -131,93 +130,102 @@ html[data-digg-theme="dark"]:has(.digg-dark-ok) {
 }
 
 /* page, header, menus */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) body,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) body > main,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-sections,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-sections > .container {
+html[data-digg-theme="dark"] body,
+html[data-digg-theme="dark"] body > main,
+html[data-digg-theme="dark"] .main-sections,
+html[data-digg-theme="dark"] .main-sections > .container {
     background: var( --dg-page );
     color: var( --dg-ink );
 }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .header-main,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .header-main .container,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-main {
+html[data-digg-theme="dark"] .header-main,
+html[data-digg-theme="dark"] .header-main .container,
+html[data-digg-theme="dark"] .navbar-main {
     background: var( --dg-surface );
     border-color: var( --dg-line );
 }
 /* the logo (images/digg-transparent.webp) has a transparent background and white letters in their own outline, so
    it needs no filter in dark mode; the inverted white-background logo showed as a dark block (2026-12-10) */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-brand img { filter: none; }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-toggle span { background-color: var( --dg-ink ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-link,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-toggle { color: var( --dg-ink ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-link:hover,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-button a:hover { color: var( --dg-link ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-menu,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-menu > div,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .dropdown-nav,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .navbar-collapse {
+html[data-digg-theme="dark"] .navbar-brand img { filter: none; }
+html[data-digg-theme="dark"] .navbar-toggle span { background-color: var( --dg-ink ); }
+html[data-digg-theme="dark"] .dropdown-link,
+html[data-digg-theme="dark"] .dropdown-button,
+html[data-digg-theme="dark"] .dropdown-button a,
+html[data-digg-theme="dark"] .dropdown-toggle { color: var( --dg-ink ); }
+html[data-digg-theme="dark"] .dropdown-link:hover,
+html[data-digg-theme="dark"] .dropdown-button a:hover { color: var( --dg-link ); }
+html[data-digg-theme="dark"] .dropdown-menu,
+html[data-digg-theme="dark"] .dropdown-menu > div,
+html[data-digg-theme="dark"] .dropdown-nav,
+html[data-digg-theme="dark"] .navbar-collapse {
     background: var( --dg-surface );
     border-color: var( --dg-line );
 }
 
+/* the menu's chevrons: the main stylesheet draws them as an SVG picture whose fill cannot read a token, so they stay
+   black; in dark mode the same shape is a mask over the muted text color */
+html[data-digg-theme="dark"] .dropdown-toggle::before {
+    background-image: none;
+    background-color: var( --dg-muted );
+    -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>') center / 1rem 1rem no-repeat;
+    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>') center / 1rem 1rem no-repeat;
+}
+
 /* What's Digg box and the green "digg for stories" bar */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp p,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .note-temp div,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp p,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp div {
+html[data-digg-theme="dark"] #whats-digg-sidebar .note-temp,
+html[data-digg-theme="dark"] #whats-digg-sidebar .note-temp p,
+html[data-digg-theme="dark"] #whats-digg-sidebar .note-temp div,
+html[data-digg-theme="dark"] .note-temp,
+html[data-digg-theme="dark"] .note-temp p,
+html[data-digg-theme="dark"] .note-temp div {
     background: var( --dg-surface );
     border-color: var( --dg-line );
     color: var( --dg-ink );
 }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp a { color: var( --dg-link ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .note-temp-toggle {
+html[data-digg-theme="dark"] .note-temp a { color: var( --dg-link ); }
+html[data-digg-theme="dark"] .note-temp-toggle {
     background: var( --dg-surface-2 );
     border-color: var( --dg-line );
     color: var( --dg-ink );
 }
 /* the main stylesheet pins the bar's green with !important (its phone rules); only !important replaces it */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .main-menu li#main-digg,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #whats-digg-sidebar .main-menu li#main-digg a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .main-menu li#main-digg,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .main-menu li#main-digg a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg { background: var( --dg-bar ) !important; }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg a { color: var( --dg-bar-ink ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-digg a:hover { color: var( --dg-ink ); }
+html[data-digg-theme="dark"] #whats-digg-sidebar .main-menu li#main-digg,
+html[data-digg-theme="dark"] #whats-digg-sidebar .main-menu li#main-digg a,
+html[data-digg-theme="dark"] #sidebar .main-menu li#main-digg,
+html[data-digg-theme="dark"] #sidebar .main-menu li#main-digg a,
+html[data-digg-theme="dark"] .main-menu li#main-digg { background: var( --dg-bar ) !important; }
+html[data-digg-theme="dark"] .main-menu li#main-digg a { color: var( --dg-bar-ink ); }
+html[data-digg-theme="dark"] .main-menu li#main-digg a:hover { color: var( --dg-ink ); }
 
 /* the bordered page box and the categories sidebar */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-box,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-box div[class^="border-"],
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .border-mc { background: transparent; }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li span,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed div,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li a {
+html[data-digg-theme="dark"] .border-box,
+html[data-digg-theme="dark"] .border-box div[class^="border-"],
+html[data-digg-theme="dark"] .border-mc { background: transparent; }
+html[data-digg-theme="dark"] #sidebar,
+html[data-digg-theme="dark"] .main-menu li,
+html[data-digg-theme="dark"] .main-menu li a,
+html[data-digg-theme="dark"] .main-menu li span,
+html[data-digg-theme="dark"] .boxed,
+html[data-digg-theme="dark"] .boxed div,
+html[data-digg-theme="dark"] .column-list li,
+html[data-digg-theme="dark"] .column-list li a {
     background: var( --dg-surface );
     border-color: var( --dg-line );
     color: var( --dg-ink );
 }
 /* the "navigate to a category" link has a light gradient pinned with !important in the main stylesheet */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li#main-submit a {
+html[data-digg-theme="dark"] .main-menu li#main-submit a {
     background: var( --dg-surface-2 ) !important;
     border-color: var( --dg-link );
     color: var( --dg-link );
 }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li.side-boxed { border: 0; }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .boxed { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .column-list li a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .main-menu li a { color: var( --dg-link ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .boxed span,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) #sidebar .rss { color: var( --dg-ink ); }
+html[data-digg-theme="dark"] .main-menu li { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
+html[data-digg-theme="dark"] .main-menu li.side-boxed { border: 0; }
+html[data-digg-theme="dark"] .boxed { border: 1px solid var( --dg-line ); border-radius: var( --dw-radius-small, 8px ); }
+html[data-digg-theme="dark"] #sidebar a,
+html[data-digg-theme="dark"] .column-list li a,
+html[data-digg-theme="dark"] .main-menu li a { color: var( --dg-link ); }
+html[data-digg-theme="dark"] #sidebar .boxed span,
+html[data-digg-theme="dark"] #sidebar .rss { color: var( --dg-ink ); }
 
 /* the footer fortune quote (parts/quotes.tpl): moved here from the template's inline <style> (2026-12-10) */
 .fortune-wrap {
@@ -345,32 +353,41 @@ input[hidden],
 .limitdisplay-user { display: none; }
 
 /* footer and the fortune quote */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main .container,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .fortune-wrap {
+html[data-digg-theme="dark"] .footer-main,
+html[data-digg-theme="dark"] .footer-main .container,
+html[data-digg-theme="dark"] .fortune-wrap {
     background: var( --dg-surface );
     border-color: var( --dg-line );
     color: var( --dg-ink );
 }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main::before { background: var( --dg-line ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) .footer-main a { color: var( --dg-link ); }
+html[data-digg-theme="dark"] .footer-main::before { background: var( --dg-line ); }
+html[data-digg-theme="dark"] .footer-main a { color: var( --dg-link ); }
 
 /* the quiet grey of the fortune line, readable in both modes */
-html:has(.digg-dark-ok) .fortune-intro u,
-html:has(.digg-dark-ok) .fortune-intro time,
-html:has(.digg-dark-ok) a.fortune-archive { color: var( --dg-muted ); }
+html .fortune-intro u,
+html .fortune-intro time,
+html a.fortune-archive { color: var( --dg-muted ); }
 
-/* the switch in the header: a round icon button (as admin4's); shown on the pages that have a dark mode */
-.digg-theme-toggle { display: none; }
-html:has(.digg-dark-ok) .digg-theme-toggle {
+/* the header's controls (page_header.tpl .digg-header-actions; 2026-12-10): the light or dark switch, shown on every
+   page, and the menu button right next to it, both 44px targets on one row at the right end. From 900px the menu
+   button is hidden by the main stylesheet and the switch stays after the menu, at the right end. */
+.digg-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    order: 10;
+}
+.digg-theme-toggle {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 40px;
-    height: 40px;
-    margin: 0 0.5rem;
+    width: 44px;
+    height: 44px;
+    margin: 0;
     padding: 0;
     border: 1px solid var( --dg-toggle-line );
     border-radius: 50%;
@@ -379,16 +396,27 @@ html:has(.digg-dark-ok) .digg-theme-toggle {
     cursor: pointer;
     line-height: 1;
 }
-/* phones: next to the menu button; from 900px (no menu button) after the menu, at the right end */
-html:has(.digg-dark-ok) .digg-theme-toggle { order: 1; margin-left: auto; }
-html:has(.digg-dark-ok) .navbar-toggle { order: 2; }
-@media only screen and ( min-width: 900px ) {
-    html:has(.digg-dark-ok) .digg-theme-toggle { order: 10; margin-left: 0.5rem; }
-}
-html:has(.digg-dark-ok) .digg-theme-toggle:hover { border-color: var( --dg-link ); }
-html:has(.digg-dark-ok) .digg-theme-toggle:focus-visible {
+.digg-theme-toggle:hover { border-color: var( --dg-link ); }
+.digg-theme-toggle:focus-visible,
+.digg-header-actions .navbar-toggle:focus-visible {
     outline: 2px solid var( --dg-focus );
     outline-offset: 2px;
+}
+/* the menu button: a 44px box around the main stylesheet's three bars (1.75rem by 1.25rem), in place of the
+   left: 2.7rem nudge into the header's right padding */
+.digg-header-actions .navbar-toggle {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 12px 8px;
+    left: 0;
+    border-radius: var( --dw-radius-small, 8px );
+}
+@media only screen and ( max-width: 899px ) {
+    .navbar-main .container { padding-right: 1rem; }
+}
+@media only screen and ( min-width: 900px ) {
+    .digg-header-actions { margin-left: 0.5rem; }
 }
 .digg-theme-icon {
     display: block;
@@ -418,23 +446,23 @@ html[data-digg-theme="dark"] .digg-theme-icon--moon { display: block; }
 /* story cards and page text of the legacy templates (line/story.tpl and the like, profiles, the front page): their
    fixed link blue and greys, read in dark mode from the tokens. :where() keeps these as weak as the legacy rules, so
    the components' own rules (cards, buttons) still win. */
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok a { color: var( --dg-link ); }
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-submitted,
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-submitted a,
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-details,
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .date { color: var( --dg-muted ); }
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-body,
-:where(html[data-digg-theme="dark"]:has(.digg-dark-ok)) .digg-dark-ok .news-summary { color: var( --dg-ink ); }
+:where(html[data-digg-theme="dark"]) .digg-site a { color: var( --dg-link ); }
+:where(html[data-digg-theme="dark"]) .digg-site .news-submitted,
+:where(html[data-digg-theme="dark"]) .digg-site .news-submitted a,
+:where(html[data-digg-theme="dark"]) .digg-site .news-details,
+:where(html[data-digg-theme="dark"]) .digg-site .date { color: var( --dg-muted ); }
+:where(html[data-digg-theme="dark"]) .digg-site .news-body,
+:where(html[data-digg-theme="dark"]) .digg-site .news-summary { color: var( --dg-ink ); }
 /* the digg count box: a yellow image in light mode */
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-count {
+html[data-digg-theme="dark"] ul.news-digg li.digg-count {
     background: var( --dw-digg-soft );
     color: var( --dw-digg-ink );
 }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-count a { color: var( --dw-digg-ink ); }
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-it,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.digg-it a,
-html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it a {
+html[data-digg-theme="dark"] ul.news-digg li.digg-count a { color: var( --dw-digg-ink ); }
+html[data-digg-theme="dark"] ul.news-digg li.digg-it,
+html[data-digg-theme="dark"] ul.news-digg li.undigg-it,
+html[data-digg-theme="dark"] ul.news-digg li.digg-it a,
+html[data-digg-theme="dark"] ul.news-digg li.undigg-it a {
     background: var( --dg-surface-2 );
     border-color: var( --dg-line );
     color: var( --dg-link );
@@ -447,6 +475,145 @@ html[data-digg-theme="dark"]:has(.digg-dark-ok) ul.news-digg li.undigg-it a {
     box-sizing: border-box;
     max-width: 100%;
     white-space: normal;
+}
+
+/* dark mode for the rest of the pages (owner request 2026-12-10): the switch shows on every page, so every page reads
+   its colors from the tokens in dark mode. Everything a page can show that the main stylesheets draw in fixed light
+   colors: forms, tables, the legacy white boxes of digg2.css, the comments, the top users page and the account pages.
+   The generic element rules (forms, tables, headings) sit in :where() so that a component's own rules still win. */
+html[data-digg-theme="dark"] .digg-top-users {
+    --dtu-ink: var( --dg-ink );
+    --dtu-muted: var( --dg-muted );
+    --dtu-head: #cfe0f5;
+    --dtu-accent: #2f6fd6;
+    --dtu-link: var( --dg-link );
+    --dtu-orange: #f59e4b;
+    --dtu-gold: #f59e4b;
+    --dtu-silver: #a9b3c1;
+    --dtu-bronze: #d48a4c;
+    --dtu-green: #7fd4a0;
+    --dtu-line: var( --dg-line );
+    --dtu-soft: var( --dg-surface-2 );
+    --dtu-card: var( --dg-surface );
+    --dtu-rank-ink: #0b1118;
+    --dtu-rank-1: #f59e4b;
+    --dtu-rank-2: #a9b3c1;
+    --dtu-rank-3: #d48a4c;
+}
+html[data-digg-theme="dark"] .digg-top-users-tab:hover { background: var( --dg-surface ); }
+html[data-digg-theme="dark"] .digg-top-users-tab { color: var( --dg-link ); }
+html[data-digg-theme="dark"] .digg-top-users-tab[aria-selected="true"] { color: #fff; }
+html[data-digg-theme="dark"] .digg-top-users-tab-count,
+html[data-digg-theme="dark"] .digg-top-users-tab[aria-selected="true"] .digg-top-users-tab-count { background: var( --dg-surface ); color: var( --dg-ink ); }
+html[data-digg-theme="dark"] .digg-account {
+    --da-ink: var( --dg-ink );
+    --da-head: #cfe0f5;
+    --da-accent: #2f6fd6;
+    --da-link: var( --dg-link );
+    --da-line: var( --dg-line );
+    --da-soft: var( --dg-surface-2 );
+    --da-warn-bg: #3a3110;
+    --da-warn-line: #f1d77a;
+    --da-bad-bg: #3d1a18;
+    --da-bad-line: #ff8a80;
+    --da-ok-bg: #173a26;
+    --da-ok-ink: #7fd4a0;
+}
+/* outline buttons of the cards and widgets: the button blue is too dark for text on a dark card */
+html[data-digg-theme="dark"] .digg-widgets .dc-button:not(.dc-button--primary):not([aria-pressed="true"]):not(:hover):not(:focus-visible),
+html[data-digg-theme="dark"] .dc-scope .dc-button:not(.dc-button--primary):not([aria-pressed="true"]):not(:hover):not(:focus-visible) {
+    border-color: var( --dc-link );
+    color: var( --dc-link );
+}
+
+/* the story comments' "Show comments" button (digg_account/stylesheets/digg_comments.css) */
+html[data-digg-theme="dark"] .digg-comments-toggle {
+    background: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-link );
+}
+html[data-digg-theme="dark"] .digg-comments-toggle:hover { background: var( --dg-surface ); border-color: var( --dg-link ); }
+html[data-digg-theme="dark"] .digg-comments-toggle:focus-visible { outline-color: var( --dg-focus ); }
+
+/* the legacy comment boxes of digg2.css: a yellow picture frame in light mode */
+html[data-digg-theme="dark"] #comments-list li,
+html[data-digg-theme="dark"] #comments-list .comment-body,
+html[data-digg-theme="dark"] #comments-list .comment-info {
+    background: var( --dg-surface-2 );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"] #comments-list .comment-info { color: var( --dg-muted ); }
+html[data-digg-theme="dark"] #comments-list ul { background: transparent; }
+
+/* forms: text fields, lists and buttons of the kernel's and digg's forms (login, register, settings, submit, edit,
+   search, contact, bug report, newsletter, the basket) */
+:where(html[data-digg-theme="dark"]) input:not([type="checkbox"]):not([type="radio"]):not([type="image"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]),
+:where(html[data-digg-theme="dark"]) select,
+:where(html[data-digg-theme="dark"]) textarea {
+    background-color: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+:where(html[data-digg-theme="dark"]) input::placeholder,
+:where(html[data-digg-theme="dark"]) textarea::placeholder { color: var( --dg-muted ); }
+:where(html[data-digg-theme="dark"]) fieldset { border-color: var( --dg-line ); }
+:where(html[data-digg-theme="dark"]) legend,
+:where(html[data-digg-theme="dark"]) label { color: var( --dg-ink ); }
+
+/* tables (search results, the basket, the who-dugg-it list, the account pages) */
+:where(html[data-digg-theme="dark"]) table,
+:where(html[data-digg-theme="dark"]) th,
+:where(html[data-digg-theme="dark"]) td { border-color: var( --dg-line ); }
+:where(html[data-digg-theme="dark"]) th { background-color: var( --dg-surface-2 ); color: var( --dg-ink ); }
+:where(html[data-digg-theme="dark"]) tr:hover td,
+:where(html[data-digg-theme="dark"]) .spy-story:hover { background: var( --dg-surface-2 ); }
+:where(html[data-digg-theme="dark"]) th.short a,
+:where(html[data-digg-theme="dark"]) td.short a { border-color: transparent; }
+:where(html[data-digg-theme="dark"]) th.short a:hover,
+:where(html[data-digg-theme="dark"]) td.short a:hover { background: var( --dg-surface ); border-color: var( --dg-link ); }
+
+/* the other white boxes of digg2.css: the sidebar, the What's Digg toggle, category lists, page numbers, tooltips and
+   the drop-down lists */
+html[data-digg-theme="dark"] #sidebar,
+html[data-digg-theme="dark"] .note-temp a.toggle,
+html[data-digg-theme="dark"] .note-temp p.toggle,
+html[data-digg-theme="dark"] .note-temp a.toggleoff,
+html[data-digg-theme="dark"] .category-list li,
+html[data-digg-theme="dark"] .tooltip,
+html[data-digg-theme="dark"] .droplinelist a,
+html[data-digg-theme="dark"] .instruction,
+html[data-digg-theme="dark"] #nav-string {
+    background-color: var( --dg-surface );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
+}
+html[data-digg-theme="dark"] .droplinelist a:hover { background-color: var( --dg-surface-2 ); color: var( --dg-link ); }
+html[data-digg-theme="dark"] .pages a,
+html[data-digg-theme="dark"] .pages span {
+    background: var( --dg-surface );
+    border-color: var( --dg-line );
+    color: var( --dg-link );
+}
+html[data-digg-theme="dark"] .pages span.current { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+html[data-digg-theme="dark"] .tooltip { color: var( --dg-muted ); }
+
+/* headings and body text of static pages (about, terms, contact, the error pages) */
+:where(html[data-digg-theme="dark"]) .digg-site h1,
+:where(html[data-digg-theme="dark"]) .digg-site h2,
+:where(html[data-digg-theme="dark"]) .digg-site h3,
+:where(html[data-digg-theme="dark"]) .digg-site h4,
+:where(html[data-digg-theme="dark"]) .digg-site h5,
+:where(html[data-digg-theme="dark"]) .digg-site h6 { color: var( --dg-ink ); }
+:where(html[data-digg-theme="dark"]) .digg-site h1 a,
+:where(html[data-digg-theme="dark"]) .digg-site h2 a,
+:where(html[data-digg-theme="dark"]) .digg-site h3 a { color: var( --dg-link ); }
+:where(html[data-digg-theme="dark"]) hr { border-color: var( --dg-line ); }
+:where(html[data-digg-theme="dark"]) pre,
+:where(html[data-digg-theme="dark"]) code,
+:where(html[data-digg-theme="dark"]) blockquote {
+    background-color: var( --dg-surface-2 );
+    border-color: var( --dg-line );
+    color: var( --dg-ink );
 }
 
 /* rich text of the content pages (/about/rest and the like; owner request 2026-12-10): the categories sidebar floats

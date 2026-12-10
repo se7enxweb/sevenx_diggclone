@@ -33,8 +33,7 @@ google_color_text = "666666";
 <div class="border-ml"><div class="border-mr"><div class="border-mc float-break">
 
 <div class="content-view-full">
-    {* digg-dark-ok: this page has a dark mode (stylesheets/digg_theme.css; owner request 2026-12-09) *}
-    <div class="class-folder digg-dark-ok">
+    <div class="class-folder">
          <p>
     	 <div id="sidebar"><div class="note-temp" id="note-temp">
 	 <p><strong>What's Digg?</strong>

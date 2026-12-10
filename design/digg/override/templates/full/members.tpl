@@ -24,7 +24,7 @@
 {if is_set( $view_parameters.offset )}{set $dm_offset=$view_parameters.offset|int}{/if}
 {if $dm_limit|lt( 1 )}{set $dm_limit=30}{/if}
 
-{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node dark=true()}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node}
 
 {if $dm_filter}
 {include uri='design:parts/digg_members_list.tpl' node=$node sort=$dm_sort filter=$dm_filter offset=$dm_offset limit=$dm_limit signed_in=$dm_signed_in}

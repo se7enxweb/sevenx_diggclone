@@ -48,10 +48,10 @@
 	    crossorigin="anonymous"></script>
 </head>
 {* To simplify IE css targeting. IE9 conforms, so threat as rest *}
-<!--[if lt IE 7 ]><body class="ie6"><![endif]-->
-<!--[if IE 7 ]>   <body class="ie7"><![endif]-->
-<!--[if IE 8 ]>   <body class="ie8"><![endif]-->
-<!--[if (gt IE 8)|!(IE)]><!--><body><!--<![endif]-->
+<!--[if lt IE 7 ]><body class="digg-site ie6"><![endif]-->
+<!--[if IE 7 ]>   <body class="digg-site ie7"><![endif]-->
+<!--[if IE 8 ]>   <body class="digg-site ie8"><![endif]-->
+<!--[if (gt IE 8)|!(IE)]><!--><body class="digg-site"><!--<![endif]-->
 
   <!-- Header area: START -->
     {include uri='design:page_header.tpl'}

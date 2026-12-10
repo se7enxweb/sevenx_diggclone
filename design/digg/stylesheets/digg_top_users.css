@@ -17,6 +17,11 @@
     --dtu-line: #d8dee6;
     --dtu-soft: #f5f7fa;
     --dtu-card: #fff;
+    /* the podium's rank badges: darker shades of gold, silver and bronze, so the white number reads at 4.5:1 */
+    --dtu-rank-ink: #fff;
+    --dtu-rank-1: #b35600;
+    --dtu-rank-2: #5b6573;
+    --dtu-rank-3: #8a4b17;
     --dtu-radius: 12px;
     color: var(--dtu-ink);
     font-size: 15px;
@@ -196,12 +201,12 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--dtu-gold);
-    color: #fff;
+    background: var(--dtu-rank-1);
+    color: var(--dtu-rank-ink);
     font-size: 14px;
 }
-.digg-top-users-card.is-rank-2 .digg-top-users-rank { background: var(--dtu-silver); }
-.digg-top-users-card.is-rank-3 .digg-top-users-rank { background: var(--dtu-bronze); }
+.digg-top-users-card.is-rank-2 .digg-top-users-rank { background: var(--dtu-rank-2); }
+.digg-top-users-card.is-rank-3 .digg-top-users-rank { background: var(--dtu-rank-3); }
 .digg-top-users-card.is-podium .digg-top-users-avatar { width: 72px; height: 72px; font-size: 28px; }
 .digg-top-users-card.is-podium .digg-top-users-active { right: 2px; bottom: 3px; width: 16px; height: 16px; }
 .digg-top-users-card.is-podium .digg-top-users-who { align-items: center; max-width: 100%; }

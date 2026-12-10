@@ -14,7 +14,7 @@
      $dc_version=fetch( 'diggstats', 'version' )}
 {if and( $dc_follow_enabled, $dc_signed_in )}{set $dc_followed=fetch( 'diggstats', 'followed', hash( 'user_id', $dc_user.contentobject_id ) )}{/if}
 
-{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node dark=true()}
+{include uri='design:parts/digg_layout_open.tpl' sidebar_node=$node}
 
 {cache-block keys=array( 'dc-cards', $dc_version, $dc_signed_in, $dc_followed|implode( ',' ) ) ignore_content_expiry}
 {def $dc_cards=fetch( 'diggstats', 'category_cards' )
