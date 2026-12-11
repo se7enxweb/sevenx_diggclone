@@ -45,6 +45,8 @@
       {set $item_class = array()
            $item_dropdown_class = array()
            $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_2_limit))}
+      {* the categories folder (c) is a mega menu of every category (menu/digg_mega_categories.tpl; 2026-12-10) *}
+      {if $item.node_id|eq( 687 )}{include uri='design:menu/digg_mega_categories.tpl' item=$item}{continue}{/if}
       {set $item_class = $item_class|append("nav-link")}
       {if $current_node_in_path|eq($item.node_id)}
         {set $item_class = $item_class|append("active")}

@@ -162,6 +162,34 @@
         smInput.addEventListener('input', smApply);
     }
 
+    // the header's categories mega menu (menu/digg_mega_categories.tpl, 2026-12-10): main.js opens and closes the
+    // drop-down with the .active class (and hover from 900px); this keeps aria-expanded in step, closes it with
+    // Escape (focus back on the button) and when the focus leaves it
+    var megaToggle = document.querySelector('[data-digg-mega-toggle]');
+    if (megaToggle) {
+        var mega = megaToggle.closest('.dropdown');
+        var sync = function () {
+            megaToggle.setAttribute('aria-expanded', mega.classList.contains('active') ? 'true' : 'false');
+        };
+        if (window.MutationObserver) {
+            new MutationObserver(sync).observe(mega, { attributes: true, attributeFilter: ['class'] });
+        }
+        mega.addEventListener('keydown', function (event) {
+            if ((event.key === 'Escape' || event.key === 'Esc') && mega.classList.contains('active')) {
+                mega.classList.remove('active');
+                sync();
+                megaToggle.focus();
+                event.stopPropagation();
+            }
+        });
+        mega.addEventListener('focusout', function (event) {
+            if (event.relatedTarget && !mega.contains(event.relatedTarget)) {
+                mega.classList.remove('active');
+                sync();
+            }
+        });
+    }
+
     // the member directory, /users/members (2026-12-10): typing filters the cards of this page at once; the form
     // still posts (Find), which looks through all members (diggcat/members redirects to /(filter)/<words>)
     var dmForm = document.querySelector('[data-dm-filter-form]');

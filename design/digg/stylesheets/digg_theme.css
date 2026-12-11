@@ -815,3 +815,73 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
 @media only screen and ( max-width: 639px ) {
     .digg-sitemap-jump a { min-height: 2.75rem; }
 }
+
+/* the header's categories mega menu (menu/digg_mega_categories.tpl; owner request 2026-12-10). Phones and tablets:
+   an accordion in the menu, two columns of categories. From 900px: a panel across the header under the menu, in as
+   many columns as fit, scrolling inside when taller than the window; it opens on click (main.js), hover as an extra. */
+.digg-mega-inner { padding: 0.75rem 1rem 1rem; }
+.digg-mega-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0 0 0.5rem;
+}
+.digg-mega-title { color: var( --dg-muted ); font-size: 0.875rem; font-weight: 600; }
+.digg-mega-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var( --dg-link );
+    font-weight: 700;
+    text-decoration: none;
+}
+.digg-mega-all:hover { text-decoration: underline; }
+.digg-mega-list {
+    columns: 2;
+    column-gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.digg-mega-list li {
+    break-inside: avoid;
+    margin: 0;
+    padding: 0;
+    background: none;
+    list-style: none;
+}
+.digg-mega-list li::marker { content: none; }
+.digg-mega-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var( --dg-link );
+    font-size: 1rem;
+    text-decoration: none;
+}
+.digg-mega-list a:hover { text-decoration: underline; }
+.digg-mega a:focus-visible,
+.digg-mega .dropdown-toggle:focus-visible {
+    outline: 2px solid var( --dg-focus );
+    outline-offset: 2px;
+}
+.digg-mega-count { margin-left: 0.35rem; color: var( --dg-muted ); font-size: 0.8rem; }
+@media only screen and ( min-width: 900px ) {
+    .navbar-main .container { position: relative; }
+    .navbar-nav > .digg-mega { position: static; }
+    .navbar-nav > .digg-mega > .digg-mega-panel {
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+        max-height: calc( 100vh - 6rem );
+        overflow-y: auto;
+        border: 1px solid var( --dg-line );
+        border-radius: var( --dw-radius-small, 8px );
+        background: var( --dg-surface );
+    }
+    .digg-mega-inner { padding: 1rem 1.25rem 1.25rem; }
+    .digg-mega-list { columns: 10rem auto; column-gap: 1.5rem; }
+    .digg-mega-list a { min-height: 2rem; font-size: 0.95rem; }
+}
