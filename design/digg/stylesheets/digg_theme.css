@@ -1157,3 +1157,44 @@ html[data-digg-theme="dark"][data-digg-accent="red"] .dc-scope {
 /* the login form's "forgot password" link (user/login.tpl, 2026-12-11): below the buttons, the link colour of the
    page (light and dark come from the page's link rules) */
 .user-login .digg-login-forgot { margin: var( --dg-space-m ) 0 0; }
+
+/* the main body never wider than the screen (owner MUST FIX 2026-12-11): on phones a long link or word, a table or a
+   code block could push the main column past the screen once the sidebar stacks below it (iOS WebKit lets the page pan
+   sideways even with body { overflow-x: hidden }). For all content, not page by page:
+   Rules 2 to 4 have no specificity (:where), so every rule of the site's own still wins over them.
+   1. the main column's grid and flex items may shrink to their column (a grid or flex item's minimum width is its
+      content's by default); the boxes keep their own widths and max-widths (the page container's 1240px stays); */
+.main-sections .class-category > *,
+.main-sections .digg-widget,
+.main-sections .digg-widget-body,
+.main-sections .content-view-line,
+.main-sections .class-story,
+.main-sections .news-body,
+.main-sections .news-full,
+.main-sections .attribute-long,
+.main-sections .attribute-short { min-width: 0; }
+/* 2. content text and links wrap anywhere when a word or address is longer than the line (break-word: WebKit's
+      fallback); the vote boxes keep their own lines */
+:where(.main-sections) :where(.attribute-long, .attribute-body, .news-body, .news-full, .digg-intro, .digg-comments,
+    .digg-spy-what) { overflow-wrap: anywhere; word-break: break-word; }
+:where(.main-sections) :where(.news-digg) { overflow-wrap: normal; word-break: normal; }
+/* 3. code and tables scroll inside their own box */
+:where(.main-sections) :where(pre) { max-width: 100%; overflow-x: auto; }
+:where(.main-sections) :where(pre code) { overflow-wrap: normal; word-break: normal; }
+:where(.main-sections) :where(.attribute-long, .attribute-body, .news-full, .digg-comments) :where(table) { display: block; max-width: 100%; overflow-x: auto; }
+/* 4. media never wider than their column (iframes keep their own height: height auto would flatten a video player) */
+:where(.main-sections) :where(img, video) { max-width: 100%; height: auto; }
+:where(.main-sections) :where(iframe, embed, object) { max-width: 100%; }
+/* 5. with less room (iOS larger text, small phones) the header row and the sidebar's category lists were the first to
+      leave the screen: the logo yields before the light or dark switch and the menu button do (it keeps its size
+      wherever it fits), and a list cell is never wider than its list, a long category name wraps inside it */
+.navbar-main .navbar-brand { min-width: 0; flex-shrink: 1; }
+.navbar-main .navbar-brand > img.digg-logo { max-width: 100%; }
+.column-list li { max-width: 100%; }
+@media only screen and (max-width: 639px) {
+    .main-sections .column-list li a,
+    .main-sections .column-list li span { overflow-wrap: anywhere; }
+}
+/* 6. the story page's "Show comments" button keeps its room for the comment button beside it and wraps its label
+      before it leaves the screen */
+.main-sections .digg-comments-toggle { max-width: calc( 100% - 140px ); white-space: normal; }
