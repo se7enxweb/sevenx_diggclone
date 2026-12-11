@@ -113,3 +113,11 @@
         padding: 0.4rem 0.5rem;
     }
 }
+/* a table wider than a phone scrolls inside its own box instead of widening the page */
+@media ( max-width: 40rem ) {
+    .class-folder .attribute-long table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
