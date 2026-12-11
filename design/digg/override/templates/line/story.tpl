@@ -73,6 +73,7 @@
             </div>
         </div>
 *}
-    </div>
-</div>
+    </div>{* .news-summary *}
+    </div>{* .class-story *}
+</div>{* .content-view-line: closed since 1.1.5, each story was nested inside the one before it *}
 {undef $story_meta}

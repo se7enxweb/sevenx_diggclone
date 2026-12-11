@@ -689,3 +689,9 @@ html[data-digg-theme="dark"] table.renderedtable td { border-color: var( --dg-li
 html[data-digg-theme="dark"] table.renderedtable th { background: var( --dg-surface-2 ); color: var( --dg-ink ); }
 html[data-digg-theme="dark"] .digg-shot img { border-color: var( --dg-line ); }
 html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
+
+/* the story lists on phones (1.1.5): .class-category is a column there, the stories (order 1) before the sidebar
+   (order 2). The story line templates no longer leave a div open, so what follows the list in the page (the
+   "Looking for more?" note, the page numbers) is its own item now instead of part of the last story, and keeps its
+   place after the list with the same order as the stories; the sidebar stays last. */
+.class-category > :not(#sidebar) { order: 1; }
