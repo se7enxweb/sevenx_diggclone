@@ -931,3 +931,20 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
 }
 /* the main stylesheet pins 4.2rem with !important from 640px: only !important takes the page below the taller header */
 .main-sections { padding-top: calc( var( --digg-header-h ) + 1px ) !important; }
+/* the header around the bigger logo (wave 2: composition). From 900px: the top-level menu entries lose the list
+   rules the phone menu draws between them (they ran as stray lines above and below the menu), the menu sits centered
+   on the logo's middle, and the space between logo, menu and switch grows with the width instead of piling up at
+   one side. Phones: the logo, the switch and the menu button share one row, centered on the logo. */
+.navbar-main .container { align-items: center; }
+@media only screen and ( min-width: 900px ) {
+    .navbar-main .container { gap: clamp( 1rem, 2.5vw, 3rem ); }
+    .navbar-nav > li,
+    .navbar-nav > li:last-of-type { border-top: 0; border-bottom: 0; }
+    .navbar-collapse { flex: 1 1 auto; justify-content: center; }
+    .navbar-nav { align-items: center; }
+}
+@media only screen and ( min-width: 900px ) and ( max-width: 1199px ) {
+    /* the logo takes 228px here: the menu keeps its smaller type of this range and tighter spacing */
+    .navbar-main .container { gap: 0.75rem; }
+    .navbar-collapse { gap: 0.75rem; }
+}
