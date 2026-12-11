@@ -112,6 +112,15 @@ Optional. Activate this extension by adding the following to your `settings/over
 Note: Design is enabled by ini settings per siteaccess design setting [DesignSettings] SiteDesign=digg and loaded by convention automatically.
 
 
+### Database tables
+
+Members follow categories and members: create the two tables once, `sql/mysql/category_follow.sql` and
+`sql/mysql/member_follow.sql` (MySQL/MariaDB) or `sql/postgresql/category_follow.sql` and
+`sql/postgresql/member_follow.sql` (PostgreSQL; the statements the kernel's eZDbSchema generates from the MySQL ones,
+each can run again). `DIGG_TEST_PGSQL='{...}' php tests/postgresql-schema.php` checks the PostgreSQL files on a test
+database.
+
+
 ### Clear the caches
 
 Optional. Clear eZ Publish Platform / eZ Publish Legacy caches (Required).
