@@ -98,3 +98,18 @@
         grid-template-columns: minmax( 0, 1fr );
     }
 }
+/* words of table cells wrap between words on phones, not inside them */
+.class-folder .attribute-long th,
+.class-folder .attribute-long td {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+@media ( max-width: 40rem ) {
+    .class-folder .attribute-long table {
+        font-size: 0.875rem;
+    }
+    .class-folder .attribute-long th,
+    .class-folder .attribute-long td {
+        padding: 0.4rem 0.5rem;
+    }
+}
