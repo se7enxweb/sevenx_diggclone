@@ -216,3 +216,36 @@
 .class-folder .attribute-long table.clone-cards td.clone-card-soon {
     border-style: dashed;
 }
+/* heading icons of the portal pages: a rich-text heading with the class clone-ico-<name> shows a Font Awesome 6
+   Free icon (the font the design digg loads) before its text, in the link colour; decorative, so screen readers
+   read only the heading */
+.class-folder .attribute-long [class^="clone-ico-"]::before {
+    display: inline-block;
+    width: 1.4em;
+    margin-right: 0.35em;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.85em;
+    text-align: center;
+    color: var( --dg-link );
+}
+.class-folder .attribute-long .clone-ico-info::before { content: "\f05a"; content: "\f05a" / ""; }
+.class-folder .attribute-long .clone-ico-idea::before { content: "\f0eb"; content: "\f0eb" / ""; }
+.class-folder .attribute-long .clone-ico-people::before { content: "\f0c0"; content: "\f0c0" / ""; }
+.class-folder .attribute-long .clone-ico-code::before { content: "\f126"; content: "\f126" / ""; }
+.class-folder .attribute-long .clone-ico-globe::before { content: "\f0ac"; content: "\f0ac" / ""; }
+.class-folder .attribute-long .clone-ico-road::before { content: "\f018"; content: "\f018" / ""; }
+.class-folder .attribute-long .clone-ico-download::before { content: "\f019"; content: "\f019" / ""; }
+.class-folder .attribute-long .clone-ico-book::before { content: "\f02d"; content: "\f02d" / ""; }
+.class-folder .attribute-long .clone-ico-rank::before { content: "\f201"; content: "\f201" / ""; }
+.class-folder .attribute-long .clone-ico-count::before { content: "\f1ec"; content: "\f1ec" / ""; }
+.class-folder .attribute-long .clone-ico-list::before { content: "\f0cb"; content: "\f0cb" / ""; }
+.class-folder .attribute-long .clone-ico-spy::before { content: "\f06e"; content: "\f06e" / ""; }
+.class-folder .attribute-long .clone-ico-server::before { content: "\f233"; content: "\f233" / ""; }
+.class-folder .attribute-long .clone-ico-shield::before { content: "\f3ed"; content: "\f3ed" / ""; }
+.class-folder .attribute-long .clone-ico-key::before { content: "\f084"; content: "\f084" / ""; }
+.class-folder .attribute-long .clone-ico-cube::before { content: "\f1b2"; content: "\f1b2" / ""; }
+.class-folder .attribute-long .clone-ico-database::before { content: "\f1c0"; content: "\f1c0" / ""; }
+.class-folder .attribute-long .clone-ico-link::before { content: "\f0c1"; content: "\f0c1" / ""; }
+.class-folder .attribute-long .clone-ico-bolt::before { content: "\f0e7"; content: "\f0e7" / ""; }
+.class-folder .attribute-long .clone-ico-heart::before { content: "\f004"; content: "\f004" / ""; }
