@@ -6,6 +6,10 @@
 {* Wave 3: the page is one cache-block per figures version and login state (the sections, their pages and the
    categories cost seven small list fetches and no query of their own for the categories); a jump list to the groups
    and a filter box (javascript/digg_category_cards.js, shown only with JavaScript) over every link of the page. *}
+{* Nodes the sitemap leaves out (owner approval 2026-12-11), as a section and as a page inside one: menu.ini
+   [SitemapSettings] HiddenNodeIDs[] of the siteaccess, e.g. a public test folder. Empty unless a site sets it; the
+   extension sets no value on purpose (its settings would override the siteaccess's). The page is one cache-block, so
+   a changed list shows after a template-block cache clear. *}
 {cache-block keys=array( 'digg-sitemap', fetch( 'diggstats', 'version' ), fetch( 'user', 'current_user' ).is_logged_in ) expiry=3600}
 {def $sm_limit=100
      $sm_sections=fetch( 'content', 'list', hash( 'parent_node_id', 710,
@@ -19,14 +23,22 @@
      $sm_pages=array()
      $sm_start=array()
      $sm_groups=array()
-     $sm_page_count=0}
+     $sm_page_count=0
+     $sm_hidden=cond( ezini_hasvariable( 'SitemapSettings', 'HiddenNodeIDs', 'menu.ini' ), ezini( 'SitemapSettings', 'HiddenNodeIDs', 'menu.ini' ), array() )
+     $sm_shown=0
+     $sm_kept=array()}
 {foreach $sm_sections as $sm_section}
+    {if $sm_hidden|contains( $sm_section.node_id|wash )}{continue}{/if}
+    {set $sm_shown=$sm_shown|inc}
     {set $sm_url=cond( $sm_section.class_identifier|eq( 'link' ), $sm_section.data_map.location.content, $sm_section.url_alias )}
     {if $sm_section.node_id|eq( 687 )}
         {set $sm_groups=$sm_groups|append( hash( 'node', $sm_section, 'url', $sm_url, 'categories', true(), 'pages', array() ) )
              $sm_page_count=$sm_page_count|sum( $sm_categories|count )}
     {else}
-        {set $sm_pages=fetch( 'content', 'list', hash( 'parent_node_id', $sm_section.node_id, 'limit', $sm_limit, 'sort_by', $sm_section.sort_array ) )}
+        {set $sm_pages=fetch( 'content', 'list', hash( 'parent_node_id', $sm_section.node_id, 'limit', $sm_limit, 'sort_by', $sm_section.sort_array ) )
+             $sm_kept=array()}
+        {foreach $sm_pages as $sm_page}{if $sm_hidden|contains( $sm_page.node_id|wash )|not}{set $sm_kept=$sm_kept|append( $sm_page )}{/if}{/foreach}
+        {set $sm_pages=$sm_kept}
         {if $sm_pages|count}
             {set $sm_groups=$sm_groups|append( hash( 'node', $sm_section, 'url', $sm_url, 'categories', false(), 'pages', $sm_pages ) )
                  $sm_page_count=$sm_page_count|sum( $sm_pages|count )}
@@ -43,7 +55,7 @@
     <header class="digg-widget digg-sitemap-head">
         <div class="digg-widget-header">
             <h1 class="digg-widget-title">{"Sitemap"|i18n("design/ezwebin/view/sitemap")}</h1>
-            <p class="digg-widget-meta">{$sm_sections|count} sections, {$sm_page_count} pages and categories.</p>
+            <p class="digg-widget-meta">{$sm_shown} sections, {$sm_page_count} pages and categories.</p>
         </div>
         <div class="digg-widget-body digg-sitemap-tools">
             <nav class="digg-sitemap-jump" aria-label="Jump to a section">
@@ -96,5 +108,5 @@
 </div></div></div>
 <div class="border-bl"><div class="border-br"><div class="border-bc"></div></div></div>
 </div>
-{undef $sm_limit $sm_sections $sm_categories $sm_url $sm_pages $sm_start $sm_groups $sm_page_count}
+{undef $sm_hidden $sm_shown $sm_kept $sm_limit $sm_sections $sm_categories $sm_url $sm_pages $sm_start $sm_groups $sm_page_count}
 {/cache-block}
