@@ -175,7 +175,8 @@ $children_count|attribute(show,1) *}
         {/if}
 
         {if $node.object.data_map.show_children.data_int}
-	<div class="content-view-children float-break">
+	{* a list ordered by diggs: javascript/digg_list_order.js puts it in the server's order after a vote *}
+	<div class="content-view-children float-break"{if $view_parameters.dir|ne( 1 )} data-digg-order="diggs" data-digg-order-region="list" data-digg-order-url={concat( 'layout/set/digg_order/', $node.url_alias, cond( $view_parameters.offset|int|gt( 0 ), concat( '/(offset)/', $view_parameters.offset|int ), '' ) )|ezurl}{/if}>
     	  {* <div class="direction-control">Direction: *}
 	  {*
 	     <a href={concat($node.url_alias,'/(dir)/1')|ezurl}>down</a> and <a href={concat($node.url_alias,'/(dir)/0')|ezurl}>up</a>
@@ -276,12 +277,14 @@ $children_count|attribute(show,1) *}
    {/foreach}
   </div>
 *}
+     <div class="digg-order-pager" data-digg-order-region="pager">
      {include name=navigator
               uri='design:navigator/google.tpl'
               page_uri=""
               item_count=$children_count|sum(-3)
               view_parameters=$view_parameters
               item_limit=$page_limit_navigator}
+     </div>
 
         {/if}
     </div>

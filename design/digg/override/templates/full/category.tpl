@@ -118,7 +118,7 @@
 {if $node.object.data_map.show_children.data_int}
 {* the list's own heading, for screen readers and the page outline (1.1.5): without it the OPML outline took the
    first story's title as the title of the whole list *}
-<section class="digg-widget digg-widget-stories" aria-labelledby="digg-stories-title">
+<section class="digg-widget digg-widget-stories" aria-labelledby="digg-stories-title"{if gt( $node.depth, '3' )} data-digg-order="diggs" data-digg-order-region="list" data-digg-order-url={concat( 'layout/set/digg_order/', $node.url_alias, cond( $view_parameters.offset|int|gt( 0 ), concat( '/(offset)/', $view_parameters.offset|int ), '' ) )|ezurl}{/if}>
     <h2 class="digg-widget-sr" id="digg-stories-title" data-anchor="off">Stories</h2>
     <div class="digg-widget-footer">
     {include name=navigator
