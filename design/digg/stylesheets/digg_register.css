@@ -276,9 +276,15 @@ html[data-digg-theme="dark"] .digg-register {
 }
 
 /* the kernel's optional kinds of e-mail under digg's own list, and the e-mail confirmation note */
-.digg-register-more { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var( --dw-line ); }
-.digg-register-more-title { margin: 0 0 0.25rem; color: var( --dw-head ); font-weight: bold; }
-.digg-register-more .digg-register-toggle:first-of-type { border-top: 0; }
+.digg-register-more {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( min( 100%, 19rem ), 1fr ) );
+    column-gap: 1.5rem;
+}
+.digg-register-more .digg-register-toggle { border-top: 1px solid var( --dw-line ); }
+@media ( min-width: 720px ) {
+    .digg-register-card--more { grid-column: 1 / -1; }
+}
 .digg-register-note {
     margin: 0.75rem 0 0;
     padding: 0.6rem 0.75rem;
@@ -328,10 +334,11 @@ html[data-digg-theme="dark"] .digg-register {
 .digg-register-result { margin: 0 0 1.25rem; font-size: 1.05rem; color: var( --dw-ink ); }
 .digg-register-result p { margin: 0 0 0.5rem; }
 .digg-register-result p:last-child { margin-bottom: 0; }
-.digg-register-next h2 { margin: 0 0 0.5rem; color: var( --dw-head ); font-size: 1.1rem; }
-.digg-register-next ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.digg-register-next li { margin: 0; padding: 0; background: none; }
-.digg-register-next li::before { content: none; }
+.digg-register .digg-register-next h2 { margin: 0 0 0.5rem; padding: 0; border: 0; color: var( --dw-head ); font-size: 1.1rem; }
+.digg-register .digg-register-next ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.digg-register .digg-register-next li { margin: 0; padding: 0; background: none; list-style: none; }
+.digg-register .digg-register-next li::before,
+.digg-register .digg-register-next li::marker { content: none; }
 .digg-register-next a { color: var( --dw-link ); }
 .digg-register .digg-register-next a.button {
     display: inline-flex;

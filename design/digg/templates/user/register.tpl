@@ -122,12 +122,16 @@
             {include uri='design:user/register_parts/toggle.tpl' attribute=$reg_attribute errors=$reg_errors}
             {/if}
         {/foreach}
-        {if and( is_set( $mail_categories ), $mail_categories|count )}
-            {include uri='design:user/register_parts/mail_categories.tpl' categories=$mail_categories}
-        {/if}
         {if ezini( 'UserSettings', 'VerifyUserType' )|eq( 'email' )}
         <p class="digg-register-note">{'After you sign up we send you a link to confirm your e-mail address; your account is ready once you open it.'|i18n( 'design/digg/user/register' )}</p>
         {/if}
+    </fieldset>
+    {/if}
+
+    {if and( is_set( $mail_categories ), $mail_categories|count )}
+    <fieldset class="digg-register-card digg-register-card--more">
+        <legend class="digg-register-card-title">{'More e-mail you can choose'|i18n( 'design/digg/user/register' )}</legend>
+        {include uri='design:user/register_parts/mail_categories.tpl' categories=$mail_categories}
     </fieldset>
     {/if}
 
