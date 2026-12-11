@@ -5,7 +5,10 @@
      $top_menu_items = fetch( 'content', 'list', hash('parent_node_id', $root_node.node_id,
                                                       'sort_by', $root_node.sort_array,
 						      'class_filter_type', 'include', 'class_filter_array', $top_menu_class_filter, 'ignore_visibility', false() ))
-     $top_menu_items_count = $top_menu_items|count()
+     $top_menu_hidden = cond( ezini_hasvariable( 'TopMenuSettings', 'HiddenNodeIDs', 'menu.ini' ), ezini( 'TopMenuSettings', 'HiddenNodeIDs', 'menu.ini' ), array() )
+     $top_menu_last_ids = cond( ezini_hasvariable( 'TopMenuSettings', 'LastNodeIDs', 'menu.ini' ), ezini( 'TopMenuSettings', 'LastNodeIDs', 'menu.ini' ), array() )
+     $top_menu_kept = array()
+     $top_menu_last = array()
      $item_class = array()
      $level_2_items = 0
      $top_level_exclude_items = array( )
@@ -17,6 +20,22 @@
      $cu_main_node_uri=$cu_main_node.url_alias
      $cu_diggs_uri=concat( $cu_main_node.url_alias, '/diggs')
      $cu_submitted_uri=concat( $cu_main_node.url_alias, '/submitted')}
+{* menu.ini [TopMenuSettings] (owner request 2026-12-10), set in the site's siteaccess settings (none: the menu as the
+   content orders it): HiddenNodeIDs[] are left out of the header menu (their pages still work), LastNodeIDs[] are moved
+   to its end in the order given; the content's own order is not changed. digg.one: settings/siteaccess/digg/menu.ini
+   HiddenNodeIDs[]=94 (contact), LastNodeIDs[]=71 (about). *}
+{foreach $top_menu_items as $top_menu_item}
+    {if $top_menu_hidden|contains( $top_menu_item.node_id )}{continue}{/if}
+    {if $top_menu_last_ids|contains( $top_menu_item.node_id )}{continue}{/if}
+    {set $top_menu_kept = $top_menu_kept|append( $top_menu_item )}
+{/foreach}
+{foreach $top_menu_last_ids as $top_menu_last_id}
+    {foreach $top_menu_items as $top_menu_item}
+        {if and( $top_menu_item.node_id|eq( $top_menu_last_id ), $top_menu_hidden|contains( $top_menu_item.node_id )|not )}{set $top_menu_kept = $top_menu_kept|append( $top_menu_item )}{/if}
+    {/foreach}
+{/foreach}
+{def $top_menu_items_count = $top_menu_kept|count()}
+{set $top_menu_items = $top_menu_kept}
 
 <h3 class="navbar-nav-title">Menu</h3>
 <ul class="navbar-nav">
