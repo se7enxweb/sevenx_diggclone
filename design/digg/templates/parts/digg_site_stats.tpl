@@ -2,7 +2,7 @@
    this week, diggs and comments today, the hottest category of the week (fetch( 'diggstats', 'site' )). *}
 {def $s=fetch( 'diggstats', 'site' )}
 <section class="dc-scope dc-site-stats" aria-labelledby="dc-site-stats-title">
-    <h2 class="dc-site-title" id="dc-site-stats-title">digg.one today</h2>
+    <h2 class="dc-site-title" id="dc-site-stats-title">{ezini( 'BrandSettings', 'Name', 'diggbrand.ini' )|wash} today</h2>
     <dl class="dc-stats">
         <div class="dc-stat"><dt>Stories today</dt><dd>{$s.stories_today} <span class="dc-stat-note">{$s.stories_week} this week</span></dd></div>
         <div class="dc-stat"><dt>Active members</dt><dd>{$s.active_members_week} <span class="dc-stat-note">this week</span></dd></div>

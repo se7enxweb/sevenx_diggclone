@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="diggClone">
+  <title>diggClone</title>
+  <!-- The neutral diggClone wordmark (sevenx_diggclone 1.1.15): the accent mark with the digg arrow and the name.
+       The page header draws the same mark inline (templates/parts/digg_wordmark.tpl) with the theme's colours. -->
+  <rect x="4" y="4" width="64" height="64" rx="15" fill="#0d48a6"/>
+  <path d="M36 16 55 39H44V56H28V39H17Z" fill="#ffffff"/>
+  <text x="80" y="52" fill="#0a3a62" font-family="Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">diggClone</text>
+</svg>

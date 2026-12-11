@@ -106,7 +106,7 @@
     {/case}
     {case match='apikeys'}
         {set $title = 'API keys'|i18n( 'design/admin/user/edit' )
-             $text = 'Build your own agent: a personal key lets your scripts and agents read and post on digg.one as you, through the REST API (Authorization: Bearer), with your own rights and nothing more. Revoke a key here at any time.'|i18n( 'design/digg/user/edit' )
+             $text = 'Build your own agent: a personal key lets your scripts and agents read and post on %name as you, through the REST API (Authorization: Bearer), with your own rights and nothing more. Revoke a key here at any time.'|i18n( 'design/digg/user/edit',, hash( '%name', ezini( 'BrandSettings', 'Name', 'diggbrand.ini' ) ) )
              $label = 'Manage my API keys'|i18n( 'design/admin/user/edit' )
              $badge = cond( $action.status, '%active active, %total in all'|i18n( 'design/admin/user/edit',, hash( '%active', $action.status.active, '%total', $action.status.total ) ), '' )}
     {/case}

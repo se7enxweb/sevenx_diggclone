@@ -9,7 +9,15 @@
                    readable on the dark header; digg.webp (white background) is kept for other uses. The file is
                    1508 x 622, sharp at 2x and 3x at every size the header draws it (stylesheets/digg_theme.css,
                    --digg-logo-w: "[Sigma]" reads at 12px and more); width and height keep its place before it loads. *}
-                <img class="digg-logo" src={'digg-transparent.webp'|ezimage()} srcset="{'digg-transparent.webp'|ezimage( 'no' )} 1508w" sizes="(min-width: 1024px) 17rem, 12.5rem" alt="digg [Sigma]" width="1508" height="622" decoding="async" fetchpriority="high" />
+                {* The logo comes from diggbrand.ini [BrandSettings] (1.1.15): LogoType=image draws LogoImage (default
+                   digg.one's logo), LogoType=wordmark draws the neutral diggClone wordmark (parts/digg_wordmark.tpl). *}
+                {if ezini( 'BrandSettings', 'LogoType', 'diggbrand.ini' )|eq( 'wordmark' )}
+                {include uri='design:parts/digg_wordmark.tpl'}
+                {else}
+                {def $dg_logo = ezini( 'BrandSettings', 'LogoImage', 'diggbrand.ini' )}
+                <img class="digg-logo" src={$dg_logo|ezimage()} srcset="{$dg_logo|ezimage( 'no' )} {ezini( 'BrandSettings', 'LogoImageWidth', 'diggbrand.ini' )}w" sizes="(min-width: 1024px) 17rem, 12.5rem" alt="{ezini( 'BrandSettings', 'LogoAlt', 'diggbrand.ini' )|wash}" width="{ezini( 'BrandSettings', 'LogoImageWidth', 'diggbrand.ini' )}" height="{ezini( 'BrandSettings', 'LogoImageHeight', 'diggbrand.ini' )}" decoding="async" fetchpriority="high" />
+                {undef $dg_logo}
+                {/if}
                 {*
                 {if $pagedesign.data_map.image.content.is_valid|not()}
                     {ezini('SiteSettings','SiteName')}

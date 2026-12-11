@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{$site.http_equiv.Content-language|wash}">
+<html lang="{$site.http_equiv.Content-language|wash}" data-digg-accent="{ezini( 'BrandSettings', 'Accent', 'diggbrand.ini' )|wash}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

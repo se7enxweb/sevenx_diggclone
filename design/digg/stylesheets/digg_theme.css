@@ -1038,3 +1038,117 @@ html.digg-intro-open .digg-intro-less { display: inline; }
 html.digg-js:not(.digg-whats-open) #whats-digg-sidebar .note-temp-copy { display: none; }
 html.digg-js:not(.digg-whats-open) .digg-whats-icon { transform: rotate( -45deg ); }
 html[data-digg-theme="dark"] #whats-digg-sidebar .note-temp-toggle.digg-whats-toggle { background: transparent; color: var( --dg-ink ); }
+
+
+/* The wordmark (parts/digg_wordmark.tpl, diggbrand.ini [BrandSettings] LogoType=wordmark; 1.1.15): as high as the logo
+   image it replaces, the mark in the accent colour, the name in the heading colour, light and dark. */
+.navbar-brand > .digg-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: calc( var( --digg-logo-h ) * 0.62 );
+    color: var( --dg-ink );
+    font-size: calc( var( --digg-logo-h ) * 0.4 );
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.digg-wordmark-mark { flex: 0 0 auto; width: auto; height: 100%; }
+.digg-wordmark-mark rect { fill: var( --dg-link ); }
+.digg-wordmark-mark path { fill: var( --dg-page ); }
+
+/* Accent palettes (diggbrand.ini [BrandSettings] Accent; 1.1.15). pagelayout.tpl writes the setting into
+   html[data-digg-accent]; "default" matches nothing here and keeps digg.one's blues. Each palette sets the link,
+   focus, button and heading colours of the page (--dg-*, --7x-* of the main stylesheet) and of the widget and card
+   scopes (--dw-*, --dc-*), once for light and once for dark mode. */
+html[data-digg-accent="green"] {
+    --dg-link: #15803d; --dg-focus: #15803d; --dg-ink: #14532d;
+    --7x-link-color: 21 128 61; --7x-very-dark-blue: 20 83 45;
+}
+html[data-digg-accent="green"] .digg-widgets,
+html[data-digg-accent="green"] .dc-scope {
+    --dw-head: #14532d; --dw-accent: #16a34a; --dw-accent-hover: #15803d; --dw-link: #15803d;
+    --dc-link: #15803d; --dc-head: #14532d; --dc-button: #16a34a; --dc-button-hover: #15803d; --dc-focus: #15803d;
+}
+html[data-digg-theme="dark"][data-digg-accent="green"] {
+    --dg-link: #86efac; --dg-focus: #86efac; --dg-ink: #e6e9ee;
+    --7x-link-color: 134 239 172; --7x-very-dark-blue: 230 233 238;
+}
+html[data-digg-theme="dark"][data-digg-accent="green"] .digg-widgets,
+html[data-digg-theme="dark"][data-digg-accent="green"] .dc-scope {
+    --dw-head: #dcfce7; --dw-accent: #15803d; --dw-accent-hover: #16a34a; --dw-link: #86efac;
+    --dc-link: #86efac; --dc-head: #dcfce7; --dc-button: #15803d; --dc-button-hover: #16a34a; --dc-focus: #86efac;
+}
+html[data-digg-accent="teal"] {
+    --dg-link: #0f766e; --dg-focus: #0f766e; --dg-ink: #134e4a;
+    --7x-link-color: 15 118 110; --7x-very-dark-blue: 19 78 74;
+}
+html[data-digg-accent="teal"] .digg-widgets,
+html[data-digg-accent="teal"] .dc-scope {
+    --dw-head: #134e4a; --dw-accent: #0d9488; --dw-accent-hover: #0f766e; --dw-link: #0f766e;
+    --dc-link: #0f766e; --dc-head: #134e4a; --dc-button: #0d9488; --dc-button-hover: #0f766e; --dc-focus: #0f766e;
+}
+html[data-digg-theme="dark"][data-digg-accent="teal"] {
+    --dg-link: #5eead4; --dg-focus: #5eead4; --dg-ink: #e6e9ee;
+    --7x-link-color: 94 234 212; --7x-very-dark-blue: 230 233 238;
+}
+html[data-digg-theme="dark"][data-digg-accent="teal"] .digg-widgets,
+html[data-digg-theme="dark"][data-digg-accent="teal"] .dc-scope {
+    --dw-head: #ccfbf1; --dw-accent: #0f766e; --dw-accent-hover: #0d9488; --dw-link: #5eead4;
+    --dc-link: #5eead4; --dc-head: #ccfbf1; --dc-button: #0f766e; --dc-button-hover: #0d9488; --dc-focus: #5eead4;
+}
+html[data-digg-accent="orange"] {
+    --dg-link: #c2410c; --dg-focus: #c2410c; --dg-ink: #7c2d12;
+    --7x-link-color: 194 65 12; --7x-very-dark-blue: 124 45 18;
+}
+html[data-digg-accent="orange"] .digg-widgets,
+html[data-digg-accent="orange"] .dc-scope {
+    --dw-head: #7c2d12; --dw-accent: #ea580c; --dw-accent-hover: #c2410c; --dw-link: #c2410c;
+    --dc-link: #c2410c; --dc-head: #7c2d12; --dc-button: #ea580c; --dc-button-hover: #c2410c; --dc-focus: #c2410c;
+}
+html[data-digg-theme="dark"][data-digg-accent="orange"] {
+    --dg-link: #fdba74; --dg-focus: #fdba74; --dg-ink: #e6e9ee;
+    --7x-link-color: 253 186 116; --7x-very-dark-blue: 230 233 238;
+}
+html[data-digg-theme="dark"][data-digg-accent="orange"] .digg-widgets,
+html[data-digg-theme="dark"][data-digg-accent="orange"] .dc-scope {
+    --dw-head: #ffedd5; --dw-accent: #c2410c; --dw-accent-hover: #ea580c; --dw-link: #fdba74;
+    --dc-link: #fdba74; --dc-head: #ffedd5; --dc-button: #c2410c; --dc-button-hover: #ea580c; --dc-focus: #fdba74;
+}
+html[data-digg-accent="purple"] {
+    --dg-link: #6d28d9; --dg-focus: #6d28d9; --dg-ink: #4c1d95;
+    --7x-link-color: 109 40 217; --7x-very-dark-blue: 76 29 149;
+}
+html[data-digg-accent="purple"] .digg-widgets,
+html[data-digg-accent="purple"] .dc-scope {
+    --dw-head: #4c1d95; --dw-accent: #7c3aed; --dw-accent-hover: #6d28d9; --dw-link: #6d28d9;
+    --dc-link: #6d28d9; --dc-head: #4c1d95; --dc-button: #7c3aed; --dc-button-hover: #6d28d9; --dc-focus: #6d28d9;
+}
+html[data-digg-theme="dark"][data-digg-accent="purple"] {
+    --dg-link: #c4b5fd; --dg-focus: #c4b5fd; --dg-ink: #e6e9ee;
+    --7x-link-color: 196 181 253; --7x-very-dark-blue: 230 233 238;
+}
+html[data-digg-theme="dark"][data-digg-accent="purple"] .digg-widgets,
+html[data-digg-theme="dark"][data-digg-accent="purple"] .dc-scope {
+    --dw-head: #ede9fe; --dw-accent: #6d28d9; --dw-accent-hover: #7c3aed; --dw-link: #c4b5fd;
+    --dc-link: #c4b5fd; --dc-head: #ede9fe; --dc-button: #6d28d9; --dc-button-hover: #7c3aed; --dc-focus: #c4b5fd;
+}
+html[data-digg-accent="red"] {
+    --dg-link: #b91c1c; --dg-focus: #b91c1c; --dg-ink: #7f1d1d;
+    --7x-link-color: 185 28 28; --7x-very-dark-blue: 127 29 29;
+}
+html[data-digg-accent="red"] .digg-widgets,
+html[data-digg-accent="red"] .dc-scope {
+    --dw-head: #7f1d1d; --dw-accent: #dc2626; --dw-accent-hover: #b91c1c; --dw-link: #b91c1c;
+    --dc-link: #b91c1c; --dc-head: #7f1d1d; --dc-button: #dc2626; --dc-button-hover: #b91c1c; --dc-focus: #b91c1c;
+}
+html[data-digg-theme="dark"][data-digg-accent="red"] {
+    --dg-link: #fca5a5; --dg-focus: #fca5a5; --dg-ink: #e6e9ee;
+    --7x-link-color: 252 165 165; --7x-very-dark-blue: 230 233 238;
+}
+html[data-digg-theme="dark"][data-digg-accent="red"] .digg-widgets,
+html[data-digg-theme="dark"][data-digg-accent="red"] .dc-scope {
+    --dw-head: #fee2e2; --dw-accent: #b91c1c; --dw-accent-hover: #dc2626; --dw-link: #fca5a5;
+    --dc-link: #fca5a5; --dc-head: #fee2e2; --dc-button: #b91c1c; --dc-button-hover: #dc2626; --dc-focus: #fca5a5;
+}

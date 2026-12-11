@@ -127,6 +127,48 @@ The solution is configured to work virtually by default once properly installed.
 Note: Once installed. Clear caches and configure the site user and admin siteaccesses to more closely meet your own unique needs and desires for custom features.
 
 
+Brand settings
+==============
+
+Since 1.1.15 the brand of the digg design comes from `settings/diggbrand.ini`, `[BrandSettings]`. The defaults are
+digg.one's own output, so digg.one looks the same after an upgrade; a site of its own overrides them in
+`settings/override/diggbrand.ini.append.php` (or in its siteaccess):
+
+    <?php /* #?ini charset="utf-8"?
+    [BrandSettings]
+    Name=diggClone
+    ShortName=diggClone
+    WhatsTitle=What's diggClone?
+    FooterTagline=diggClone
+    LogoType=wordmark
+    WordmarkText=diggClone
+    Accent=teal
+    */ ?>
+
+* `Name`: the site's name in running text (footer copyright, search page, the introduction box, "<Name> today",
+  the sign-up page's mailing list, the API keys box). Default `digg.one`.
+* `ShortName`: "about <ShortName>", "New Stories on <ShortName>", "E-mail from <ShortName>". Default `digg`.
+* `WhatsTitle`: the heading of the introduction box. Default `What's Digg?`.
+* `FooterTagline`: the words before "Powered by diggClone and Exponential". Default `Digg [Sigma]`.
+* `LogoType`: `image` (default) draws `LogoImage` from the design's images with `LogoImageWidth`,
+  `LogoImageHeight` and `LogoAlt` (defaults: digg.one's logo, `digg-transparent.webp`, 1508 x 622,
+  `digg [Sigma]`); `wordmark` draws the neutral diggClone wordmark (`templates/parts/digg_wordmark.tpl`, a mark in
+  the accent colour and `WordmarkText`, default `diggClone`). The same wordmark as a file:
+  `design/digg/images/diggclone-wordmark.svg`.
+* `Accent`: `default` (digg.one's blues), `green`, `teal`, `orange`, `purple` or `red`. The page layout writes it
+  into `html[data-digg-accent]`; `stylesheets/digg_theme.css` holds each palette for light and dark mode (links,
+  focus, buttons, headings).
+
+`ezini()` values are compiled into the templates: after a change clear the INI, template and template-block caches:
+
+    php bin/php/ezcache.php --clear-tag=ini
+    php bin/php/ezcache.php --clear-tag=template
+    php bin/php/ezcache.php --clear-id=template-block
+
+The links of the shared templates (header menu, categories sidebar, footer, introduction box) are site-relative
+since 1.1.15, so a copy of the design on another host links to its own pages.
+
+
 Troubleshooting
 ===============
 

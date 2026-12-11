@@ -39,13 +39,13 @@
             <section class="digg-widget digg-widget-search" aria-labelledby="digg-search-title">
                 <header class="digg-widget-header">
                     <h1 class="digg-widget-title" id="digg-search-title">{"Search"|i18n("design/ezwebin/content/search")}</h1>
-                    <p class="digg-widget-meta">{"Find stories, videos, comments and members on digg.one."|i18n("design/digg/content/search")}</p>
+                    <p class="digg-widget-meta">{"Find stories, videos, comments and members on %name."|i18n("design/digg/content/search",, hash( '%name', ezini( 'BrandSettings', 'Name', 'diggbrand.ini' ) ))|wash}</p>
                 </header>
                 <div class="digg-widget-body">
                     <form class="digg-search-form" action={"/content/search/"|ezurl} method="get" role="search">
                         <label class="digg-widget-sr" for="Search">{"Search"|i18n("design/ezwebin/content/search")}</label>
                         <div class="digg-search-form-row">
-                            <input class="digg-search-input" type="search" size="20" name="SearchText" id="Search" value="{$search_text|wash}" placeholder="{'Search digg.one'|i18n('design/digg/content/search')}" />
+                            <input class="digg-search-input" type="search" size="20" name="SearchText" id="Search" value="{$search_text|wash}" placeholder="{'Search %name'|i18n('design/digg/content/search',, hash( '%name', ezini( 'BrandSettings', 'Name', 'diggbrand.ini' ) ))|wash}" />
                             <input class="digg-search-submit" name="SearchButton" type="submit" value="{'Search'|i18n('design/ezwebin/content/search')}" />
                         </div>
                     </form>

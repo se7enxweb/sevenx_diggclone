@@ -111,12 +111,12 @@
 
     {if or( $reg_groups.mail|count, and( is_set( $mail_categories ), $mail_categories|count ) )}
     <fieldset class="digg-register-card digg-register-card--mail">
-        <legend class="digg-register-card-title">{'E-mail from digg'|i18n( 'design/digg/user/register' )}</legend>
+        <legend class="digg-register-card-title">{'E-mail from %name'|i18n( 'design/digg/user/register',, hash( '%name', ezini( 'BrandSettings', 'ShortName', 'diggbrand.ini' ) ) )|wash}</legend>
         {foreach $reg_groups.mail as $reg_attribute}
             {if $reg_attribute.contentclass_attribute_identifier|eq( 'subscribe' )}
             {include uri='design:user/register_parts/toggle.tpl' attribute=$reg_attribute errors=$reg_errors
-                     title='The digg.one mailing list'|i18n( 'design/digg/user/register' )
-                     description='News from digg.one and the best stories of the week by e-mail. Every mail has an unsubscribe link.'|i18n( 'design/digg/user/register' )}
+                     title='The %name mailing list'|i18n( 'design/digg/user/register',, hash( '%name', ezini( 'BrandSettings', 'Name', 'diggbrand.ini' ) ) )
+                     description='News from %name and the best stories of the week by e-mail. Every mail has an unsubscribe link.'|i18n( 'design/digg/user/register',, hash( '%name', ezini( 'BrandSettings', 'Name', 'diggbrand.ini' ) ) )}
             <p class="digg-register-hint">{'No account needed for the list alone:'|i18n( 'design/digg/user/register' )} <a href={'/contact/newsletter'|ezurl}>{'subscribe on the newsletter page'|i18n( 'design/digg/user/register' )}</a>.</p>
             {else}
             {include uri='design:user/register_parts/toggle.tpl' attribute=$reg_attribute errors=$reg_errors}

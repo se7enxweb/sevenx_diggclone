@@ -8,11 +8,11 @@
    nothing. Styles: stylesheets/digg_theme.css (.digg-whats). *}
           <div id="whats-digg-sidebar"><div class="note-temp digg-whats" data-digg-whats>
             <div class="note-temp-header">
-            <button type="button" class="note-temp-toggle digg-whats-toggle" aria-expanded="true" aria-controls="digg-whats-copy" data-digg-whats-toggle><span class="digg-whats-title">What's Digg?</span><span class="digg-whats-icon" aria-hidden="true"></span></button>
+            <button type="button" class="note-temp-toggle digg-whats-toggle" aria-expanded="true" aria-controls="digg-whats-copy" data-digg-whats-toggle><span class="digg-whats-title">{ezini( 'BrandSettings', 'WhatsTitle', 'diggbrand.ini' )|wash}</span><span class="digg-whats-icon" aria-hidden="true"></span></button>
             </div>
 
             <p class="note-temp-copy" id="digg-whats-copy">
-            digg.one is a community news site. Members submit stories and digg the ones they like, so the community, not an editor, decides what rises to the top. <a href="https://digg.one/about">Learn more</a>.</p>
+            {ezini( 'BrandSettings', 'Name', 'diggbrand.ini' )|wash} is a community news site. Members submit stories and digg the ones they like, so the community, not an editor, decides what rises to the top. <a href={'/about'|ezurl}>Learn more</a>.</p>
             </div>
-            <ul class="main-menu dull"><li id="main-digg"><a href="https://digg.one/all/upcoming">Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
+            <ul class="main-menu dull"><li id="main-digg"><a href={'/all/upcoming'|ezurl}>Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
             </ul></div>
