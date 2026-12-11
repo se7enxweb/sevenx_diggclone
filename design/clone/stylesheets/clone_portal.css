@@ -56,9 +56,12 @@
     font-size: 1.125rem;
     color: var( --dg-muted );
 }
-.clone-nav {
-    float: none;
-    width: auto;
+.clone-nav-box {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    background: var( --dg-surface );
+    border: 1px solid var( --dg-line );
+    border-radius: 0.5rem;
 }
 .clone-nav .clone-nav-title {
     display: block;
