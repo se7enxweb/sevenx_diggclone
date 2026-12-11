@@ -42,3 +42,48 @@
 .clone-footer .poweredby-text {
     margin-top: 0.5rem;
 }
+/* the page and its side navigation (override/templates/full/folder.tpl, templates/parts/clone_nav.tpl) */
+.clone-layout {
+    display: grid;
+    grid-template-columns: minmax( 0, 1fr ) 18rem;
+    gap: 2rem;
+    align-items: start;
+}
+.clone-main {
+    min-width: 0;
+}
+.clone-summary {
+    font-size: 1.125rem;
+    color: var( --dg-muted );
+}
+.clone-nav {
+    float: none;
+    width: auto;
+}
+.clone-nav .clone-nav-title {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var( --dg-ink );
+}
+.clone-nav .clone-nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.clone-nav .clone-nav-list li {
+    padding: 0.25rem 0;
+}
+.clone-nav .clone-nav-list .current a {
+    font-weight: bold;
+    color: var( --dg-ink );
+}
+.class-folder .attribute-long img {
+    max-width: 100%;
+    height: auto;
+}
+@media ( max-width: 60rem ) {
+    .clone-layout {
+        grid-template-columns: minmax( 0, 1fr );
+    }
+}
