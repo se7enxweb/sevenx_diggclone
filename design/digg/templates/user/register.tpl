@@ -19,7 +19,25 @@
 <link rel="stylesheet" type="text/css" href={'stylesheets/digg_register.css'|ezdesign} />
 <div class="digg-widgets digg-register">
 
-<form class="digg-register-form" enctype="multipart/form-data" action={'/user/register/'|ezurl} method="post" name="Signup" novalidate="novalidate">
+<form class="digg-register-form" enctype="multipart/form-data" action={'/user/register/'|ezurl} method="post" name="Signup" novalidate="novalidate"
+      data-text-required-named="{'Please fill in %name.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-this-field="{'this field'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-required="{'Please switch this on to go on.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-email="{'Enter an e-mail address like name@example.com.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-short="{'Use at least %count characters.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-password-match="{'The passwords do not match.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-email-match="{'The e-mail addresses do not match.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-show="{'Show'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-hide="{'Hide'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-show-password="{'Show password'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-strength="{'Password strength: %level'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-strength-1="{'weak'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-strength-2="{'fair'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-strength-3="{'good'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-strength-4="{'strong'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-image-type="{'Choose a JPEG, PNG, WebP or GIF picture.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-image-size="{'This picture is too large; choose one of at most %size MB.'|i18n( 'design/digg/user/register' )|wash}"
+      data-text-preview-alt="{'Preview of the picture you chose'|i18n( 'design/digg/user/register' )|wash}">
 
 <header class="digg-register-head">
     <h1>{'Join digg'|i18n( 'design/digg/user/register' )}</h1>

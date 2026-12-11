@@ -125,6 +125,38 @@ html[data-digg-theme="dark"] .digg-register {
 }
 .digg-register-error::before { content: "\26A0\FE0E\00A0"; }
 
+/* password: the show/hide button inside the field's row, and the strength meter (javascript/digg_register.js) */
+.digg-register-password { position: relative; }
+.digg-register .digg-register-password .digg-register-input { padding-right: 4.75rem; }
+.digg-register-reveal {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    transform: translateY( -50% );
+    min-width: 2.75rem;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: var( --dw-radius-small );
+    background: transparent;
+    color: var( --dw-link );
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.digg-register-reveal:hover { background: var( --dw-soft ); }
+.digg-register-reveal:focus-visible { outline: 3px solid var( --dg-focus ); outline-offset: 0; }
+.digg-register-meter { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0; min-height: 1.2rem; }
+.digg-register-meter-bar { display: grid; grid-template-columns: repeat( 4, 1fr ); gap: 0.25rem; flex: 0 0 8rem; }
+.digg-register-meter-bar span { height: 0.35rem; border-radius: 0.2rem; background: var( --dgr-meter-0 ); }
+.digg-register-meter[data-level="1"] .digg-register-meter-bar span:nth-child( -n+1 ) { background: var( --dgr-error ); }
+.digg-register-meter[data-level="2"] .digg-register-meter-bar span:nth-child( -n+2 ) { background: var( --dgr-warn ); }
+.digg-register-meter[data-level="3"] .digg-register-meter-bar span:nth-child( -n+3 ) { background: var( --dgr-ok ); }
+.digg-register-meter[data-level="4"] .digg-register-meter-bar span { background: var( --dgr-ok ); }
+.digg-register-meter-text { color: var( --dw-muted ); font-size: 0.9rem; }
+.digg-register-live[hidden] { display: none; }
+
 /* the error summary and other alerts */
 .digg-register-alert {
     margin: 0 0 1rem;
