@@ -6,8 +6,10 @@
         <div class="container">
             <a href={"/"|ezurl} title="{ezini('SiteSettings','SiteName')}" class="navbar-brand">
                 {* digg-transparent.webp: the logo with a transparent background (2026-12-10), the same on white and
-                   readable on the dark header; digg.webp (white background) is kept for other uses *}
-                <img src={'digg-transparent.webp'|ezimage()} alt="{$pagedesign.data_map.image.content[logo].text}" width="{$pagedesign.data_map.image.content[original].width}" height="{$pagedesign.data_map.image.content[original].height}" />
+                   readable on the dark header; digg.webp (white background) is kept for other uses. The file is
+                   1508 x 622, sharp at 2x and 3x at every size the header draws it (stylesheets/digg_theme.css,
+                   --digg-logo-w: "[Sigma]" reads at 12px and more); width and height keep its place before it loads. *}
+                <img class="digg-logo" src={'digg-transparent.webp'|ezimage()} srcset="{'digg-transparent.webp'|ezimage( 'no' )} 1508w" sizes="(min-width: 1024px) 17rem, 12.5rem" alt="digg [Sigma]" width="1508" height="622" decoding="async" fetchpriority="high" />
                 {*
                 {if $pagedesign.data_map.image.content.is_valid|not()}
                     {ezini('SiteSettings','SiteName')}

@@ -904,3 +904,30 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
     .digg-mega-list { columns: 10rem auto; column-gap: 1.5rem; }
     .digg-mega-list a { min-height: 2rem; font-size: 0.95rem; }
 }
+
+/* the header logo (page_header.tpl .digg-logo; owner request 2026-12-10, wave 1: size and readability). The source,
+   images/digg-transparent.webp, is 1508 x 622 with "[Sigma]" about 6% of its width high: from 200px wide the word
+   reads at 12px and more (390, 768), up to 272px from 1024 (about 16px). The header is as high as the logo plus its
+   padding, and the page starts below it (the main stylesheet's 3.3rem was shorter than the old header already). */
+:root {
+    --digg-logo-w: clamp( 12.5rem, 16vw + 4rem, 17rem );
+    --digg-logo-h: calc( var( --digg-logo-w ) * 622 / 1508 );
+    --digg-header-pad: 0.5rem;
+    --digg-header-h: calc( var( --digg-logo-h ) + 2 * var( --digg-header-pad ) );
+}
+.navbar-main .container {
+    box-sizing: border-box;
+    min-height: var( --digg-header-h );
+    padding-block: var( --digg-header-pad );
+}
+.navbar-brand { left: 0; padding-block: 0; }
+.navbar-brand > img.digg-logo {
+    display: block;
+    width: var( --digg-logo-w );
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1508 / 622;
+    object-fit: contain;
+}
+/* the main stylesheet pins 4.2rem with !important from 640px: only !important takes the page below the taller header */
+.main-sections { padding-top: calc( var( --digg-header-h ) + 1px ) !important; }
