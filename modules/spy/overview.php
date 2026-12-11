@@ -73,11 +73,12 @@ else
 
 // digg spy (owner request 2026-12-09): siteaccess digg shows one list of votes, the most recently cast first, each
 // card with its voter and its story (sevenxDiggCloneSpyFeed, modules/spy/spyfeed.php, shared with spy/feed for the
-// live updates). Other siteaccesses (clone.digg.one, kept on the old tree and its own templates) keep the list of
-// dugg objects below unchanged.
+// live updates). Siteaccesses on another design keep the list of dugg objects below unchanged.
 require_once __DIR__ . '/spyfeed.php';
 $spyAccess = eZSiteAccess::current();
-$spyActivityList = is_array( $spyAccess ) && isset( $spyAccess['name'] ) && $spyAccess['name'] === 'digg';
+// the new layout follows the design "digg" (1.1.18): the siteaccess named digg, or any whose SiteDesign is digg
+$spyActivityList = ( is_array( $spyAccess ) && isset( $spyAccess['name'] ) && $spyAccess['name'] === 'digg' )
+    || eZINI::instance()->variable( 'DesignSettings', 'SiteDesign' ) === 'digg';
 $objects = array();
 $numberOfInfoCollectorObjects = 0;
 $voteVersion = '';

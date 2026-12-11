@@ -94,9 +94,10 @@ $objectName = $object->attribute( 'name' );
 
 // siteaccess digg (owner request 2026-12-09): who dugg one story, in the layout of /tools/top-stories like digg spy:
 // a story header widget with links back to the story, then the voter cards (parts/digg_spy_card.tpl without the
-// story part), paged by the (offset) view parameter. Other siteaccesses (clone.digg.one) keep the table below.
+// story part), paged by the (offset) view parameter. Siteaccesses on another design keep the table below.
 $spyAccess = eZSiteAccess::current();
-if ( is_array( $spyAccess ) && isset( $spyAccess['name'] ) && $spyAccess['name'] === 'digg' )
+if ( ( is_array( $spyAccess ) && isset( $spyAccess['name'] ) && $spyAccess['name'] === 'digg' )
+    || eZINI::instance()->variable( 'DesignSettings', 'SiteDesign' ) === 'digg' )
 {
     require_once __DIR__ . '/spyfeed.php';
     $storyNode = $object->attribute( 'main_node' );
