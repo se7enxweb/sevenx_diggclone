@@ -39,7 +39,7 @@ google_color_text = "666666";
 	 <p><strong>What's Digg?</strong>
 	 Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href="https://digg.one/about">Learn more</a>.</p>
 	 </div>
-	 <ul class="main-menu"><li id="main-digg"><a href="https://digg.one/all/upcoming">digg for stories <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
+	 <ul class="main-menu"><li id="main-digg"><a href="https://digg.one/all/upcoming">Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
 
 	 <li id="main-submit"><a onclick="document.getElementById('btn-submit').click(); return false;" href="https://digg.one/submit">navigate to a category and submit a new story</a></li>
 	 <li class="side-boxed"><div class="boxed">

@@ -1,5 +1,5 @@
 {* What's Digg box above the page content: the short introduction with its minimize toggle (remembered in localStorage)
-   and the "digg for stories" link. Shared by pagelayout.tpl (category pages such as /tools/top-stories),
+   and the green link to the upcoming stories (Click "digg it" on stories to upvote!; 2026-12-10). Shared by pagelayout.tpl (category pages such as /tools/top-stories),
    content/search.tpl and digg/overview.tpl (/spy/overview), so those pages carry the same layout. *}
           <div id="whats-digg-sidebar"><div class="note-temp">
             <div class="note-temp-header">
@@ -10,7 +10,7 @@
             <p class="note-temp-copy">
             digg.one is a community news site. Members submit stories and digg the ones they like, so the community, not an editor, decides what rises to the top. <a href="https://digg.one/about">Learn more</a>.</p>
             </div>
-            <ul class="main-menu dull"><li id="main-digg"><a href="https://digg.one/all/upcoming">digg for stories <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
+            <ul class="main-menu dull"><li id="main-digg"><a href="https://digg.one/all/upcoming">Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
             </ul></div>
 
 <script>
