@@ -8,7 +8,7 @@
         <ul>
         <li><a href="/">home</a></li>
         <li><a href="/about">about digg</a></li>
-        <li><a href="/all/upcoming">digg for stories</a></li>
+        <li><a href="/all/upcoming">New Stories on Digg</a></li>
         {def $sx_can_submit = and( is_set( $current_node ), $current_node.node_id|ne( 687 ), $current_node.node_id|ne( 707 ), $current_node.class_identifier|eq( 'category' ), $current_node.depth|gt( 2 ) )}<li><a{if $sx_can_submit} onclick="var b=document.getElementById('btn-submit'); if (b) {ldelim} b.click(); return false; {rdelim}"{/if} href="https://digg.one/c#select-a-category-first">submit a link</a>{undef $sx_can_submit}
         </li>
         <li><a href="/contact">contact us</a></li>
