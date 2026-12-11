@@ -17,7 +17,7 @@
         </ul>
       </div>
       <div class="poweredby-text">
-        diggClone, the engine behind digg.one. Powered by <a href="https://exponential.earth" title="Exponential CMS Open Source Web Content Management">Exponential</a>
+        diggClone, the engine behind <a href="https://digg.one/">digg.one</a>. Powered by <a href="https://exponential.earth" title="Exponential CMS Open Source Web Content Management">Exponential</a>
       </div>
     </div>
 </footer>
