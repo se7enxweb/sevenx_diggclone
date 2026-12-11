@@ -124,6 +124,9 @@
 }
 .dc-none { margin: 1rem 0; color: var( --dc-muted ); }
 .dc-none[hidden], .dc-card[hidden] { display: none; }
+/* a card the filter box hides (hidden): the grid's display: flex for its cards below must not show it again
+   (same specificity, later in this file, so the filter count said "2 of 102" while every card stayed; 1.1.6) */
+.dc-grid > .dc-card[hidden] { display: none; }
 
 /* a card */
 .dc-grid > .dc-card {
