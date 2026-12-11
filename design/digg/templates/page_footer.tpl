@@ -18,7 +18,7 @@
       {include uri='design:parts/page_formats.tpl'}
     
       <div class="poweredby-text">
-        Digg [Sigma] Powered by <a href="https://exponential.earth" title="Exponential CMS Open Source Web Content Management">Exponential</a>
+        Digg [Sigma] Powered by <a href="https://clone.digg.one" title="diggClone, the free and open source software behind digg.one">diggClone</a> and <a href="https://exponential.earth" title="Exponential CMS Open Source Web Content Management">Exponential</a>
       </div>
     </div>
 </footer>
