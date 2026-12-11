@@ -1,5 +1,5 @@
 {* Design clone (sevenx_diggclone 1.1.12): the side navigation of the diggClone project portal: its pages (the folders
-   below the portal's home, in the content's order) and the project's links, as two boxes coloured by the design
+   below the portal's home, in the content's order) and the project's links and the social networks that run diggClone, as three boxes coloured by the design
    digg's tokens (stylesheets/clone_portal.css). Parameters: clone_root_id (node id of the portal's home), current_id. *}
 {def $clone_pages = fetch( 'content', 'list', hash( 'parent_node_id', $clone_root_id,
                                                    'class_filter_type', 'include', 'class_filter_array', array( 'folder' ),
@@ -23,6 +23,14 @@
         <li><a href="https://github.com/se7enxweb/sevenx_digg">GitHub: sevenx_digg</a></li>
         <li><a href="https://packagist.org/packages/se7enxweb/clone.digg.one">Packagist</a></li>
         <li><a href="https://digg.one">digg.one</a></li>
+    </ul>
+</div>
+<div class="clone-nav-box">
+    <span class="clone-nav-title">diggClone Social Networks</span>
+    <ul class="clone-nav-list">
+        <li><a href="https://slashnews.earth/">slashnews.earth</a></li>
+        <li><a href="https://hackernewsdelta.com/">hackernewsdelta.com</a></li>
+        <li><a href="https://digg.one/">digg.one</a></li>
     </ul>
 </div>
 </nav>
