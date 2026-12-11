@@ -2,7 +2,7 @@
  * digg.one category cards (owner request 2026-12-09), design digg: progressive enhancement of /c
  * (full/category_index.tpl) and of the figures elsewhere.
  *
- * - The filter box: shown only with JavaScript; typing hides the cards whose name, address or description do not
+ * - The filter box: shown only with JavaScript; typing hides the cards whose name, address, description or items do not
  *   contain every word typed; a status line says how many match. Without JavaScript the page is the plain list.
  * - "5 minutes ago": every <time data-dc-ago="<unix time>"> is kept current (the cards come from a shared cache).
  * - Member Follow buttons (form[data-dm-follow], cards and profiles): their state is asked once per page
@@ -38,28 +38,59 @@
         var status = form.querySelector('.dc-filter-status');
         var none = document.querySelector('[data-dc-none]');
         var cards = grid.querySelectorAll('.dc-card');
+        var matches = function (text, words) {
+            for (var j = 0; j < words.length; j++) {
+                if (text.indexOf(words[j]) === -1) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        // a card shows when its name, address or description matches, or one of its items (all of the card's items
+        // stay listed when the card itself matches; only the matching ones, with the list opened, when it matches
+        // through its items); clearing the box puts every card and item back and closes the lists it opened
         var apply = function () {
             var words = input.value.toLowerCase().split(/\s+/).filter(function (w) { return w !== ''; });
             var shown = 0;
+            var items = 0;
             for (var i = 0; i < cards.length; i++) {
-                var text = cards[i].getAttribute('data-dc-filter') || '';
-                var match = true;
-                for (var j = 0; j < words.length; j++) {
-                    if (text.indexOf(words[j]) === -1) {
-                        match = false;
-                        break;
+                var card = cards[i];
+                var own = matches(card.getAttribute('data-dc-filter') || '', words);
+                var list = card.querySelector('[data-dc-items]');
+                var rows = list ? list.querySelectorAll('[data-dc-item]') : [];
+                var hits = 0;
+                for (var k = 0; k < rows.length; k++) {
+                    var hit = words.length > 0 && matches(rows[k].getAttribute('data-dc-item') || '', words);
+                    rows[k].hidden = !own && words.length > 0 && !hit;
+                    if (hit) {
+                        hits++;
                     }
                 }
-                cards[i].hidden = !match;
+                if (list) {
+                    if (!own && hits > 0) {
+                        if (!list.hasAttribute('data-dc-opened')) {
+                            list.setAttribute('data-dc-opened', list.open ? 'was-open' : 'by-filter');
+                        }
+                        list.open = true;
+                    } else if (list.getAttribute('data-dc-opened') === 'by-filter') {
+                        list.open = false;
+                        list.removeAttribute('data-dc-opened');
+                    } else {
+                        list.removeAttribute('data-dc-opened');
+                    }
+                }
+                var match = own || hits > 0;
+                card.hidden = !match;
                 if (match) {
                     shown++;
                 }
+                items += hits;
             }
             if (none) {
                 none.hidden = shown > 0;
             }
             if (status) {
-                status.textContent = words.length ? shown + ' of ' + cards.length + ' categories' : '';
+                status.textContent = words.length ? shown + ' of ' + cards.length + ' categories' + (items ? ', ' + items + ' matching item' + (items === 1 ? '' : 's') : '') : '';
             }
         };
         form.hidden = false;

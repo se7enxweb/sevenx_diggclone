@@ -608,3 +608,32 @@ a.dc-member-cat:focus { text-decoration: underline; }
 
 /* a clearing line break (was a style attribute in full/user.tpl) */
 .dc-clear { clear: both; }
+
+/* every item of a category (parts/digg_category_card.tpl .dc-items; 2026-12-10): a closed list under the card's
+   highlights; the filter opens it when the category matches through its items */
+.dc-items {
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var( --dc-line );
+    padding-top: 0.5rem;
+}
+.dc-items-summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var( --dc-link );
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dc-items-summary:focus-visible { outline: 2px solid var( --dc-focus ); outline-offset: 2px; }
+.dc-item-list {
+    max-height: 18rem;
+    margin: 0.25rem 0 0;
+    padding: 0 0 0 1.25rem;
+    overflow-y: auto;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+.dc-item-list li { margin: 0 0 0.35rem; overflow-wrap: anywhere; }
+.dc-item-list li[hidden] { display: none; }
+.dc-item-list a { color: var( --dc-link ); }

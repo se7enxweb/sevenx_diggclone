@@ -29,8 +29,9 @@ class sevenxDiggCloneStats
     const MAX_AGE = 1800;
     const DAY = 86400;
     const SPARK_DAYS = 30;
-    const FORMAT = 6;   // 4: members carry last_active; the member directory; 5: followers of members (2026-12-10);
-                        // 6: the excluded accounts (diggstats.ini [Rankings]) left out of ranks, active members and the directory
+    const FORMAT = 7;   // 4: members carry last_active; the member directory; 5: followers of members (2026-12-10);
+                        // 6: the excluded accounts (diggstats.ini [Rankings]) left out of ranks, active members and the directory;
+                        // 7: every item of a category (items, item_count) for /c
 
     /** @var array|null the data of this request */
     protected static $data = null;
@@ -257,7 +258,7 @@ class sevenxDiggCloneStats
                 'latest' => null, 'top_week' => null, 'previews' => array(),
                 'spark_stories' => array_fill( 0, self::SPARK_DAYS, 0 ), 'spark_diggs' => array_fill( 0, self::SPARK_DAYS, 0 ),
                 'members_30' => 0, 'avatars' => array(), 'this_week' => 0, 'last_week' => 0, 'trend' => 'quiet',
-                'last_activity' => 0, 'feed' => '', 'empty' => true );
+                'last_activity' => 0, 'feed' => '', 'empty' => true, 'items' => array(), 'item_count' => 0 );
             $data['order'][] = $nodeID;
         }
         $rootDepthParts = count( explode( '/', trim( $rootPath, '/' ) ) );
@@ -435,6 +436,24 @@ class sevenxDiggCloneStats
                 if ( isset( $categories[$nodeID] ) )
                     $categories[$nodeID]['followers'] = (int)$count;
             }
+        }
+
+        // every item of each category, any class, newest first (owner request 2026-12-10: /c lists a category's items
+        // under it and its filter searches them): one query over the categories' direct children that are visible
+        if ( $categories )
+        {
+            foreach ( (array)$db->arrayQuery( 'SELECT t.node_id, t.parent_node_id, t.path_identification_string, o.name, o.published
+                                               FROM ezcontentobject_tree t JOIN ezcontentobject o ON o.id = t.contentobject_id
+                                               WHERE t.parent_node_id IN ( ' . implode( ', ', array_map( 'intval', array_keys( $categories ) ) ) . ' )
+                                                 AND o.status = 1 AND t.is_hidden = 0 AND t.is_invisible = 0
+                                               ORDER BY o.published DESC, t.node_id DESC' ) as $row )
+            {
+                $categoryID = (int)$row['parent_node_id'];
+                $categories[$categoryID]['items'][] = array( 'name' => (string)$row['name'], 'published' => (int)$row['published'],
+                                                             'url' => (string)$row['path_identification_string'] );
+            }
+            foreach ( $categories as $categoryID => $category )
+                $categories[$categoryID]['item_count'] = isset( $category['items'] ) ? count( $category['items'] ) : 0;
         }
 
         // latest stories, top story of the week and the three previews per category

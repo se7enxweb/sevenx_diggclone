@@ -1,6 +1,6 @@
 {* One category card of /c (owner request 2026-12-09): icon and accent, name, trend badge, description, figures,
-   30-day sparkline, active members, latest and top story of the week, three newest stories with their diggs, feed
-   and follow. All figures come from fetch( 'diggstats', 'category_cards' ) (classes/sevenxdiggclonestats.php).
+   30-day sparkline, active members, latest and top story of the week, three newest stories with their diggs, every
+   item of the category (closed list), feed and follow. All figures come from fetch( 'diggstats', 'category_cards' ) (classes/sevenxdiggclonestats.php).
      {include uri='design:parts/digg_category_card.tpl' category=$category signed_in=true() followed=false()}
    Styles: stylesheets/digg_category_cards.css; filter and "ago": javascript/digg_category_cards.js. *}
 {def $c=$category
@@ -69,6 +69,19 @@
             {/foreach}
         </ol>
         {/if}
+        {/if}
+
+        {* every item of the category, newest first (owner request 2026-12-10): closed by default; the filter searches
+           them and opens the list of a category that matches only through its items *}
+        {if $c.item_count|gt( 0 )}
+        <details class="dc-items" data-dc-items>
+            <summary class="dc-items-summary">All {$c.item_count} item{if $c.item_count|ne( 1 )}s{/if} in {$c.name|wash}</summary>
+            <ol class="dc-item-list">
+                {foreach $c.items as $item}
+                <li data-dc-item="{$item.name|downcase|wash}"><a href={$item.url|ezurl}>{$item.name|wash}</a></li>
+                {/foreach}
+            </ol>
+        </details>
         {/if}
 
         <footer class="dc-card-foot">
