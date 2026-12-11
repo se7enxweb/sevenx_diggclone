@@ -29,7 +29,7 @@
 	  {/foreach}
 
           </ul>
-{/cache-block}<br style="clear: both;"></div></div></li>
+{/cache-block}<br class="digg-clear"></div></div></li>
 
 {*        <li class="menu-item">
          <span id="bubble">digg&nbsp;podcast:<a href="http://web.archive.org/web/20051102024325/http://phobos.apple.com/WebObjects/MZStore.woa/wa/viewPodcast?id=76140881&amp;s=143441" id="p1">itunes</a> <a href="http://web.archive.org/web/20051102024325/http://odeo.com/channel/4565/view" id="p2">odeo</a> <a href="http://web.archive.org/web/20051102024325/http://feeds.feedburner.com/diggnation" id="p3">feed</a></span></li> *}
