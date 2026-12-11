@@ -207,7 +207,7 @@
         grid-template-columns: minmax( 0, 1fr );
     }
 }
-\n/* a card that is not live yet (class clone-card-soon on its cell): the screenshot greyed and dimmed; to switch the card
+/* a card that is not live yet (class clone-card-soon on its cell): the screenshot greyed and dimmed; to switch the card
    on, drop the class and give it its link in the content */
 .class-folder .attribute-long table.clone-cards td.clone-card-soon img {
     filter: grayscale( 1 );
