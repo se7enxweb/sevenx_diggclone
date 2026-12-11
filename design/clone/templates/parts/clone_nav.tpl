@@ -26,7 +26,7 @@
     </ul>
 </div>
 <div class="clone-nav-box">
-    <span class="clone-nav-title">diggClone Social Networks</span>
+    <span class="clone-nav-title"><a href={"/network"|ezurl}>diggClone Social Networks</a></span>
     <ul class="clone-nav-list">
         <li><a href="https://slashnews.earth/">slashnews.earth</a></li>
         <li><a href="https://hackernewsdelta.com/">hackernewsdelta.com</a></li>

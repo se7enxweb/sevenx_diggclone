@@ -121,3 +121,39 @@
         overflow-x: auto;
     }
 }
+/* cards (the Network page): a rich-text table with the class clone-cards shows its cells as cards, three across on
+   wide screens and one above the other on phones; the --dg-* tokens keep light and dark mode */
+.class-folder .attribute-long table.clone-cards {
+    display: block;
+    width: 100%;
+    margin: 1rem 0 1.5rem;
+    border: 0;
+    overflow: visible;
+}
+.class-folder .attribute-long table.clone-cards tbody {
+    display: block;
+}
+.class-folder .attribute-long table.clone-cards tr {
+    display: grid;
+    grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+    gap: 1rem;
+}
+.class-folder .attribute-long table.clone-cards td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var( --dg-line );
+    border-radius: 0.5rem;
+    background: var( --dg-surface );
+    overflow-wrap: anywhere;
+}
+.class-folder .attribute-long table.clone-cards td img {
+    max-width: 100%;
+    height: auto;
+}
+@media ( max-width: 60rem ) {
+    .class-folder .attribute-long table.clone-cards tr {
+        grid-template-columns: minmax( 0, 1fr );
+    }
+}
