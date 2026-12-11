@@ -677,6 +677,25 @@ html[data-digg-theme="dark"] .tooltip { color: var( --dg-muted ); }
     overflow-x: auto;
 }
 .attribute-long .digg-shot figcaption { overflow-wrap: anywhere; }
+/* the text of the folder pages (/about, /about/introductions, /about/terms and the like; owner request 2026-12-10):
+   a heading now has room above it instead of starting right under the list before it, an h3 is clearly smaller than
+   the h2 it belongs to, list items sit closer together than paragraphs, and the lines have room to read. Links in
+   the text show the site's focus ring (2px, --dg-focus, light and dark) instead of the browser's thin default. */
+.class-folder .attribute-long p,
+.class-folder .attribute-short p { line-height: 1.55; }
+.class-folder .attribute-long li { margin-bottom: 0.4em; line-height: 1.55; }
+.class-folder .attribute-long h2 { margin-top: 1.4em; }
+.class-folder .attribute-long h3 { margin-top: 1em; font-size: 120%; }
+.class-folder .attribute-long h2 + h3 { margin-top: 0.5em; }
+.class-folder .attribute-long a:focus-visible,
+.class-folder .attribute-short a:focus-visible {
+    outline: 2px solid var( --dg-focus );
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+/* the end of the sidebar's category list (parts/page_nav_sidebar.tpl) clears its floats with a class, not a style
+   attribute */
+.digg-clear { clear: both; }
 /* the code blocks, tables and screenshots of digg_account.css and digg_lightbox.css in dark mode */
 html[data-digg-theme="dark"] pre.digg-code {
     background: var( --dg-surface-2 );
