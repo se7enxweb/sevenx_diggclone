@@ -14,7 +14,8 @@
  *   fetch( 'diggstats', 'top_owners', hash( 'class_identifier', 'story', 'limit', 50 ) )
  *   fetch( 'diggstats', 'top_owners_summary', hash( 'class_identifier', 'comment' ) )
  *
- * Counted: objects of the class with status published, owned by anyone but the anonymous user, with at least one
+ * Counted: objects of the class with status published, owned by anyone but the excluded accounts (the anonymous
+ * user and diggstats.ini [Rankings]: admin and the Administrator users group by default), with at least one
  * location that is neither hidden nor invisible, whose owner is a published object. Order: count, then the newest
  * object, then the owner id, so the ranking is stable.
  */
@@ -80,13 +81,13 @@ class sevenxDiggCloneTopOwnersFunctionCollection
     {
         $db = eZDB::instance();
         $class = $db->escapeString( (string)$classIdentifier );
-        $anonymousID = (int)eZINI::instance()->variable( 'UserSettings', 'AnonymousUserID' );
+        $excluded = implode( ', ', array_map( 'intval', array_keys( sevenxDiggCloneStats::excludedUserIDs() ) ) );
         return "FROM ezcontentobject o
                 JOIN ezcontentclass c ON c.id = o.contentclass_id AND c.version = 0
                 JOIN ezcontentobject u ON u.id = o.owner_id AND u.status = 1
                 WHERE c.identifier = '$class'
                   AND o.status = 1
-                  AND o.owner_id <> $anonymousID
+                  AND o.owner_id NOT IN ( $excluded )
                   AND EXISTS ( SELECT 1 FROM ezcontentobject_tree t WHERE t.contentobject_id = o.id AND t.is_hidden = 0 AND t.is_invisible = 0 )";
     }
 }

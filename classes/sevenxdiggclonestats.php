@@ -29,7 +29,8 @@ class sevenxDiggCloneStats
     const MAX_AGE = 1800;
     const DAY = 86400;
     const SPARK_DAYS = 30;
-    const FORMAT = 5;   // 4: members carry last_active; the member directory; 5: followers of members (2026-12-10)
+    const FORMAT = 6;   // 4: members carry last_active; the member directory; 5: followers of members (2026-12-10);
+                        // 6: the excluded accounts (diggstats.ini [Rankings]) left out of ranks, active members and the directory
 
     /** @var array|null the data of this request */
     protected static $data = null;
@@ -159,6 +160,46 @@ class sevenxDiggCloneStats
         return $ids ? implode( ', ', $ids ) : '0';
     }
 
+    /** @var array|null user id => true, see excludedUserIDs() */
+    protected static $excluded = null;
+
+    /**
+     * The accounts left out of every ranking and member list (owner request 2026-12-10): the anonymous user, the users
+     * of diggstats.ini [Rankings] ExcludedUserIDs[] and every user below ExcludedGroupNodeIDs[] (by default admin and
+     * the Administrator users group). Read by build() (the members' ranks, a category's most active members, the member
+     * directory) and by fetch( 'diggstats', 'top_owners' ) and 'top_owners_summary' (/tools/top-users), so the counts
+     * and the ranks are computed without them.
+     *
+     * @return array user id => true
+     */
+    public static function excludedUserIDs()
+    {
+        if ( self::$excluded !== null )
+            return self::$excluded;
+        $ids = array( (int)eZINI::instance()->variable( 'UserSettings', 'AnonymousUserID' ) => true );
+        $ini = eZINI::instance( 'diggstats.ini' );
+        if ( $ini->hasVariable( 'Rankings', 'ExcludedUserIDs' ) )
+            foreach ( (array)$ini->variable( 'Rankings', 'ExcludedUserIDs' ) as $id )
+                if ( (int)$id > 0 )
+                    $ids[(int)$id] = true;
+        if ( $ini->hasVariable( 'Rankings', 'ExcludedGroupNodeIDs' ) )
+        {
+            $db = eZDB::instance();
+            foreach ( (array)$ini->variable( 'Rankings', 'ExcludedGroupNodeIDs' ) as $nodeID )
+            {
+                $group = (int)$nodeID > 0 ? eZContentObjectTreeNode::fetch( (int)$nodeID, false, false ) : null;
+                if ( !is_array( $group ) || empty( $group['path_string'] ) )
+                    continue;
+                foreach ( (array)$db->arrayQuery( "SELECT DISTINCT t.contentobject_id
+                                                   FROM ezcontentobject_tree t
+                                                   JOIN ezuser u ON u.contentobject_id = t.contentobject_id
+                                                   WHERE t.path_string LIKE '" . $db->escapeString( $group['path_string'] ) . "%'" ) as $row )
+                    $ids[(int)$row['contentobject_id']] = true;
+            }
+        }
+        return self::$excluded = $ids;
+    }
+
     /**
      * Builds every figure from the database.
      */
@@ -168,6 +209,7 @@ class sevenxDiggCloneStats
         $now = time();
         $stamp = self::activityStamp();
         $anonymousID = (int)eZINI::instance()->variable( 'UserSettings', 'AnonymousUserID' );
+        $excluded = self::excludedUserIDs();
         $rootID = (int)self::setting( 'RootNodeID', 687 );
         $root = eZContentObjectTreeNode::fetch( $rootID );
         $data = self::emptyData();
@@ -264,7 +306,7 @@ class sevenxDiggCloneStats
                                            'categories' => array(), 'last_published' => 0, 'last_active' => 0, 'rank' => 0 );
         };
         $siteActiveWeek = array();
-        $touch = function ( $categoryID, $userID, $time ) use ( &$active, &$activeCount, &$activity, $month, $week, $twoWeeks, $anonymousID )
+        $touch = function ( $categoryID, $userID, $time ) use ( &$active, &$activeCount, &$activity, $month, $week, $twoWeeks, $anonymousID, $excluded )
         {
             if ( !isset( $activity[$categoryID] ) )
                 $activity[$categoryID] = array( 0, 0, 0 );
@@ -273,7 +315,7 @@ class sevenxDiggCloneStats
             elseif ( $time >= $twoWeeks )
                 $activity[$categoryID][1]++;
             $activity[$categoryID][2] = max( $activity[$categoryID][2], $time );
-            if ( $time >= $month && $userID > 0 && $userID !== $anonymousID )
+            if ( $time >= $month && $userID > 0 && $userID !== $anonymousID && !isset( $excluded[$userID] ) )
             {
                 $active[$categoryID][$userID] = true;
                 $activeCount[$categoryID][$userID] = ( isset( $activeCount[$categoryID][$userID] ) ? $activeCount[$categoryID][$userID] : 0 ) + 1;
@@ -440,7 +482,7 @@ class sevenxDiggCloneStats
         // members ranked by stories (as /tools/top-users), with their main nodes for names, links and avatars
         $ranking = array();
         foreach ( $members as $userID => $figures )
-            if ( $figures['stories'] > 0 )
+            if ( $figures['stories'] > 0 && !isset( $excluded[$userID] ) )
                 $ranking[] = array( $figures['stories'], $figures['last_published'], $userID );
         usort( $ranking, function ( $a, $b ) { return $b[0] <=> $a[0] ?: ( $b[1] <=> $a[1] ?: $a[2] <=> $b[2] ); } );
         foreach ( $ranking as $i => $item )
@@ -557,6 +599,7 @@ class sevenxDiggCloneStats
         $siteINI = eZINI::instance();
         if ( $siteINI->hasVariable( 'SiteAccessSettings', 'PathPrefix' ) && $siteINI->variable( 'SiteAccessSettings', 'PathPrefix' ) !== '' )
             $prefix = trim( (string)$siteINI->variable( 'SiteAccessSettings', 'PathPrefix' ), '/' ) . '/';
+        $excluded = self::excludedUserIDs();
         foreach ( (array)$db->arrayQuery( "SELECT o.id, o.name, o.published, t.node_id, t.path_identification_string
                                            FROM ezcontentobject o
                                            JOIN ezcontentobject_tree t ON t.contentobject_id = o.id AND t.node_id = t.main_node_id
@@ -576,6 +619,8 @@ class sevenxDiggCloneStats
                 $name = 'Member ' . (int)$row['id'];
                 $url = 'content/view/full/' . (int)$row['node_id'];
             }
+            if ( isset( $excluded[(int)$row['id']] ) )
+                continue;   // an excluded account (diggstats.ini [Rankings]) is not listed
             $directory[(int)$row['id']] = array( 'name' => $name, 'since' => (int)$row['published'], 'url' => $url );
         }
         $figure = function ( $userID, $key ) use ( $members )

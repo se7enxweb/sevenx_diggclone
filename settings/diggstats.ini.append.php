@@ -128,6 +128,18 @@ PageURL=/users/members
 # Members per page
 PageLimit=30
 
+[Rankings]
+# Accounts left out of every ranking and member list (owner request 2026-12-10): /tools/top-users (top submitters,
+# top commenters: counts and ranks), the submitter rank on story lines, a category's most active members and the
+# member directory (/users/members). The anonymous user is always left out. classes/sevenxdiggclonestats.php
+# excludedUserIDs().
+# User object ids
+ExcludedUserIDs[]
+ExcludedUserIDs[]=14
+# Every user below these group nodes (13: Administrator users)
+ExcludedGroupNodeIDs[]
+ExcludedGroupNodeIDs[]=13
+
 [Follow]
 # Members follow categories (classes/sevenxdiggclonecategoryfollow.php, module diggcat): true or false
 Enabled=true
