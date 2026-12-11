@@ -948,3 +948,36 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
     .navbar-main .container { gap: 0.75rem; }
     .navbar-collapse { gap: 0.75rem; }
 }
+
+/* the welcome text above the story lists (parts/digg_intro.tpl; owner request 2026-12-10): without JavaScript the full
+   text; with it (html.digg-js, set before the first paint) the opening words and "Read more" on one line, the full
+   text and "Show less" when opened (html.digg-intro-open). No animation, so nothing to reduce for reduced motion. */
+.digg-intro-lead,
+.digg-intro-toggle { display: none; }
+html.digg-js .digg-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+}
+html.digg-js .digg-intro-lead { display: block; margin: 0; flex: 0 1 auto; min-width: 0; }
+html.digg-js .digg-intro-text { display: none; flex: 1 1 100%; }
+html.digg-js.digg-intro-open .digg-intro-lead { display: none; }
+html.digg-js.digg-intro-open .digg-intro-text { display: block; }
+html.digg-js .digg-intro-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var( --dg-link );
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+html.digg-js .digg-intro-toggle:focus-visible { outline: 2px solid var( --dg-focus ); outline-offset: 2px; border-radius: 4px; }
+.digg-intro-less,
+html.digg-intro-open .digg-intro-more { display: none; }
+html.digg-intro-open .digg-intro-less { display: inline; }

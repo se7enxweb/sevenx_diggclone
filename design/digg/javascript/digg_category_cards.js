@@ -190,6 +190,23 @@
         });
     }
 
+    // the welcome text above the story lists (parts/digg_intro.tpl, 2026-12-10): the button opens and closes it,
+    // keeps aria-expanded in step and remembers the choice for this visitor (localStorage "digg-intro")
+    var introToggle = document.querySelector('[data-digg-intro-toggle]');
+    if (introToggle) {
+        var html = document.documentElement;
+        var introSync = function () {
+            introToggle.setAttribute('aria-expanded', html.classList.contains('digg-intro-open') ? 'true' : 'false');
+        };
+        introSync();
+        introToggle.addEventListener('click', function () {
+            var open = !html.classList.contains('digg-intro-open');
+            html.classList.toggle('digg-intro-open', open);
+            introSync();
+            try { window.localStorage.setItem('digg-intro', open ? 'open' : 'closed'); } catch (e) { /* blocked storage */ }
+        });
+    }
+
     // the member directory, /users/members (2026-12-10): typing filters the cards of this page at once; the form
     // still posts (Find), which looks through all members (diggcat/members redirects to /(filter)/<words>)
     var dmForm = document.querySelector('[data-dm-filter-form]');

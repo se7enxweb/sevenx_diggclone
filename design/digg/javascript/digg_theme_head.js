@@ -55,6 +55,14 @@
         }
     }
     apply(stored());
+    // the collapsible welcome text above the story lists (parts/digg_intro.tpl, 2026-12-10): with JavaScript it starts
+    // collapsed, or open when this visitor opened it before; set before the first paint, so nothing moves
+    root.classList.add('digg-js');
+    try {
+        if (window.localStorage.getItem('digg-intro') === 'open') {
+            root.classList.add('digg-intro-open');
+        }
+    } catch (e) { /* blocked storage: collapsed */ }
     if (mq) {
         var follow = function () {
             if (root.getAttribute('data-digg-theme-choice') === 'system') {

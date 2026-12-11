@@ -162,9 +162,7 @@ $children_count|attribute(show,1) *}
 
 	{if eq( ezini( 'folder', 'SummaryInFullView', 'content.ini' ), 'enabled' )}
             {if $node.object.data_map.short_description.has_content}
-                <div class="attribute-short">
-                    {attribute_view_gui attribute=$node.data_map.short_description}
-                </div>
+                {include uri='design:parts/digg_intro.tpl' attribute=$node.data_map.short_description id=$node.node_id}
             {/if}
         {/if}
 
