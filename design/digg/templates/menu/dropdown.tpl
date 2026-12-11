@@ -37,6 +37,22 @@
 {def $top_menu_items_count = $top_menu_kept|count()}
 {set $top_menu_items = $top_menu_kept}
 
+{* the categories mega menu (menu/digg_mega_categories.tpl): the item that carries it is menu.ini [TopMenuSettings]
+   MegaMenuNodeID of the siteaccess; without it, the stories list the site opens with (site.ini [SiteSettings]
+   IndexPage /content/view/full/<node>), when that is a header item (owner request 2026-12-11: as on digg.one); else
+   the categories folder (diggstats.ini [CategoryCards] RootNodeID), as before. A site hides the categories folder's own
+   item with HiddenNodeIDs[]. The extension sets no MegaMenuNodeID on purpose: its settings would override the
+   siteaccess's. *}
+{def $mega_root = cond( ezini_hasvariable( 'CategoryCards', 'RootNodeID', 'diggstats.ini' ), ezini( 'CategoryCards', 'RootNodeID', 'diggstats.ini' ), 0 )
+     $mega_carrier = 0
+     $mega_found = false()}
+{if ezini_hasvariable( 'TopMenuSettings', 'MegaMenuNodeID', 'menu.ini' )}
+    {set $mega_carrier = ezini( 'TopMenuSettings', 'MegaMenuNodeID', 'menu.ini' )}
+{else}
+    {if ezini( 'SiteSettings', 'IndexPage' )|begins_with( '/content/view/full/' )}{set $mega_carrier = ezini( 'SiteSettings', 'IndexPage' )|explode( '/' )|reverse.0}{/if}
+    {foreach $top_menu_items as $mega_item}{if $mega_item.node_id|eq( $mega_carrier )}{set $mega_found = true()}{/if}{/foreach}
+    {if $mega_found|not}{set $mega_carrier = $mega_root}{/if}
+{/if}
 <h3 class="navbar-nav-title">Menu</h3>
 <ul class="navbar-nav">
 
@@ -45,8 +61,9 @@
       {set $item_class = array()
            $item_dropdown_class = array()
            $level_2_items = fetch('content', 'list', hash( 'parent_node_id', $item.node_id, 'sort_by', array( 'priority', false() ), 'limit', $level_2_limit))}
-      {* the categories folder (c) is a mega menu of every category (menu/digg_mega_categories.tpl; 2026-12-10) *}
-      {if $item.node_id|eq( 687 )}{include uri='design:menu/digg_mega_categories.tpl' item=$item}{continue}{/if}
+      {* the item named by MegaMenuNodeID (by default the categories folder) is a mega menu of every category
+         (menu/digg_mega_categories.tpl; 2026-12-10, settings-driven 2026-12-11) *}
+      {if $item.node_id|eq( $mega_carrier )}{include uri='design:menu/digg_mega_categories.tpl' item=$item categories_node_id=$mega_root}{continue}{/if}
       {set $item_class = $item_class|append("nav-link")}
       {if $current_node_in_path|eq($item.node_id)}
         {set $item_class = $item_class|append("active")}
@@ -380,6 +397,6 @@
 </ul>
 </div>
 
-{undef $level_2_items $root_node $top_menu_items $item_class $top_menu_items_count $current_node_in_path $current_node_in_path_2}
+{undef $mega_root $mega_carrier $mega_found $level_2_items $root_node $top_menu_items $item_class $top_menu_items_count $current_node_in_path $current_node_in_path_2}
 
 {* Top menu content: END *}
