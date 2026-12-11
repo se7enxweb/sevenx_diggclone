@@ -532,7 +532,7 @@
 
 /* story cards (line/story.tpl, youtube_video.tpl, instagram_video.tpl): time ago and the submitter's rank */
 .news-summary { z-index: 0; }   /* was a style attribute on each card */
-.dc-story-ago .dc-ago { font-size: inherit; }
+.dc-story-ago .dc-ago { font-size: inherit; color: inherit; }   /* the story line time takes its line colour, as in the lists */
 a.dc-rank {
     display: inline-block;
     margin-left: 0.15rem;

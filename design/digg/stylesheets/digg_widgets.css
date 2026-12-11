@@ -89,7 +89,9 @@
     color: var(--dw-head);
     font-weight: 600;
 }
-.digg-widget a { color: var(--dw-link); }
+/* widget links; a story line in a widget keeps the colours it has in the lists (front page): its title, vote count
+   and details are styled by the story line, not by the widget (2026-12-11) */
+.digg-widget a:not(.class-story a) { color: var(--dw-link); }
 
 /* search box */
 .digg-search-form { margin: 0; }
