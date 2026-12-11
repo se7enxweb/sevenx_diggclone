@@ -1,0 +1,277 @@
+/* digg.one sign-up form (user/register.tpl and user/register_parts/*.tpl; owner request 2026-12-10), design digg.
+
+   Linked from user/register.tpl only, so no other page loads it. Colours come from the widget tokens (--dw-*,
+   digg_widgets.css, dark values in digg_theme.css) and the page tokens (--dg-*, digg_theme.css); the few this form
+   adds (--dgr-*) have a light and a dark value below. Two columns of cards from 720px, one column below; inside a
+   card the fields take two columns when the card is at least 34rem wide (container query). */
+.digg-register {
+    --dgr-error: #b42318;
+    --dgr-error-soft: #fdecea;
+    --dgr-ok: #1d6b3a;
+    --dgr-warn: #8a5a00;
+    --dgr-meter-0: #d8dee6;
+    --dgr-switch-off: #8792a2;
+    --dgr-switch-knob: #fff;
+    max-width: 76rem;
+    margin: 0 auto 2rem;
+}
+html[data-digg-theme="dark"] .digg-register {
+    --dgr-error: #ff8a80;
+    --dgr-error-soft: #3d1a18;
+    --dgr-ok: #7fd4a0;
+    --dgr-warn: #f1d77a;
+    --dgr-meter-0: #344150;
+    --dgr-switch-off: #6b7787;
+    --dgr-switch-knob: #0b1118;
+}
+
+.digg-register-head h1 {
+    margin: 0.5rem 0 0.25rem;
+    color: var( --dw-head );
+    font-size: clamp( 1.75rem, 1.4rem + 1.2vw, 2.4rem );
+    line-height: 1.15;
+}
+.digg-register-lead { margin: 0 0 0.25rem; color: var( --dw-ink ); font-size: 1.05rem; max-width: 46rem; }
+.digg-register-legend-note,
+.digg-register-hint,
+.digg-register-help,
+.digg-register-small,
+.digg-register-optional,
+.digg-register-toggle-text,
+.digg-register-drop-text { color: var( --dw-muted ); font-size: 0.9rem; font-weight: normal; }
+.digg-register-legend-note { margin: 0 0 1rem; }
+.digg-register-req { color: var( --dgr-error ); font-weight: bold; }
+
+/* the grid of cards */
+.digg-register-grid {
+    display: grid;
+    grid-template-columns: minmax( 0, 1fr );
+    gap: 1rem;
+    align-items: start;
+}
+@media ( min-width: 720px ) {
+    .digg-register-grid { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); gap: 1.25rem; }
+}
+.digg-register-card {
+    container-type: inline-size;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid var( --dw-line );
+    border-radius: var( --dw-radius );
+    background: var( --dw-card );
+}
+.digg-register-card-title {
+    float: left;               /* keeps the legend inside the card's border box */
+    width: 100%;
+    margin: 0 0 0.25rem;
+    padding: 0;
+    color: var( --dw-head );
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.digg-register-card > :not(legend) { clear: both; }   /* everything after the floated legend starts below it */
+.digg-register-help { margin: 0 0 0.75rem; }
+
+/* fields */
+.digg-register-fields {
+    display: grid;
+    grid-template-columns: minmax( 0, 1fr );
+    gap: 0.75rem 1rem;
+}
+@container ( min-width: 34rem ) {
+    .digg-register-fields { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+    .digg-register-field--wide { grid-column: 1 / -1; }
+}
+.digg-register-field { min-width: 0; }
+.digg-register-field label,
+.digg-register-label {
+    display: block;
+    margin: 0 0 0.3rem;
+    color: var( --dw-ink );
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+.digg-register .digg-register-input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var( --dw-field );
+    border-radius: var( --dw-radius-small );
+    background: var( --dg-page );
+    color: var( --dw-ink );
+    font: inherit;
+    font-size: 1rem;
+}
+.digg-register .digg-register-textarea { min-height: 6.5rem; resize: vertical; }
+.digg-register .digg-register-input:focus-visible,
+.digg-register .digg-register-switch:focus-visible,
+.digg-register .digg-register-file:focus-visible + .digg-register-preview,
+.digg-register-drop:focus-within {
+    outline: 3px solid var( --dg-focus );
+    outline-offset: 2px;
+}
+.digg-register .digg-register-input[aria-invalid="true"] { border-color: var( --dgr-error ); border-width: 2px; }
+.digg-register-hint { margin: 0.3rem 0 0; }
+.digg-register-error {
+    margin: 0.35rem 0 0;
+    color: var( --dgr-error );
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+.digg-register-error::before { content: "\26A0\FE0E\00A0"; }
+
+/* the error summary and other alerts */
+.digg-register-alert {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var( --dgr-error );
+    border-radius: var( --dw-radius-small );
+    background: var( --dgr-error-soft );
+    color: var( --dw-ink );
+}
+.digg-register-alert h2 { margin: 0 0 0.4rem; color: var( --dgr-error ); font-size: 1.05rem; }
+.digg-register-alert ul { margin: 0; padding-left: 1.2rem; }
+.digg-register-alert a { color: var( --dw-link ); }
+.digg-register-alert p { margin: 0; }
+
+/* the picture: drop zone first, then the current image and its remove button, then the description */
+.digg-register-drop {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    padding: 1rem;
+    border: 2px dashed var( --dw-field );
+    border-radius: var( --dw-radius );
+    background: var( --dw-soft );
+    text-align: center;
+}
+.digg-register-drop.is-dragover { border-color: var( --dw-accent ); border-style: solid; }
+.digg-register-drop-label { display: grid; gap: 0.2rem; cursor: pointer; }
+.digg-register-drop-title { color: var( --dw-link ); font-weight: bold; font-size: 1.05rem; text-decoration: underline; }
+.digg-register .digg-register-file {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    color: var( --dw-ink );
+    font: inherit;
+    font-size: 0.95rem;
+}
+.digg-register-preview { display: grid; justify-items: center; gap: 0.35rem; }
+.digg-register-preview[hidden] { display: none; }
+.digg-register-preview-img {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var( --dw-line );
+}
+.digg-register-preview-name { margin: 0; color: var( --dw-ink ); font-size: 0.9rem; overflow-wrap: anywhere; }
+.digg-register-linkbutton {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var( --dw-link );
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.digg-register-current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 0 0 0.75rem;
+}
+.digg-register-current-img img { display: block; max-width: 6rem; height: auto; border-radius: var( --dw-radius-small ); }
+.digg-register-current-text p { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+
+/* switches: a real checkbox drawn as an on/off switch (role="switch") */
+.digg-register-toggle {
+    display: grid;
+    grid-template-columns: auto minmax( 0, 1fr );
+    gap: 0.25rem 0.75rem;
+    align-items: start;
+    padding: 0.6rem 0;
+    border-top: 1px solid var( --dw-line );
+}
+.digg-register-toggle:first-of-type { border-top: 0; }
+.digg-register-toggle label { display: grid; gap: 0.15rem; cursor: pointer; color: var( --dw-ink ); }
+.digg-register-toggle-name { font-weight: bold; }
+.digg-register-toggle .digg-register-error { grid-column: 2; }
+.digg-register .digg-register-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 1.6rem;
+    margin: 0.1rem 0 0;
+    border: 0;
+    border-radius: 1rem;
+    background: var( --dgr-switch-off );
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.digg-register .digg-register-switch::before {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var( --dgr-switch-knob );
+    transition: transform 0.15s ease;
+}
+.digg-register .digg-register-switch:checked { background: var( --dw-accent ); }
+.digg-register .digg-register-switch:checked::before { transform: translateX( 1.15rem ); }
+@media ( prefers-reduced-motion: reduce ) {
+    .digg-register .digg-register-switch,
+    .digg-register .digg-register-switch::before { transition: none; }
+}
+@media ( forced-colors: active ) {
+    .digg-register .digg-register-switch { border: 1px solid CanvasText; }
+    .digg-register .digg-register-switch::before { background: CanvasText; }
+    .digg-register .digg-register-switch:checked { background: Highlight; }
+}
+
+/* the check (captcha) and the buttons */
+.digg-register-submit {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    justify-items: start;
+}
+.digg-register-check-title { margin: 0 0 0.4rem; color: var( --dw-ink ); font-weight: bold; }
+.digg-register-check { max-width: 100%; overflow: hidden; }
+.digg-register-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.digg-register .digg-register-actions .button {
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.5rem 1.4rem;
+    border-radius: var( --dw-radius-small );
+    font-size: 1.05rem;
+}
+.digg-register .digg-register-secondary {
+    border: 1px solid var( --dw-accent );
+    background: transparent;
+    color: var( --dw-link );
+}
+.digg-register .digg-register-secondary:hover,
+.digg-register .digg-register-secondary:focus-visible { background: var( --dw-soft ); }
+.digg-register-small { margin: 0; }
+.digg-register-small a,
+.digg-register-hint a { color: var( --dw-link ); }
+
+@media ( max-width: 600px ) {
+    .digg-register-card { padding: 0.85rem 0.9rem 1rem; }
+    .digg-register-actions,
+    .digg-register .digg-register-actions .button { width: 100%; }
+}
