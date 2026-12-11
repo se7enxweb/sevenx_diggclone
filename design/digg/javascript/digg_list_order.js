@@ -17,6 +17,13 @@
  * prefers-reduced-motion: reduce they simply take their place. The page does not scroll by itself, the focus stays on
  * the vote link that was used, and a polite live region says where the story went ("moved to position 2", "moved to
  * another page").
+ *
+ * Robustness (wave 3): votes in quick succession make one request for the order, after the last of them has ended
+ * (DEBOUNCE_MS); a request still running when a newer one starts is cancelled, and only the newest answer is put on the
+ * page. A vote in another tab of the same browser (localStorage "digg-order-ping") brings this tab's list up to date
+ * too, at once when it is visible, else when it is shown again. The light copy is never kept by a page cache and the
+ * browser does not keep it either (cache: no-store), so the order is the server's of this moment; full pages are not
+ * fetched. Signed in or not, it works the same.
  */
 (function () {
     'use strict';
@@ -27,7 +34,10 @@
     var REGION = '[data-digg-order-region]';
     var LINE = '.content-view-line';
     var MOTION_MS = 320;
+    var DEBOUNCE_MS = 250;
+    var PING = 'digg-order-ping';
     var live = null;
+    var timer = 0, seq = 0, inflight = null, pendingVoted = '', staleWhileHidden = false;
 
     function reducedMotion() {
         return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -153,13 +163,41 @@
         return true;
     }
 
+    function anyVotePending() {
+        var list = root();
+        return !!(list && list.querySelector('form[data-digg-pending]'));
+    }
+
+    // one request for the order after the last of quick votes; an older request still running is cancelled
+    function schedule(voted) {
+        if (voted) {
+            pendingVoted = voted;
+        }
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+            if (anyVotePending()) {
+                schedule(''); // another vote is still on its way: wait for it
+                return;
+            }
+            var key = pendingVoted;
+            pendingVoted = '';
+            refresh(key);
+        }, DEBOUNCE_MS);
+    }
+
     function refresh(voted) {
         var list = root();
         var url = list && list.getAttribute('data-digg-order-url');
         if (!url) {
             return;
         }
-        fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        var mine = ++seq;
+        if (inflight && inflight.abort) {
+            inflight.abort();
+        }
+        inflight = window.AbortController ? new AbortController() : null;
+        fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                     signal: inflight ? inflight.signal : undefined })
             .then(function (response) {
                 if (!response.ok) {
                     throw new Error('HTTP ' + response.status);
@@ -167,28 +205,60 @@
                 return response.text();
             })
             .then(function (html) {
+                if (mine !== seq) {
+                    return; // a newer answer is on its way
+                }
+                inflight = null;
                 apply(new DOMParser().parseFromString(html, 'text/html'), voted);
             })
             .catch(function () {
-                // the list stays as it is; a reload shows the order
+                // cancelled, or the list stays as it is; a reload shows the order
             });
+    }
+
+    // the other tabs of this browser follow: a vote here pings them through localStorage
+    function ping() {
+        try {
+            window.localStorage.setItem(PING, String(Date.now()) + ':' + Math.random());
+        } catch (e) {
+            // storage off: other tabs are brought up to date by their own reload
+        }
     }
 
     // a vote with JavaScript has ended when its form loses data-digg-pending (javascript/digg_vote.js); a vote that
     // fell back to posting the form leaves the page, and the next page is in order
     function watch() {
-        if (!root() || !window.MutationObserver) {
+        if (!window.MutationObserver) {
             return;
         }
         new MutationObserver(function (records) {
             for (var i = 0; i < records.length; i++) {
                 var form = records[i].target;
-                if (records[i].oldValue && !form.hasAttribute('data-digg-pending') && form.closest && form.closest(ROOT)) {
-                    refresh(keyOf(form));
+                if (records[i].oldValue && !form.hasAttribute('data-digg-pending')) {
+                    ping(); // a vote anywhere (a story page too) brings the lists in the other tabs up to date
+                    if (form.closest && form.closest(ROOT)) {
+                        schedule(keyOf(form));
+                    }
                     return;
                 }
             }
         }).observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['data-digg-pending'] });
+        window.addEventListener('storage', function (event) {
+            if (event.key !== PING || !root()) {
+                return;
+            }
+            if (document.hidden) {
+                staleWhileHidden = true;
+            } else {
+                schedule('');
+            }
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && staleWhileHidden && root()) {
+                staleWhileHidden = false;
+                schedule('');
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

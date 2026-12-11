@@ -89,9 +89,9 @@
     color: var(--dw-head);
     font-weight: 600;
 }
-/* widget links; a story line in a widget keeps the colours it has in the lists (front page): its title, vote count
-   and details are styled by the story line, not by the widget (2026-12-11) */
-.digg-widget a:not(.class-story a) { color: var(--dw-link); }
+/* widget links; a story line in a widget, and any digg box (also digg spy's cards), keeps the colours it has in the
+   lists (front page): its title, vote count and details are styled by the story line, not by the widget (2026-12-11) */
+.digg-widget a:not(.class-story a):not(.news-digg a) { color: var(--dw-link); }
 
 /* search box */
 .digg-search-form { margin: 0; }
@@ -276,7 +276,7 @@
     color: var(--dw-orange);
     font-weight: 800;
 }
-.digg-widget .digg-spy-story { color: var(--dw-link); font-size: 1.05rem; font-weight: 600; }
+.digg-widget .digg-spy-story { color: var(--dw-head); font-size: 1.05rem; font-weight: 400; }   /* as a story title in the lists */
 .digg-spy-meta {
     display: flex;
     flex-wrap: wrap;
