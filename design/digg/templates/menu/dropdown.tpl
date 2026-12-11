@@ -12,7 +12,7 @@
      $item_class = array()
      $level_2_items = 0
      $top_level_exclude_items = array( )
-     $level_2_limit = 7
+     $level_2_limit = 20
      $current_node_in_path = first_set($module_result.node_id, 0 )
      $current_node_in_path_2 = first_set($module_result.node_id, 0 )
      $cu_main_id=$current_user.contentobject.main_node_id
