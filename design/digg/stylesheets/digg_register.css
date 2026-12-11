@@ -166,6 +166,7 @@ html[data-digg-theme="dark"] .digg-register {
     background: var( --dgr-error-soft );
     color: var( --dw-ink );
 }
+.digg-register-alert:focus { outline: 3px solid var( --dg-focus ); outline-offset: 2px; }
 .digg-register-alert h2 { margin: 0 0 0.4rem; color: var( --dgr-error ); font-size: 1.05rem; }
 .digg-register-alert ul { margin: 0; padding-left: 1.2rem; }
 .digg-register-alert a { color: var( --dw-link ); }
@@ -274,6 +275,20 @@ html[data-digg-theme="dark"] .digg-register {
     .digg-register .digg-register-switch:checked { background: Highlight; }
 }
 
+/* the kernel's optional kinds of e-mail under digg's own list, and the e-mail confirmation note */
+.digg-register-more { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var( --dw-line ); }
+.digg-register-more-title { margin: 0 0 0.25rem; color: var( --dw-head ); font-weight: bold; }
+.digg-register-more .digg-register-toggle:first-of-type { border-top: 0; }
+.digg-register-note {
+    margin: 0.75rem 0 0;
+    padding: 0.6rem 0.75rem;
+    border-left: 4px solid var( --dw-accent );
+    border-radius: var( --dw-radius-small );
+    background: var( --dw-soft );
+    color: var( --dw-ink );
+    font-size: 0.95rem;
+}
+
 /* the check (captcha) and the buttons */
 .digg-register-submit {
     display: grid;
@@ -307,3 +322,28 @@ html[data-digg-theme="dark"] .digg-register {
     .digg-register-actions,
     .digg-register .digg-register-actions .button { width: 100%; }
 }
+
+/* the page after the sign-up (user/success.tpl) */
+.digg-register-success { max-width: 46rem; }
+.digg-register-result { margin: 0 0 1.25rem; font-size: 1.05rem; color: var( --dw-ink ); }
+.digg-register-result p { margin: 0 0 0.5rem; }
+.digg-register-result p:last-child { margin-bottom: 0; }
+.digg-register-next h2 { margin: 0 0 0.5rem; color: var( --dw-head ); font-size: 1.1rem; }
+.digg-register-next ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.digg-register-next li { margin: 0; padding: 0; background: none; }
+.digg-register-next li::before { content: none; }
+.digg-register-next a { color: var( --dw-link ); }
+.digg-register .digg-register-next a.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: var( --dw-radius-small );
+    background: var( --dw-accent );
+    color: var( --dw-card );
+    font-weight: bold;
+    text-decoration: none;
+}
+.digg-register .digg-register-next a.button:hover { background: var( --dw-accent-hover ); }
+.digg-register .digg-register-next a.button:focus-visible { outline: 3px solid var( --dg-focus ); outline-offset: 2px; }

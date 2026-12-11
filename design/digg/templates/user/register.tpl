@@ -117,10 +117,17 @@
             {include uri='design:user/register_parts/toggle.tpl' attribute=$reg_attribute errors=$reg_errors
                      title='The digg.one mailing list'|i18n( 'design/digg/user/register' )
                      description='News from digg.one and the best stories of the week by e-mail. Every mail has an unsubscribe link.'|i18n( 'design/digg/user/register' )}
+            <p class="digg-register-hint">{'No account needed for the list alone:'|i18n( 'design/digg/user/register' )} <a href={'/contact/newsletter'|ezurl}>{'subscribe on the newsletter page'|i18n( 'design/digg/user/register' )}</a>.</p>
             {else}
             {include uri='design:user/register_parts/toggle.tpl' attribute=$reg_attribute errors=$reg_errors}
             {/if}
         {/foreach}
+        {if and( is_set( $mail_categories ), $mail_categories|count )}
+            {include uri='design:user/register_parts/mail_categories.tpl' categories=$mail_categories}
+        {/if}
+        {if ezini( 'UserSettings', 'VerifyUserType' )|eq( 'email' )}
+        <p class="digg-register-note">{'After you sign up we send you a link to confirm your e-mail address; your account is ready once you open it.'|i18n( 'design/digg/user/register' )}</p>
+        {/if}
     </fieldset>
     {/if}
 
