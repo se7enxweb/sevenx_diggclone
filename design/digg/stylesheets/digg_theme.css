@@ -954,20 +954,42 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
    text and "Show less" when opened (html.digg-intro-open). No animation, so nothing to reduce for reduced motion. */
 .digg-intro-lead,
 .digg-intro-toggle { display: none; }
-html.digg-js .digg-intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
+/* the box spans the whole story column and its row (2026-12-11): the main stylesheet's max-width for short text
+   and the grid cell beside the sidebar made the collapsed line wrap onto three lines; the lead and "Read more" now
+   run as one line of text (the button inline after the words), the opened text keeps a readable line length */
+.class-category > .digg-intro,
+.digg-intro {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    max-width: none;
+    width: auto;
+    box-sizing: border-box;
 }
-html.digg-js .digg-intro-lead { display: block; margin: 0; flex: 0 1 auto; min-width: 0; }
-html.digg-js .digg-intro-text { display: none; flex: 1 1 100%; }
+html.digg-js .digg-intro { display: block; }
+/* the box takes the whole first row above the story list AND the sidebar (2026-12-11): the main stylesheet puts the
+   sidebar in every row of column 2 (grid-row 1 / -1), so a box spanning both columns overlapped "digg.one today";
+   the sidebar and the story list now start in row 2, under the box, collapsed or opened */
+@media only screen and (min-width: 640px) {
+    .class-category:has(> #sidebar):has(> .digg-intro) > #sidebar { grid-row: 2 / -1; }
+    .class-category > .digg-intro { margin-left: 0; margin-right: 0; }
+    .class-category:has(> #sidebar):has(> .digg-intro) > .content-view-children { grid-row: 2; }
+}
+/* phones: the story list's side margin and padding (1rem + 0.5rem) are given back, so the box runs edge to edge
+   like the "What's Digg?" bar above it and the collapsed lead with "Read more" takes two lines at most */
+@media only screen and (max-width: 639px) {
+    .class-category > .digg-intro,
+    .digg-intro { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+html.digg-js .digg-intro-lead { display: inline; margin: 0; }
+html.digg-js .digg-intro-text { display: none; max-width: 72ch; }
 html.digg-js.digg-intro-open .digg-intro-lead { display: none; }
 html.digg-js.digg-intro-open .digg-intro-text { display: block; }
 html.digg-js .digg-intro-toggle {
     display: inline-flex;
     align-items: center;
+    vertical-align: baseline;
     min-height: 44px;
+    margin-left: 0.35rem;
     padding: 0 0.25rem;
     border: 0;
     background: none;
