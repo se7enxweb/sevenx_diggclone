@@ -207,6 +207,22 @@
         });
     }
 
+    // the What's Digg box (parts/whats_digg_sidebar.tpl, 2026-12-10): the whole bar is the button; the same as the
+    // welcome text: html.digg-whats-open, aria-expanded in step, the choice remembered (localStorage "digg-whats")
+    var whatsToggle = document.querySelector('[data-digg-whats-toggle]');
+    if (whatsToggle) {
+        var whatsSync = function () {
+            whatsToggle.setAttribute('aria-expanded', document.documentElement.classList.contains('digg-whats-open') ? 'true' : 'false');
+        };
+        whatsSync();
+        whatsToggle.addEventListener('click', function () {
+            var open = !document.documentElement.classList.contains('digg-whats-open');
+            document.documentElement.classList.toggle('digg-whats-open', open);
+            whatsSync();
+            try { window.localStorage.setItem('digg-whats', open ? 'open' : 'closed'); } catch (e) { /* blocked storage */ }
+        });
+    }
+
     // the member directory, /users/members (2026-12-10): typing filters the cards of this page at once; the form
     // still posts (Find), which looks through all members (diggcat/members redirects to /(filter)/<words>)
     var dmForm = document.querySelector('[data-dm-filter-form]');

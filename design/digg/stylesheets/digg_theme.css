@@ -981,3 +981,42 @@ html.digg-js .digg-intro-toggle:focus-visible { outline: 2px solid var( --dg-foc
 .digg-intro-less,
 html.digg-intro-open .digg-intro-more { display: none; }
 html.digg-intro-open .digg-intro-less { display: inline; }
+
+/* the What's Digg box (parts/whats_digg_sidebar.tpl; owner request 2026-12-10): the whole bar is the button, full
+   width, 44px at least, a chevron that turns; with JavaScript collapsed unless opened (html.digg-whats-open, set
+   before the first paint), without it the text shows. No animation. */
+#whats-digg-sidebar .note-temp-header { display: block; margin: 0; padding: 0; }
+#whats-digg-sidebar .note-temp-toggle.digg-whats-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.5rem 1.2em;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var( --dg-ink );
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+#whats-digg-sidebar .note-temp-toggle.digg-whats-toggle:hover .digg-whats-title { text-decoration: underline; }
+#whats-digg-sidebar .note-temp-toggle.digg-whats-toggle:focus-visible { outline: 2px solid var( --dg-focus ); outline-offset: -2px; }
+.digg-whats-icon {
+    flex: 0 0 auto;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate( 45deg );
+}
+html.digg-js:not(.digg-whats-open) #whats-digg-sidebar .note-temp-copy { display: none; }
+html.digg-js:not(.digg-whats-open) .digg-whats-icon { transform: rotate( -45deg ); }
+html[data-digg-theme="dark"] #whats-digg-sidebar .note-temp-toggle.digg-whats-toggle { background: transparent; color: var( --dg-ink ); }

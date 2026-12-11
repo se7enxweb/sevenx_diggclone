@@ -58,9 +58,13 @@
     // the collapsible welcome text above the story lists (parts/digg_intro.tpl, 2026-12-10): with JavaScript it starts
     // collapsed, or open when this visitor opened it before; set before the first paint, so nothing moves
     root.classList.add('digg-js');
+    // the same for the What's Digg box (parts/whats_digg_sidebar.tpl)
     try {
         if (window.localStorage.getItem('digg-intro') === 'open') {
             root.classList.add('digg-intro-open');
+        }
+        if (window.localStorage.getItem('digg-whats') === 'open') {
+            root.classList.add('digg-whats-open');
         }
     } catch (e) { /* blocked storage: collapsed */ }
     if (mq) {
