@@ -140,7 +140,7 @@
   	 {/cache-block}
          {/foreach}
          {else}
-          No stories here yet, login and <a onclick="{if $node.depth|gt(2)}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if $node.depth|gt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}">submit a story</a> to the "{$node.name|wash}" category of digg.
+          No stories here yet, login and <a onclick="{if $node.depth|gt(2)}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if $node.depth|gt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}">submit a story</a> to the "{$node.name|wash}" category of digg.
          {/if}
          {else}
            {if $children_count}

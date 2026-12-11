@@ -185,7 +185,7 @@ $children_count|attribute(show,1) *}
 
 	  {include name=navigator
               uri='design:navigator/google.tpl'
-              page_uri="https://digg.one"
+              page_uri=""
               item_count=$children_count|sum(-3)
               view_parameters=$view_parameters
               item_limit=$page_limit_navigator}
@@ -266,7 +266,7 @@ $children_count|attribute(show,1) *}
     </div>
     
     <div class="notice-more">
-     Looking for more? Try submitting a new story to digg's <a href="{if $node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}">categories</a> section which will apear in the <a href="/all/upcoming">upcoming</a> section for voting to begin!
+     Looking for more? Try submitting a new story to digg's <a href="{if $node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}">categories</a> section which will apear in the <a href="/all/upcoming">upcoming</a> section for voting to begin!
     </div>
 
 {*
@@ -278,7 +278,7 @@ $children_count|attribute(show,1) *}
 *}
      {include name=navigator
               uri='design:navigator/google.tpl'
-              page_uri="https://digg.one"
+              page_uri=""
               item_count=$children_count|sum(-3)
               view_parameters=$view_parameters
               item_limit=$page_limit_navigator}

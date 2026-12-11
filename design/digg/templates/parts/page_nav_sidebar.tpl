@@ -6,9 +6,9 @@
 
 <ul class="main-menu">
 {*
-  <li id="main-submit"><a onclick="{if $current_node.depth|le(2)}document.getElementById('btn-submit').click(); return false;{/if}" href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}">navigate to a category and submit a new story</a></li>
+  <li id="main-submit"><a onclick="{if $current_node.depth|le(2)}document.getElementById('btn-submit').click(); return false;{/if}" href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}">navigate to a category and submit a new story</a></li>
 *}
-<li id="main-submit"><a onclick="{if and( $current_node.node_id|ne( 277 ), $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if and( $current_node.node_id|ne( 277 ), $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}https://digg.one/#submit{else}https://digg.one/c#select-a-category-first{/if}">navigate to a category and submit a new story</a></li>
+<li id="main-submit"><a onclick="{if and( $current_node.node_id|ne( 277 ), $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}document.getElementById('btn-submit').click(); return false;{else}{/if}" href="{if and( $current_node.node_id|ne( 277 ), $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}{'/'|ezurl( 'no' )}#submit{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}">navigate to a category and submit a new story</a></li>
 
 <li class="side-boxed"><div class="boxed">
 <div>
@@ -22,7 +22,7 @@
 {* $categories|attribute(show,1) *}
 
 <ul class="column-list">
-          <li><a href="https://digg.one/c">all</a></li>
+          <li><a href={'/c'|ezurl}>all</a></li>
 
 	  {foreach $categories as $category}
               <li><a href={$category.url_alias|ezurl()}>{$category.name}</a></li>
@@ -35,18 +35,18 @@
          <span id="bubble">digg&nbsp;podcast:<a href="http://web.archive.org/web/20051102024325/http://phobos.apple.com/WebObjects/MZStore.woa/wa/viewPodcast?id=76140881&amp;s=143441" id="p1">itunes</a> <a href="http://web.archive.org/web/20051102024325/http://odeo.com/channel/4565/view" id="p2">odeo</a> <a href="http://web.archive.org/web/20051102024325/http://feeds.feedburner.com/diggnation" id="p3">feed</a></span></li> *}
 
 {*
-<li><a href="https://digg.one/c/jshomepageedit">add digg news to your site</a></li>
-<li><a href="https://digg.one/spy">digg spy</a></li>
+<li><a href={'/c/jshomepageedit'|ezurl}>add digg news to your site</a></li>
+<li><a href={'/spy'|ezurl}>digg spy</a></li>
 *}
 
-	<li><a href="https://digg.one/spy">digg spy</a></li>
-	<li><a href="https://digg.one/tools/top-stories">top stories</a></li>
-	<li><a href="https://digg.one/tools/top-users">top users</a></li>
-	<li><a href="https://digg.one/content/search">search</a></li>
-	<li><a href="https://digg.one/c/news">digg news</a></li>
-	<li><a href="https://digg.one/contact/bug-report">report a website bug</a></li>
+	<li><a href={'/spy'|ezurl}>digg spy</a></li>
+	<li><a href={'/tools/top-stories'|ezurl}>top stories</a></li>
+	<li><a href={'/tools/top-users'|ezurl}>top users</a></li>
+	<li><a href={'/content/search'|ezurl}>search</a></li>
+	<li><a href={'/c/news'|ezurl}>digg news</a></li>
+	<li><a href={'/contact/bug-report'|ezurl}>report a website bug</a></li>
 
 </ul>
 
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in Atom <img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
+<a href={'/rss/feed/digg'|ezurl} class="rss">front page stories in Atom <img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
 </div>

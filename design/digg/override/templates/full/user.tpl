@@ -37,11 +37,11 @@ google_color_text = "666666";
          <p>
     	 <div id="sidebar"><div class="note-temp" id="note-temp">
 	 <p><strong>What's Digg?</strong>
-	 Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href="https://digg.one/about">Learn more</a>.</p>
+	 Digg is a technology news website that employs non-hierarchical editorial control. With digg, users submit stories for review, but rather than allowing an editor to decide which stories go on the homepage, the users do. <a href={'/about'|ezurl}>Learn more</a>.</p>
 	 </div>
-	 <ul class="main-menu"><li id="main-digg"><a href="https://digg.one/all/upcoming">Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
+	 <ul class="main-menu"><li id="main-digg"><a href={'/all/upcoming'|ezurl}>Click "digg it" on stories to upvote! <img src={"digg/digger.png"|ezimage()} alt="" width="40" height="40"></a></li>
 
-	 <li id="main-submit"><a onclick="document.getElementById('btn-submit').click(); return false;" href="https://digg.one/submit">navigate to a category and submit a new story</a></li>
+	 <li id="main-submit"><a onclick="document.getElementById('btn-submit').click(); return false;" href="{'/submit'|ezurl( 'no' )}">navigate to a category and submit a new story</a></li>
 	 <li class="side-boxed"><div class="boxed">
 
 <div>
@@ -49,44 +49,44 @@ google_color_text = "666666";
 <span>categories for stories:</span>
 
 <ul class="column-list">
-          <li><a href="https://digg.one/c">all</a></li>
+          <li><a href={'/c'|ezurl}>all</a></li>
 
-          <li><a href="https://digg.one/c/news">news</a></li>
-	  <li><a href="https://digg.one/c/apple">apple</a></li>
-	  <li><a href="https://digg.one/c/deals">deals</a></li>
-	  <li><a href="https://digg.one/c/design">design</a></li>
-	  <li><a href="https://digg.one/c/exponential">exponential</a></li>
-	  <li><a href="https://digg.one/c/gaming">gaming</a></li>
-	  <li><a href="https://digg.one/c/hardware">hardware</a></li>
-	  <li><a href="https://digg.one/c/images">images</a></li>
-	  <li><a href="https://digg.one/c/links">links</a></li>
-	  <li><a href="https://digg.one/c/linux-unix">linux/unix</a></li>
-	  <li><a href="https://digg.one/c/mods">mods</a></li>
-	  <li><a href="https://digg.one/c/movies">movies</a></li>
-	  <li><a href="https://digg.one/c/music">music</a></li>
-	  <li><a href="https://digg.one/c/programming">programming</a></li>
-	  <li><a href="https://digg.one/c/robots">robots</a></li>
-	  <li><a href="https://digg.one/c/science">science</a></li>
-	  <li><a href="https://digg.one/c/security">security</a></li>
-	  <li><a href="https://digg.one/c/software">software</a></li>
-	  <li><a href="https://digg.one/c/technology">technology</a></li>
+          <li><a href={'/c/news'|ezurl}>news</a></li>
+	  <li><a href={'/c/apple'|ezurl}>apple</a></li>
+	  <li><a href={'/c/deals'|ezurl}>deals</a></li>
+	  <li><a href={'/c/design'|ezurl}>design</a></li>
+	  <li><a href={'/c/exponential'|ezurl}>exponential</a></li>
+	  <li><a href={'/c/gaming'|ezurl}>gaming</a></li>
+	  <li><a href={'/c/hardware'|ezurl}>hardware</a></li>
+	  <li><a href={'/c/images'|ezurl}>images</a></li>
+	  <li><a href={'/c/links'|ezurl}>links</a></li>
+	  <li><a href={'/c/linux-unix'|ezurl}>linux/unix</a></li>
+	  <li><a href={'/c/mods'|ezurl}>mods</a></li>
+	  <li><a href={'/c/movies'|ezurl}>movies</a></li>
+	  <li><a href={'/c/music'|ezurl}>music</a></li>
+	  <li><a href={'/c/programming'|ezurl}>programming</a></li>
+	  <li><a href={'/c/robots'|ezurl}>robots</a></li>
+	  <li><a href={'/c/science'|ezurl}>science</a></li>
+	  <li><a href={'/c/security'|ezurl}>security</a></li>
+	  <li><a href={'/c/software'|ezurl}>software</a></li>
+	  <li><a href={'/c/technology'|ezurl}>technology</a></li>
          </ul><br class="dc-clear"></div></div></li>
 {*	 <li class="menu-item">
 	 <span id="bubble">digg&nbsp;podcast:<a href="http://web.archive.org/web/20051102024325/http://phobos.apple.com/WebObjects/MZStore.woa/wa/viewPodcast?id=76140881&amp;s=143441" id="p1">itunes</a> <a href="http://web.archive.org/web/20051102024325/http://odeo.com/channel/4565/view" id="p2">odeo</a> <a href="http://web.archive.org/web/20051102024325/http://feeds.feedburner.com/diggnation" id="p3">feed</a></span></li> *}
 
 {*
-<li><a href="https://digg.one/c/jshomepageedit">add digg news to your site</a></li>
-<li><a href="https://digg.one/spy">digg spy</a></li>
+<li><a href={'/c/jshomepageedit'|ezurl}>add digg news to your site</a></li>
+<li><a href={'/spy'|ezurl}>digg spy</a></li>
 *}
-<li><a href="https://digg.one/spy">digg spy</a></li>
-<li><a href="https://digg.one/topstories">top stories</a></li>
-<li><a href="https://digg.one/topusers">top users</a></li>
-<li><a href="https://digg.one/content/search">search</a></li>
-<li><a href="https://digg.one/c/news">digg news</a></li>
-<li><a href="https://digg.one/c/content/contact-form">report a website bug</a></li>
+<li><a href={'/spy'|ezurl}>digg spy</a></li>
+<li><a href={'/topstories'|ezurl}>top stories</a></li>
+<li><a href={'/topusers'|ezurl}>top users</a></li>
+<li><a href={'/content/search'|ezurl}>search</a></li>
+<li><a href={'/c/news'|ezurl}>digg news</a></li>
+<li><a href={'/c/content/contact-form'|ezurl}>report a website bug</a></li>
 </ul>
 
-<a href="https://digg.one/rss/feed/digg" class="rss">front page stories in Atom<img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
+<a href={'/rss/feed/digg'|ezurl} class="rss">front page stories in Atom<img src={"digg/atom.gif"|ezimage()} alt="Atom" width="29" height="14"></a>
 </div>
 
     	 <div class="attribute-short">

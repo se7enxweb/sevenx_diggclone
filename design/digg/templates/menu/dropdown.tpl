@@ -76,10 +76,10 @@
                     <a {if eq( $ui_context, 'browse' )} href=
                                                         {concat("content/browse/", $item.node_id)|ezurl}
                                                         {else}
-                                                        href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}"
+                                                        href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}"
                         {if and( is_set( $item.data_map.open_in_new_window ), $item.data_map.open_in_new_window.data_int )}
                             target="_blank" {/if} {/if} {if $pagedata.is_edit} onclick="return false;" {else}
-                        onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://digg.one/c#select-a-category-first';{/if}"
+                        onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = '{'/c'|ezurl( 'no' )}#select-a-category-first';{/if}"
                     {/if} title="{$item.data_map.location.data_text|wash}" {if $item_class}class="dropdown-link dropdown-folder" {/if}
                           rel={$item.url_alias|ezurl}>submit story</a>
                     <button type="button" class="dropdown-toggle" aria-label="dropdown toggle button"></button>
@@ -98,7 +98,7 @@
                                         <input type="hidden" name="ClassID" value="47" />
                                     {/if}
                                     <input type="submit" name="NewButton" value="Submit" id="btn-submit" hidden />
-                                    <a href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://digg.one/c#select-a-category-first';{/if}"{/if}>post story</a>
+                                    <a href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = '{'/c'|ezurl( 'no' )}#select-a-category-first';{/if}"{/if}>post story</a>
                                 </form>
                             </li>
                             <li>
@@ -112,7 +112,7 @@
                                         <input type="hidden" name="ClassID" value="47" />
                                     {/if}
                                     <input type="submit" name="NewButton" value="Submit" id="btn-image-submit" hidden />
-                                    <a href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-image-submit').click();{else}window.location.href = 'https://digg.one/c#select-a-category-first';{/if}"{/if}>post image</a>
+                                    <a href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-image-submit').click();{else}window.location.href = '{'/c'|ezurl( 'no' )}#select-a-category-first';{/if}"{/if}>post image</a>
                                 </form>
                             </li>
                             <li>
@@ -122,7 +122,7 @@
                                     <input type="hidden" name="NodeID" value="{$current_node_id}" />
                                     <input type="hidden" name="ClassID" value="50" />
                                     <input type="submit" name="NewButton" value="Submit" id="btn-youtube-submit" hidden />
-                                    <a href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-youtube-submit').click();{else}window.location.href = 'https://digg.one/c#select-a-category-first';{/if}"{/if}>post youtube</a>
+                                    <a href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-youtube-submit').click();{else}window.location.href = '{'/c'|ezurl( 'no' )}#select-a-category-first';{/if}"{/if}>post youtube</a>
                                 </form>
                             </li>
                             <li>
@@ -132,7 +132,7 @@
                                     <input type="hidden" name="NodeID" value="{$current_node_id}" />
                                     <input type="hidden" name="ClassID" value="51" />
                                     <input type="submit" name="NewButton" value="Submit" id="btn-instagram-submit" hidden />
-                                    <a href="{if $current_node.depth|lt(2)}https://digg.one/submit{else}https://digg.one/c#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-instagram-submit').click();{else}window.location.href = 'https://digg.one/c#select-a-category-first';{/if}"{/if}>post instagram</a>
+                                    <a href="{if $current_node.depth|lt(2)}{'/submit'|ezurl( 'no' )}{else}{'/c'|ezurl( 'no' )}#select-a-category-first{/if}" role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"{else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-instagram-submit').click();{else}window.location.href = '{'/c'|ezurl( 'no' )}#select-a-category-first';{/if}"{/if}>post instagram</a>
                                 </form>
                             </li>
                         </ul>
