@@ -49,7 +49,7 @@ class sevenxDiggCloneCategoryFollow extends eZPersistentObject
     public static function countsByNode()
     {
         $counts = array();
-        $rows = eZPersistentObject::fetchObjectList( self::definition(), array( 'node_id' ), null, null, null, false, array( 'node_id' ),
+        $rows = eZPersistentObject::fetchObjectList( self::definition(), array( 'node_id' ), null, array( 'node_id' => 'asc' ), null, false, array( 'node_id' ),
                                                      array( array( 'operation' => 'COUNT( * )', 'name' => 'n' ) ) );
         foreach ( (array)$rows as $row )
             $counts[(int)$row['node_id']] = (int)$row['n'];

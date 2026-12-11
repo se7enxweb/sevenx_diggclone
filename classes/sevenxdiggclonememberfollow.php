@@ -49,7 +49,7 @@ class sevenxDiggCloneMemberFollow extends eZPersistentObject
     public static function countsByMember()
     {
         $counts = array();
-        $rows = eZPersistentObject::fetchObjectList( self::definition(), array( 'member_id' ), null, null, null, false, array( 'member_id' ),
+        $rows = eZPersistentObject::fetchObjectList( self::definition(), array( 'member_id' ), null, array( 'member_id' => 'asc' ), null, false, array( 'member_id' ),
                                                      array( array( 'operation' => 'COUNT( * )', 'name' => 'n' ) ) );
         foreach ( (array)$rows as $row )
             $counts[(int)$row['member_id']] = (int)$row['n'];
