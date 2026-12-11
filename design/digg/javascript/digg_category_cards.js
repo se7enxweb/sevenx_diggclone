@@ -108,6 +108,60 @@
         }
     }
 
+    // the sitemap, content/view/sitemap/2 (2026-12-10): typing hides the links whose text does not match, and the
+    // groups left without a link (a group whose title matches keeps every link); clearing shows everything again
+    var smForm = document.querySelector('[data-sm-filter-form]');
+    var smGroups = document.querySelector('[data-sm-groups]');
+    if (smForm && smGroups) {
+        var smInput = smForm.querySelector('[data-sm-filter-input]');
+        var smStatus = smForm.querySelector('[data-sm-filter-status]');
+        var smNone = document.querySelector('[data-sm-none]');
+        var groups = smGroups.querySelectorAll('[data-sm-group]');
+        var smApply = function () {
+            var words = smInput.value.toLowerCase().split(/\s+/).filter(function (w) { return w !== ''; });
+            var has = function (text) {
+                for (var j = 0; j < words.length; j++) {
+                    if (text.indexOf(words[j]) === -1) {
+                        return false;
+                    }
+                }
+                return true;
+            };
+            var shownLinks = 0;
+            var allLinks = 0;
+            var shownGroups = 0;
+            for (var g = 0; g < groups.length; g++) {
+                var title = groups[g].querySelector('h2');
+                var own = words.length > 0 && has((title ? title.textContent : '').toLowerCase());
+                var items = groups[g].querySelectorAll('li');
+                var hits = 0;
+                for (var i = 0; i < items.length; i++) {
+                    var hit = !words.length || own || has(items[i].textContent.toLowerCase());
+                    items[i].hidden = !hit;
+                    if (hit) {
+                        hits++;
+                    }
+                }
+                allLinks += items.length;
+                shownLinks += hits;
+                groups[g].hidden = words.length > 0 && !own && hits === 0;
+                if (!groups[g].hidden) {
+                    shownGroups++;
+                }
+            }
+            if (smNone) {
+                smNone.hidden = shownGroups > 0;
+            }
+            smStatus.textContent = words.length ? shownLinks + ' of ' + allLinks + ' links' : '';
+        };
+        smForm.hidden = false;
+        smForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            smApply();
+        });
+        smInput.addEventListener('input', smApply);
+    }
+
     // the member directory, /users/members (2026-12-10): typing filters the cards of this page at once; the form
     // still posts (Find), which looks through all members (diggcat/members redirects to /(filter)/<words>)
     var dmForm = document.querySelector('[data-dm-filter-form]');

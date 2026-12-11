@@ -698,3 +698,120 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
 /* the summary's wrapper in the story lines (exp-no-outline: left out of the page outline, 1.1.5) draws no box, so
    the summary's paragraphs keep the spacing they had without it */
 .news-body > .exp-no-outline { display: contents; }
+
+/* the sitemap, content/view/sitemap/2 (node/view/sitemap.tpl; owner request 2026-12-10): the page head and every
+   group are .digg-widget boxes of digg_widgets.css (its tokens, light and dark); groups in columns that scan well, the
+   categories in several columns, counts beside the titles. */
+.digg-sitemap .digg-sitemap-head { margin-bottom: 1.25rem; }
+.digg-sitemap-groups {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( 15rem, 1fr ) );
+    gap: 0 1.25rem;
+    align-items: start;
+}
+.digg-sitemap-group--wide { grid-column: 1 / -1; }
+.digg-sitemap .digg-sitemap-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+}
+.digg-sitemap .digg-sitemap-title a { color: var( --dw-head ); text-decoration: none; }
+.digg-sitemap .digg-sitemap-title a:hover { text-decoration: underline; }
+.digg-sitemap-count {
+    display: inline-block;
+    min-width: 1.75rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var( --dw-line );
+    border-radius: 999px;
+    background: var( --dw-card );
+    color: var( --dw-muted );
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+.digg-sitemap-list {
+    margin: 0;
+    list-style: none;
+}
+.digg-sitemap-list li {
+    margin: 0;
+    padding: 0;
+    background: none;
+    list-style: none;
+}
+.digg-sitemap-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var( --dw-link );
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+.digg-sitemap-list a:hover { text-decoration: underline; }
+.digg-sitemap a:focus-visible {
+    outline: 2px solid var( --dg-focus );
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.digg-sitemap-note {
+    margin-left: 0.35rem;
+    color: var( --dw-muted );
+    font-size: 0.8rem;
+}
+.digg-sitemap-list--columns { columns: 11rem auto; column-gap: 1.5rem; }
+.digg-sitemap-list--columns li { break-inside: avoid; }
+@media only screen and ( max-width: 639px ) {
+    .digg-sitemap-groups { grid-template-columns: minmax( 0, 1fr ); }
+    .digg-sitemap-list--columns { columns: 2; column-gap: 1rem; }
+    .digg-sitemap-list a { min-height: 2.75rem; }
+}
+/* sitemap wave 3: the jump list to the groups and the filter box */
+.digg-sitemap-tools { display: grid; gap: 0.75rem; }
+.digg-sitemap-jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.digg-sitemap-jump li { margin: 0; padding: 0; background: none; list-style: none; }
+.digg-sitemap-jump li::marker { content: none; }
+.digg-sitemap-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 1px solid var( --dw-line );
+    border-radius: 999px;
+    background: var( --dw-soft );
+    color: var( --dw-link );
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.digg-sitemap-jump a:hover { border-color: var( --dw-link ); }
+.digg-sitemap-filter { display: grid; gap: 0.35rem; max-width: 28rem; margin: 0; }
+.digg-sitemap-filter[hidden] { display: none; }
+.digg-sitemap-filter-label { color: var( --dw-ink ); font-size: 0.875rem; font-weight: 600; }
+.digg-sitemap-filter-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var( --dw-field );
+    border-radius: var( --dw-radius-small );
+    background: var( --dw-card );
+    color: var( --dw-ink );
+    font: inherit;
+}
+.digg-sitemap-filter-input:focus-visible { outline: 2px solid var( --dg-focus ); outline-offset: 2px; }
+.digg-sitemap-filter-status { min-height: 1.2em; margin: 0; color: var( --dw-muted ); font-size: 0.85rem; }
+.digg-sitemap-group[hidden],
+.digg-sitemap-list li[hidden],
+.digg-sitemap-none[hidden] { display: none; }
+.digg-sitemap-none { color: var( --dw-muted ); }
+.digg-sitemap-group { scroll-margin-top: 5rem; }
+@media only screen and ( max-width: 639px ) {
+    .digg-sitemap-jump a { min-height: 2.75rem; }
+}
