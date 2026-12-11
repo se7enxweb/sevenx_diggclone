@@ -1152,3 +1152,7 @@ html[data-digg-theme="dark"][data-digg-accent="red"] .dc-scope {
     --dw-head: #fee2e2; --dw-accent: #b91c1c; --dw-accent-hover: #dc2626; --dw-link: #fca5a5;
     --dc-link: #fca5a5; --dc-head: #fee2e2; --dc-button: #b91c1c; --dc-button-hover: #dc2626; --dc-focus: #fca5a5;
 }
+
+/* the login form's "forgot password" link (user/login.tpl, 2026-12-11): below the buttons, the link colour of the
+   page (light and dark come from the page's link rules) */
+.user-login .digg-login-forgot { margin: var( --dg-space-m ) 0 0; }

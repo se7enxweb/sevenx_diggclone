@@ -81,9 +81,9 @@
 <p class="feedback" data-exp-passkey-status="1" role="status" aria-live="polite" hidden="hidden"></p>
 {/if}
 
-{if ezini( 'SiteSettings', 'LoginPage' )|eq( 'custom' )}
-    <p><a href={'/user/forgotpassword'|ezurl}>{'Forgot your password?'|i18n( 'design/ezwebin/user/login' )}</a></p>
-{/if}
+{* a new password by e-mail, the same entry as the header Account menu's (owner request 2026-12-11): always shown,
+   a plain link, so it works without JavaScript *}
+<p class="digg-login-forgot"><a href={'/user/forgotpassword'|ezurl}>{'forgot password'|i18n( 'design/digg/menu' )}</a></p>
 
 <input type="hidden" name="RedirectURI" value="{$User:redirect_uri|wash}" />
 
