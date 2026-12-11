@@ -7,13 +7,19 @@
  * Copyright (C) 1998 - 2026 7x and the Exponential Foundation. GNU General Public License v2.0 (or any later version).
  */
 .class-folder .attribute-long table {
+    display: table;
     width: 100%;
+    table-layout: auto;
     margin: 0.75rem 0 1.25rem;
     border-collapse: collapse;
     border: 1px solid var( --dg-line );
 }
+.class-folder .attribute-long tr {
+    display: table-row;
+}
 .class-folder .attribute-long th,
 .class-folder .attribute-long td {
+    display: table-cell;
     padding: 0.5rem 0.75rem;
     border: 1px solid var( --dg-line );
     text-align: left;
@@ -75,7 +81,9 @@
     list-style: none;
 }
 .clone-nav .clone-nav-list li {
-    padding: 0.25rem 0;
+    margin: 0;
+    padding: 0.3rem 0;
+    list-style: none;
 }
 .clone-nav .clone-nav-list .current a {
     font-weight: bold;
