@@ -1,0 +1,44 @@
+/*
+ * Design clone (sevenx_diggclone 1.1.12): the diggClone project portal, clone.digg.one.
+ * Only what the portal's pages need on top of the design digg (tables and code blocks in the pages' rich text). Colours
+ * come from the design digg's tokens (stylesheets/digg_theme.css, --dg-*), which carry their dark values, so light and
+ * dark mode both follow the switch in the header.
+ *
+ * Copyright (C) 1998 - 2026 7x and the Exponential Foundation. GNU General Public License v2.0 (or any later version).
+ */
+.class-folder .attribute-long table {
+    width: 100%;
+    margin: 0.75rem 0 1.25rem;
+    border-collapse: collapse;
+    border: 1px solid var( --dg-line );
+}
+.class-folder .attribute-long th,
+.class-folder .attribute-long td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var( --dg-line );
+    text-align: left;
+    vertical-align: top;
+    color: var( --dg-ink );
+}
+.class-folder .attribute-long th {
+    background: var( --dg-surface-2 );
+}
+.class-folder .attribute-long th p,
+.class-folder .attribute-long td p {
+    margin: 0;
+}
+.class-folder .attribute-long pre {
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    background: var( --dg-surface-2 );
+    border: 1px solid var( --dg-line );
+    color: var( --dg-ink );
+    white-space: pre;
+}
+.class-folder .attribute-long h2,
+.class-folder .attribute-long h3 {
+    margin-top: 1.5rem;
+}
+.clone-footer .poweredby-text {
+    margin-top: 0.5rem;
+}
