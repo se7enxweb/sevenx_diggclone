@@ -116,7 +116,10 @@
 </section>
 
 {if $node.object.data_map.show_children.data_int}
-<section class="digg-widget digg-widget-stories" aria-label="Stories">
+{* the list's own heading, for screen readers and the page outline (1.1.5): without it the OPML outline took the
+   first story's title as the title of the whole list *}
+<section class="digg-widget digg-widget-stories" aria-labelledby="digg-stories-title">
+    <h2 class="digg-widget-sr" id="digg-stories-title" data-anchor="off">Stories</h2>
     <div class="digg-widget-footer">
     {include name=navigator
              uri='design:navigator/google.tpl'

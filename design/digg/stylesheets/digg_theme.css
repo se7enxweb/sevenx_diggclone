@@ -695,3 +695,6 @@ html[data-digg-theme="dark"] .digg-shot figcaption { color: var( --dg-muted ); }
    "Looking for more?" note, the page numbers) is its own item now instead of part of the last story, and keeps its
    place after the list with the same order as the stories; the sidebar stays last. */
 .class-category > :not(#sidebar) { order: 1; }
+/* the summary's wrapper in the story lines (exp-no-outline: left out of the page outline, 1.1.5) draws no box, so
+   the summary's paragraphs keep the spacing they had without it */
+.news-body > .exp-no-outline { display: contents; }
