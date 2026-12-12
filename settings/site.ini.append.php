@@ -1,7 +1,8 @@
 <?php /* #?ini charset="utf8"?
 
-//[TemplateSettings]
-//ExtensionAutoloadPath[]=sevenx_diggclone
+# diggclone_vote_counts and diggclone_page_state (autoloads/eztemplateautoload.php)
+[TemplateSettings]
+ExtensionAutoloadPath[]=sevenx_diggclone
 
 //[RegionalSettings]
 //TranslationExtensions[]=sevenx_diggclone

@@ -128,6 +128,21 @@ Optional. Clear eZ Publish Platform / eZ Publish Legacy caches (Required).
     php ./bin/php/ezcache.php --clear-all;
 
 
+### Pages shared by members with the same roles
+
+The digg design keeps its story lists, story pages and header in cache-blocks keyed on the reader's roles and
+signed-in state, never on the member. What differs per member is written as markers and filled in for the reader on
+every request by two template operators (`autoloads/`, `classes/diggclonepagestate.php`):
+
+- `$nodes|diggclone_vote_counts` gives object id => digg count for a whole story list with one query;
+- `$html|diggclone_page_state` keeps, for every vote widget (`content/datatype/collect/ezdiggboxoption.tpl`), the form
+  that fits the reader (one query for the page), and fills in the member's own header links. The pagelayout applies it
+  to the header and to the module result, outside every cache-block.
+
+Full views are kept 5 minutes for anonymous readers and not at all for signed-in ones. `php tests/page-state.php`
+checks the markers without a database.
+
+
 Usage
 =====
 
