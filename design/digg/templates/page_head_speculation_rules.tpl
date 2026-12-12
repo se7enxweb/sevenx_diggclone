@@ -4,22 +4,22 @@
    without it. Same settings: Enabled, Mode (prefetch|prerender), Eagerness, ExcludeSiteAccesses[], ExcludePaths[]
    (each "/..." pattern also behind any prefix), ExcludeSelectors[]; a list the settings do not have is the kernel's
    default, written out below. Include it in the <head>, outside any cache-block that signed-in and anonymous visitors
-   share. ezini() is read when the template is compiled: after a settings change clear the template cache
-   (--clear-id=template), then template-block. Documentation: doc/eng-us/features/6.0/speculation-rules.md (kernel). *}
-{if ezini_hasvariable( 'SpeculationSettings', 'Enabled', 'site.ini' )}
-{if and( ezini( 'SpeculationSettings', 'Enabled', 'site.ini' )|eq( 'true' ), fetch( 'user', 'current_user' ).is_logged_in|not )}
-{def $sr_login = cond( ezini_hasvariable( 'SiteAccessSettings', 'RequireUserLogin', 'site.ini' ), ezini( 'SiteAccessSettings', 'RequireUserLogin', 'site.ini' ), 'false' )
-     $sr_skip = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludeSiteAccesses', 'site.ini' ), ezini( 'SpeculationSettings', 'ExcludeSiteAccesses', 'site.ini' ), array( 'admin', 'edit' ) )
+   share. Every setting is read when the page is made (ezini() with its dynamic flag), never baked into the compiled
+   template, so each siteaccess reads its own. Documentation: doc/eng-us/features/6.0/speculation-rules.md (kernel). *}
+{if ezini_hasvariable( 'SpeculationSettings', 'Enabled', 'site.ini', false(), true() )}
+{if and( ezini( 'SpeculationSettings', 'Enabled', 'site.ini', false(), true() )|eq( 'true' ), fetch( 'user', 'current_user' ).is_logged_in|not )}
+{def $sr_login = cond( ezini_hasvariable( 'SiteAccessSettings', 'RequireUserLogin', 'site.ini', false(), true() ), ezini( 'SiteAccessSettings', 'RequireUserLogin', 'site.ini', false(), true() ), 'false' )
+     $sr_skip = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludeSiteAccesses', 'site.ini', false(), true() ), ezini( 'SpeculationSettings', 'ExcludeSiteAccesses', 'site.ini', false(), true() ), array( 'admin', 'edit' ) )
      $sr_name = cond( and( is_set( $access_type ), is_set( $access_type.name ) ), $access_type.name, '' )}
 {if and( $sr_login|ne( 'true' ), $sr_skip|contains( $sr_name )|not )}
-{def $sr_mode = cond( ezini_hasvariable( 'SpeculationSettings', 'Mode', 'site.ini' ), ezini( 'SpeculationSettings', 'Mode', 'site.ini' )|trim|downcase, 'prefetch' )
-     $sr_eager = cond( ezini_hasvariable( 'SpeculationSettings', 'Eagerness', 'site.ini' ), ezini( 'SpeculationSettings', 'Eagerness', 'site.ini' )|trim|downcase, 'moderate' )
-     $sr_given = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludePaths', 'site.ini' ), ezini( 'SpeculationSettings', 'ExcludePaths', 'site.ini' ),
+{def $sr_mode = cond( ezini_hasvariable( 'SpeculationSettings', 'Mode', 'site.ini', false(), true() ), ezini( 'SpeculationSettings', 'Mode', 'site.ini', false(), true() )|trim|downcase, 'prefetch' )
+     $sr_eager = cond( ezini_hasvariable( 'SpeculationSettings', 'Eagerness', 'site.ini', false(), true() ), ezini( 'SpeculationSettings', 'Eagerness', 'site.ini', false(), true() )|trim|downcase, 'moderate' )
+     $sr_given = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludePaths', 'site.ini', false(), true() ), ezini( 'SpeculationSettings', 'ExcludePaths', 'site.ini', false(), true() ),
                        array( '/user/*', '/*logout*', '/*login*', '/*register*', '/content/edit/*', '/content/action*', '/content/download/*',
                               '/content/collectedinfo/*', '/content/tipafriend/*', '/content/removeobject*', '/content/bookmark*', '/shop/*',
                               '/notification/*', '/layout/*', '/ezjscore/*', '/var/*', '/admin', '/admin/*', '/edit', '/edit/*',
                               '/*vote*', '/*digg*', '/*collect*', '/*action*' ) )
-     $sr_given_sel = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludeSelectors', 'site.ini' ), ezini( 'SpeculationSettings', 'ExcludeSelectors', 'site.ini' ),
+     $sr_given_sel = cond( ezini_hasvariable( 'SpeculationSettings', 'ExcludeSelectors', 'site.ini', false(), true() ), ezini( 'SpeculationSettings', 'ExcludeSelectors', 'site.ini', false(), true() ),
                            array( '[rel~=nofollow]', '[data-no-prefetch]', '[download]', '[href*="?"]', 'form *', '[onclick]' ) )
      $sr_selectors = array()
      $sr_paths = array()
