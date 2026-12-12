@@ -1,9 +1,10 @@
 {* Story - Full view *}
 
 {*def    $image_variation=ezini( 'LightboxSettings' , 'FullImageSize' , 'lightbox.ini' )*}
-{* the same page for every anonymous reader: kept 5 minutes; signed-in readers get their own header links and
-   vote buttons (pagelayout), so their pages are never kept in a copy shared by a role *}
-{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}0{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
+{* view cache per set of roles: the page holds no member's data (the pagelayout fills in the reader's header links and
+   vote buttons after the cache), so signed-in readers share it like anonymous ones; a vote clears it (sevenx_digg).
+   Anonymous readers' copy is kept 5 minutes, signed-in readers' an hour *}
+{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}3600{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
 {* One cache-block per item and set of roles, never per member: the vote buttons are fitted to the reader by the
    pagelayout (diggclone_page_state). Renewed by new content, by any vote (vote_version) and after an hour. *}
 {cache-block keys=array( 'dc-full-instagram-video', $node.node_id, $node.object.modified, $node.modified_subnode, fetch( 'contextual', 'vote_version' ),

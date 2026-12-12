@@ -139,7 +139,8 @@ every request by two template operators (`autoloads/`, `classes/diggclonepagesta
   that fits the reader (one query for the page), and fills in the member's own header links. The pagelayout applies it
   to the header and to the module result, outside every cache-block.
 
-Full views are kept 5 minutes for anonymous readers and not at all for signed-in ones. `php tests/page-state.php`
+Full views are kept in the view cache per set of roles: 5 minutes for anonymous readers, an hour for signed-in ones
+(a vote clears them). `php tests/page-state.php`
 checks the markers without a database.
 
 
