@@ -33,13 +33,10 @@
 {if $pagedesign_class.object_count|eq( 0 )|not}{set $pagedesign = $pagedesign_class.object_list[1]}{/if}{if is_set( $module_result.content_info )}{set $content_info = $module_result.content_info}{/if}
 
     {include uri='design:page_head.tpl'}
-    <!-- google fonts  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" >
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
-      rel="stylesheet"
-    >
+    {* Open Sans and Roboto are served with the design (stylesheets/fonts/, SIL Open Font License; under stylesheets/ because the rewrite rules serve design files only from such folders, @font-face with font-display: swap in
+       digg_theme.css), no request to Google; the Latin part of the body font is preloaded so the text does not wait for
+       the stylesheet. (Inter was loaded here but no stylesheet used it.) *}
+    <link rel="preload" href={"stylesheets/fonts/open-sans/open-sans-latin-var.woff2"|ezdesign} as="font" type="font/woff2" crossorigin>
     {*<!-- splide -->
     <link rel="stylesheet" href={"javascript/splide/css/splide.min.css"|ezdesign()} >*}
     <!-- custom styles -->

@@ -1,5 +1,5 @@
 /* google fonts */
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap");
+/* Open Sans and Roboto are served with the design (stylesheets/fonts/, @font-face in digg_theme.css), not by Google */
 
 /*========== document root: START ==========*/
 :root {
