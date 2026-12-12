@@ -31,8 +31,10 @@
 {foreach $sr_given_sel as $sr_s}{set $sr_t = $sr_s|trim}{if and( $sr_t|ne( '' ), $sr_selectors|contains( $sr_t )|not )}{set $sr_selectors = $sr_selectors|append( $sr_t )}{/if}{/foreach}
 {if $sr_paths|count}{set $sr_and = $sr_and|append( hash( 'not', hash( 'href_matches', $sr_paths ) ) )}{/if}
 {if $sr_selectors|count}{set $sr_and = $sr_and|append( hash( 'not', hash( 'selector_matches', $sr_selectors ) ) )}{/if}
-<script type="speculationrules">{json_encode( hash( $sr_mode, array( hash( 'source', 'document', 'where', hash( 'and', $sr_and ), 'eagerness', $sr_eager ) ) ) )}</script>
-{undef $sr_mode $sr_eager $sr_given $sr_given_sel $sr_selectors $sr_paths $sr_and $sr_t}
+{* prerender names the same links for prefetch too: the fallback where the browser does not prerender *}
+{def $sr_rule = array( hash( 'source', 'document', 'where', hash( 'and', $sr_and ), 'eagerness', $sr_eager ) )}
+<script type="speculationrules">{json_encode( cond( $sr_mode|eq( 'prerender' ), hash( 'prerender', $sr_rule, 'prefetch', $sr_rule ), hash( 'prefetch', $sr_rule ) ) )}</script>
+{undef $sr_mode $sr_eager $sr_given $sr_given_sel $sr_selectors $sr_paths $sr_and $sr_t $sr_rule}
 {/if}
 {undef $sr_login $sr_skip $sr_name}
 {/if}
