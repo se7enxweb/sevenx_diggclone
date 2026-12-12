@@ -5,6 +5,15 @@ https://github.com/se7enxweb/sevenx_diggclone/releases
 
 ## Unreleased
 
+- Fixed: Pages of digg.one carried hundreds of links below `/clone.digg.one/` (244 on /c/news). digg.one's document
+  root holds clone.digg.one's, so `https://digg.one/clone.digg.one/<path>` reached index.php as digg.one's siteaccess
+  with `/clone.digg.one` in front of every link, and a wildcard host (`*.digg.one`) wrote its own name into every full
+  link; the kernel kept those pages in its view cache, cache-blocks and compiled templates for every visitor, and
+  crawlers that followed the links built more. `DiggCloneRequestScope` (listener of `request/preinput`) now sends such
+  a request (301, 308 for a form post) to the same page at the root of its host, before anything is rendered, and with
+  `RedirectUnknownHosts=enabled` an unknown host to SiteURL's; on kernels without `eZSys::linkScopeKey()` its
+  `content/view/cachekeys` filter adds the directory and the host to the view cache key. Settings:
+  `site.ini [DiggCloneRequestScopeSettings]`. Tested in `tests/request-scope.php`.
 - Added: `bin/php/llmstxt.php`, the generator of the llms.txt files of the diggClone sites, and their templates in
   `doc/llms/` (clone.digg.one, digg.one, hackernewsdelta.com, clone.hackernewsdelta.com). It fills in the date, the
   Packagist versions and a site's categories from public pages, and writes a file only when it passes its checks.
