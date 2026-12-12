@@ -194,6 +194,62 @@ The links of the shared templates (header menu, categories sidebar, footer, intr
 since 1.1.15, so a copy of the design on another host links to its own pages.
 
 
+llms.txt files
+==============
+
+`bin/php/llmstxt.php` builds the [llms.txt](https://llmstxt.org) files of the diggClone sites from the Markdown
+templates in `doc/llms/` (one per host: `clone.digg.one.md` for the software, `digg.one.md` for the news site, and the
+Hacker News Delta site and project portal). It needs neither the kernel nor a database: it fills in today's date, the
+newest Packagist versions (`{{packagist:vendor/name}}`) and a site's categories from its public category page
+(`{{categories:https://host/c}}`, `{{category-count:...}}`), then checks the result (llms.txt shape, absolute links, no
+internal host names, server paths, IP addresses or secrets, "Exponential" for the product) and writes it only when
+every check passes:
+
+    php extension/sevenx_diggclone/bin/php/llmstxt.php --list
+    php extension/sevenx_diggclone/bin/php/llmstxt.php --template=extension/sevenx_diggclone/doc/llms/digg.one.md \
+        --output=llms/digg.one.txt
+    php extension/sevenx_diggclone/bin/php/llmstxt.php --check=llms/digg.one.txt
+
+Each host serves only its own file at `/llms.txt`, as `text/plain; charset=utf-8`, with host-specific rewrite rules
+in the site's `.htaccess` (Apache and LiteSpeed read it):
+
+    # llms.txt: each host its own file (llms/<host>.txt); every other host of this docroot answers 404
+    RewriteCond %{HTTP_HOST} ^(example\.com)$ [NC]
+    RewriteRule ^llms\.txt$ llms/%1.txt [L]
+    RewriteRule ^llms\.txt$ - [R=404,L]
+    RewriteCond %{HTTP_HOST}@$1 ^([^@]+)@\1$ [NC]
+    RewriteRule ^llms/([^/]+)\.txt$ - [L]
+    RewriteRule ^llms/ - [R=404,L]
+
+and `llms/.htaccess` holding the type and cache headers:
+
+    AddType text/plain .txt
+    AddDefaultCharset utf-8
+    <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=3600"
+    Header merge Vary Host
+    Header set X-Content-Type-Options nosniff
+    </IfModule>
+
+Put these rules before the page cache rules and before the final `RewriteRule .* index.php`. A static file is never
+kept by LiteSpeed's page cache, and the file name carries the host, so one host's file cannot be handed to another.
+
+A site served by Exponential Velocity or nginx does not read `.htaccess`: there the host's own nginx server block
+serves the file (Plesk: the site's additional nginx directives, `vhost_nginx.conf`):
+
+    location = /llms.txt {
+        types { }
+        default_type "text/plain; charset=utf-8";
+        alias "/path/to/site/llms/example.com.txt";
+        add_header Cache-Control "public, max-age=3600" always;
+        add_header Vary Host always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+    location ^~ /llms/ {
+        return 404;
+    }
+
+
 Troubleshooting
 ===============
 

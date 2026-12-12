@@ -3,6 +3,13 @@
 Releases before 1.1.34 are described in their GitHub release notes:
 https://github.com/se7enxweb/sevenx_diggclone/releases
 
+## Unreleased
+
+- Added: `bin/php/llmstxt.php`, the generator of the llms.txt files of the diggClone sites, and their templates in
+  `doc/llms/` (clone.digg.one, digg.one, hackernewsdelta.com, clone.hackernewsdelta.com). It fills in the date, the
+  Packagist versions and a site's categories from public pages, and writes a file only when it passes its checks.
+  The README's "llms.txt files" section has the serving rules for Apache and LiteSpeed.
+
 ## 1.1.34 (2026-12-12)
 
 Pages of the digg design are fast for signed-in members and never show one member's data to another.
