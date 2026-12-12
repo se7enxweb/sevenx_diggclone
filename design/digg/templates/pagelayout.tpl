@@ -182,8 +182,18 @@
     </div>
     <!-- scroll to top ends -->
 
+    {* YouTube click-to-play and Google Analytics after the page (sevenx_diggclone), deferred *}
+    <script src={"javascript/digg_page_extras.js"|ezdesign} defer></script>
     <!-- Google tag (gtag.js) -->
-    {'false'|bc_ga_urchin()}
+    {* the configuration (bcwebsitestatistics' own script, deferred); javascript/digg_page_extras.js fetches gtag.js
+       once the page has loaded, so the library never holds the page up. None without an account. *}
+    {def $dc_ga_id=ezini( 'BCWebsiteStatisticsSettings', 'Urchin', 'bcwebsitestatistics.ini' )}
+    {if and( $dc_ga_id, $dc_ga_id|ne( 'disabled' ), ezini( 'BCWebsiteStatisticsSettings', 'PageSubmit', 'bcwebsitestatistics.ini' )|eq( 'enabled' ) )}
+    {def $dc_ga_udn=cond( ezini_hasvariable( 'BCWebsiteStatisticsSettings', 'HostName', 'bcwebsitestatistics.ini' ), ezini( 'BCWebsiteStatisticsSettings', 'HostName', 'bcwebsitestatistics.ini' ), 'disabled' )}
+    <script src={"javascript/bcwebsitestatistics_gtag.js"|ezdesign} data-bc-ga-id="{$dc_ga_id|wash}"{if and( $dc_ga_udn, $dc_ga_udn|ne( 'disabled' ) )} data-bc-ga-udn="{$dc_ga_udn|wash}"{/if} defer></script>
+    {undef $dc_ga_udn}
+    {/if}
+    {undef $dc_ga_id}
   <!-- Footer area: END -->
 
     {* This comment will be replaced with actual debug report (if debug is on). *}

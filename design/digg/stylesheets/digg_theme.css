@@ -1198,3 +1198,14 @@ html[data-digg-theme="dark"][data-digg-accent="red"] .dc-scope {
 /* 6. the story page's "Show comments" button keeps its room for the comment button beside it and wraps its label
       before it leaves the screen */
 .main-sections .digg-comments-toggle { max-width: calc( 100% - 140px ); white-space: normal; }
+
+/* 7. YouTube videos: the video's picture with a play button until the reader clicks (parts/digg_youtube_play.tpl,
+      javascript/digg_page_extras.js). The picture is the same in light and dark; the button is YouTube's own look. */
+.dc-yt { max-width: 100%; }
+.dc-yt-play { position: relative; display: inline-block; max-width: 100%; line-height: 0; background: #000; border-radius: 6px; overflow: hidden; }
+.dc-yt-play img { display: block; max-width: 100%; height: auto; object-fit: cover; opacity: .9; }
+.dc-yt-button { position: absolute; top: 50%; left: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: rgba(33, 33, 33, .85); transition: background .15s; }
+.dc-yt-button::after { content: ""; position: absolute; top: 50%; left: 50%; margin: -10px 0 0 -7px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+.dc-yt-play:hover .dc-yt-button, .dc-yt-play:focus-visible .dc-yt-button { background: #f00; }
+.dc-yt-play:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.dc-yt iframe { max-width: 100%; border: 0; }

@@ -3,7 +3,8 @@
 {* $attribute|attribute(show,1) *}
 
 {if or( and( $attribute.content, $attribute.content|contains('youtube.com/embed/'), $attribute.contentclass_attribute_identifier|ne('post_theme') ), and( $attribute.content, $attribute.content|contains('youtube.com/'), $attribute.contentclass_attribute_identifier|ne('post_theme') ) )}
-    <iframe width="186" height="315" src="{$attribute.content|wash( xhtml )}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    {* the video's picture with a play button; the player only on click (parts/digg_youtube_play.tpl) *}
+    {include uri='design:parts/digg_youtube_play.tpl' video=$attribute.content width=186 height=315}
 
 {elseif and( $attribute.content, $attribute.content|contains('instagram.com/p/'), $attribute.contentclass_attribute_identifier|ne('post_theme') )}
 
