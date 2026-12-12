@@ -22,6 +22,8 @@
 
 {def $current_node_id = first_set( $module_result.node_id, 0 )
      $current_node = fetch( content, node, hash( node_id, $current_node_id ) )}
+{* hover preloading for anonymous visitors (site.ini [SpeculationSettings]), outside every cache-block *}
+{include uri='design:page_head_speculation_rules.tpl'}
 {def $dc_head=''}{set-block variable=dc_head}
 {cache-block keys=array( $view_parameters.offset|int, $module_result.uri, $user_hash, $extra_cache_key )}
 {def $pagedata         = ezpagedata()
