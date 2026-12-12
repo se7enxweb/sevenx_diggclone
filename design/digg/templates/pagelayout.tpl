@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{def $basket = fetch( shop, basket )
-     $basket_qty        = 0
-     $basket_is_empty   = cond( $current_user.is_logged_in, fetch( shop, basket ).is_empty, 1 )
-     $user_hash         = concat( $current_user.role_id_list|implode( ',' ), ',', $current_user.limited_assignment_value_list|implode( ',' ) )
+{* The page is built from cache-blocks keyed on the reader's roles and signed-in state ($user_hash), never on the
+   member: what differs per member (the header's own links, the vote buttons) is written as markers and filled in for
+   the reader on every request by diggclone_page_state (sevenx_diggclone), outside every cache-block. The header shows
+   no basket, so the basket is not looked up. *}
+{def $user_hash         = concat( $current_user.role_id_list|implode( ',' ), ',', $current_user.limited_assignment_value_list|implode( ',' ), ',', $current_user.is_logged_in|choose( 'a', 'm' ) )
      $path_array        = array()
      $path_normalized   = ''
      $indexpage         = ezini( 'NodeSettings', 'RootNode', 'content.ini' )
      $pagerootdepth    = ezini( 'SiteSettings', 'RootNodeDepth', 'site.ini' )
 }
-{foreach $basket.items as $cart_item}{set $basket_qty = $basket_qty|sum( $cart_item.item_count )}{/foreach}
 {* The kernel's page_head_displaystyles.tpl (an inline <style> for .limitdisplay-user-<id>) is not included: no digg
    template uses those classes; digg_theme.css hides .limitdisplay-user as ezwebin's core.css does (2026-12-10). *}
 
@@ -22,7 +22,8 @@
 
 {def $current_node_id = first_set( $module_result.node_id, 0 )
      $current_node = fetch( content, node, hash( node_id, $current_node_id ) )}
-{cache-block keys=array( $view_parameters.offset|int, $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key )}
+{def $dc_head=''}{set-block variable=dc_head}
+{cache-block keys=array( $view_parameters.offset|int, $module_result.uri, $user_hash, $extra_cache_key )}
 {def $pagedata         = ezpagedata()
      $pagestyle        = $pagedata.css_classes
      $locales          = fetch( 'content', 'translation_list' )
@@ -113,6 +114,10 @@
   {/cache-block}
 
 {/cache-block}
+{/set-block}
+{* the member's own header links filled in for the reader (diggclone_page_state): a few cheap lookups, no cache *}
+{$dc_head|diggclone_page_state}
+{undef $dc_head}
 
     <div class="container">
     {foreach $module_result.path as $index => $path}
@@ -135,7 +140,8 @@
     <!-- Main area: START -->
     {*include uri='design:page_mainarea.tpl'*}
           <!-- Main area content: START -->
-          {$module_result.content}
+          {* the vote buttons fitted to the reader (diggclone_page_state): one query, outside every cache-block *}
+          {$module_result.content|diggclone_page_state}
     </div>
     <!-- Main area content: END -->
     <!-- Main area: END -->

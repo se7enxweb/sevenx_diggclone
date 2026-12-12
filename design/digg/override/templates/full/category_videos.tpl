@@ -1,6 +1,8 @@
 {* Folder - Full view *}
 
-{set-block scope=root variable=cache_ttl}3600{/set-block}
+{* the same page for every anonymous reader: kept 5 minutes; signed-in readers get their own header links and
+   vote buttons (pagelayout), so their pages are never kept in a copy shared by a role *}
+{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}0{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
 
 {def $fetch_limit = 260
      $page_limit = 10
@@ -34,6 +36,8 @@
      $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
                                                          'class_filter_type', 'include',
                                                          'class_filter_array', $classes ) )}
+{* every vote count of the list in one query (sevenx_diggclone) *}
+{def $dc_counts=$children|diggclone_vote_counts}
 
 {*
 {def $total_count=0
@@ -92,7 +96,7 @@
 	 		 <input type="submit" name="NewButton" value="Upload YouTube Video Story" id="btn-submit" style="width:70%"/>
          	    </form>
 		{/if}
-                {node_view_gui view=line content_node=$child}
+                {node_view_gui view=line content_node=$child diggs=first_set( $dc_counts[$child.contentobject_id], 0 )}
  		{delimiter}
              	  {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
          	{/delimiter}

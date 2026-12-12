@@ -1,7 +1,9 @@
-{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
+{* the same page for every anonymous reader: kept 5 minutes; signed-in readers get their own header links and
+   vote buttons (pagelayout), so their pages are never kept in a copy shared by a role (set before the cache-block, so a cached list sets it too) *}
+{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}0{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
+{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, concat( fetch( 'user', 'current_user' ).role_id_list|implode( ',' ), ';', fetch( 'user', 'current_user' ).limited_assignment_value_list|implode( ',' ), ';', fetch( 'user', 'current_user' ).is_logged_in|choose( 'a', 'm' ) ), fetch( 'contextual', 'vote_version' ) ) cache_ttl=1800}
 {* Category - Upcoming View Template - Full view *}
 
-{set-block scope=root variable=cache_ttl}3600{/set-block}
 
 {def $childNodes = array()}
 {def $fetch_limit = 460
@@ -51,10 +53,11 @@
                                                'limit', $children_count ) )}
 {* $children_count|attribute(show,1) *}
 
+{* every vote count of the list in one query (sevenx_diggclone) *}
+{def $dc_counts=$children|diggclone_vote_counts}
 {foreach $children as $index => $child}
     {* <b>{$index}</b> *}
-     {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
-          $total_diggs=$total_count[0]}
+     {set $total_diggs=first_set( $dc_counts[$child.contentobject_id], 0 )}
      {set $total_diggs=$total_diggs|int}
     {if $view_parameters.dir|eq(1)}
         {set $childrenNodes=$childrenNodes|append( array( $child.object.published, $child.node_id, $child ) )}
@@ -136,9 +139,7 @@
     {if $children_count}
     {def $pagedChildren=$childrenNodes|extract($view_parameters.offset|int, $page_limit_navigator)}
     {foreach $pagedChildren as $child}
-         {cache-block keys=array( $child[2].node_id, fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child[2].data_map.diggs.id ) )[0]|int, dugg( $child[2].object.id, fetch( 'user', 'current_user' ).contentobject_id ) )}
-         {node_view_gui view=line content_node=$child[2] current_node=$node}
-	 {/cache-block}
+         {node_view_gui view=line content_node=$child[2] current_node=$node diggs=first_set( $dc_counts[$child[2].contentobject_id], 0 )}
          {delimiter}
              {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
          {/delimiter}
@@ -147,9 +148,7 @@
     {else}
       {if $children_count}
     {foreach $children as $child}
-         {cache-block keys=array( $child.node_id, fetch( 'user', 'current_user' ).contentobject_id, fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )[0]|int, dugg( $child.object.id, fetch( 'user', 'current_user' ).contentobject_id ) )}
-         {node_view_gui view=line content_node=$child current_node=$node}
-	 {/cache-block}
+         {node_view_gui view=line content_node=$child current_node=$node diggs=first_set( $dc_counts[$child.contentobject_id], 0 )}
          {delimiter}
              {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
          {/delimiter}

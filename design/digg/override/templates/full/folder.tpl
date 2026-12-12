@@ -1,6 +1,8 @@
 {* Folder - Full view *}
 
-{set-block scope=root variable=cache_ttl}3600{/set-block}
+{* the same page for every anonymous reader: kept 5 minutes; signed-in readers get their own header links and
+   vote buttons (pagelayout), so their pages are never kept in a copy shared by a role *}
+{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}0{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
 
 {def $fetch_limit = 260
      $page_limit = 10
@@ -8,7 +10,6 @@
      $children = array()
      $children_count = ''
      $childNodes = array()
-     $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
 }
 
 {if le( $node.depth, '3')}
@@ -26,7 +27,7 @@
   {set $parent_node_id=687}
 {/if}
 
-{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), $currentUserID, fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
+{cache-block keys=array( $node.node_id, $module_result.uri, $view_parameters.offset|int, $view_parameters.dir, $page_limit, $classes|implode(','), concat( fetch( 'user', 'current_user' ).role_id_list|implode( ',' ), ';', fetch( 'user', 'current_user' ).limited_assignment_value_list|implode( ',' ), ';', fetch( 'user', 'current_user' ).is_logged_in|choose( 'a', 'm' ) ), fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
 
 {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
                                                'offset', $view_parameters.offset,
@@ -37,6 +38,8 @@
      $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
                                                          'class_filter_type', 'include',
                                                          'class_filter_array', $classes ) )}
+{* every vote count of the list in one query (sevenx_diggclone) *}
+{def $dc_counts=$children|diggclone_vote_counts}
 
 {*
 {def $total_count=0
@@ -95,7 +98,7 @@
 	 		 <input type="submit" name="NewButton" value="Upload New Story Image" id="btn-submit" style="width:70%"/>
          	    </form>
 		{/if}
-                {node_view_gui view=line content_node=$child current_node=$node currentUserID=$currentUserID}
+                {node_view_gui view=line content_node=$child current_node=$node diggs=first_set( $dc_counts[$child.contentobject_id], 0 )}
  		{delimiter}
              	  {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
          	{/delimiter}

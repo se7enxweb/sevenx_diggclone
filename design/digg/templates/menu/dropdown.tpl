@@ -14,12 +14,10 @@
      $top_level_exclude_items = array( )
      $level_2_limit = 20
      $current_node_in_path = first_set($module_result.node_id, 0 )
-     $current_node_in_path_2 = first_set($module_result.node_id, 0 )
-     $cu_main_id=$current_user.contentobject.main_node_id
-     $cu_main_node=fetch(content, node, hash( node_id, $cu_main_id) )
-     $cu_main_node_uri=$cu_main_node.url_alias
-     $cu_diggs_uri=concat( $cu_main_node.url_alias, '/diggs')
-     $cu_submitted_uri=concat( $cu_main_node.url_alias, '/submitted')}
+     $current_node_in_path_2 = first_set($module_result.node_id, 0 )}
+{* The menu is kept in the pagelayout's cache-block per set of roles and signed-in state, never per member: the
+   member's own values (profile, diggs and submissions links, object and node id) are written as <!--dcm:...-->
+   markers, which the pagelayout fills in for the reader on every request (diggclone_page_state, sevenx_diggclone). *}
 {* menu.ini [TopMenuSettings] (owner request 2026-12-10), set in the site's siteaccess settings (none: the menu as the
    content orders it): HiddenNodeIDs[] are left out of the header menu (their pages still work), LastNodeIDs[] are moved
    to its end in the order given; the content's own order is not changed. digg.one: settings/siteaccess/digg/menu.ini
@@ -188,13 +186,13 @@
                         {/if}
                         {if and( $current_user.contentobject_id|ne(10), $item.data_map.location.content|eq('/user/login' ) )}
                             <li>
-                                <a href={$cu_main_node_uri|ezurl} class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>{'your profile'|i18n( 'design/digg/menu' )}</a>
+                                <a href="<!--dcm:profile_url-->" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>{'your profile'|i18n( 'design/digg/menu' )}</a>
                             </li>
                             <li>
                                 <form name="edit-user-profile" method="post" action={'content/action'|ezurl}>
-                                    <input type="hidden" name="ContentNodeID" value="{$current_user.contentobject.main_node.node_id}" />
-                                    <input type="hidden" name="ContentObjectID" value="{$current_user.contentobject.id}" />
-                                    <input type="hidden" name="NodeID" value="{$current_user.contentobject.main_node.node_id}" />
+                                    <input type="hidden" name="ContentNodeID" value="<!--dcm:main_node_id-->" />
+                                    <input type="hidden" name="ContentObjectID" value="<!--dcm:object_id-->" />
+                                    <input type="hidden" name="NodeID" value="<!--dcm:main_node_id-->" />
                                     <input name="ContentObjectLanguageCode" value="eng-US" type="hidden">
                                     <input type="submit" name="EditButton" value="Submit" id="btn-edit-user-profile-submit" hidden />
                                     <a href="#" role="submit" class="dropdown-link"
@@ -202,10 +200,10 @@
                                 </form>
                             </li>
                             <li>
-                                <a href={$cu_diggs_uri|ezurl} role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>your diggs</a>
+                                <a href="<!--dcm:diggs_url-->" role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>your diggs</a>
                             </li>
                             <li>
-                                <a href={$cu_submitted_uri|ezurl} role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>your submissions</a>
+                                <a href="<!--dcm:submitted_url-->" role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>your submissions</a>
                             </li>
                             <li>
                                 <a href="/user/logout" role="submit" class="dropdown-link" {if $pagedata.is_edit} onclick="return false;" {/if}>logout</a>
