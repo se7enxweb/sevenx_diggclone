@@ -3,7 +3,7 @@
 Releases before 1.1.34 are described in their GitHub release notes:
 https://github.com/se7enxweb/sevenx_diggclone/releases
 
-## Unreleased
+## 1.1.35 (2026-12-12)
 
 - Fixed: Pages of digg.one carried hundreds of links below `/clone.digg.one/` (244 on /c/news). digg.one's document
   root holds clone.digg.one's, so `https://digg.one/clone.digg.one/<path>` reached index.php as digg.one's siteaccess
